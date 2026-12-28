@@ -3,7 +3,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, a: Record<strin
   const e = document.createElement(tag); for (const [k, v] of Object.entries(a ?? {})) { if (v === undefined || v === false || v === null) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v as EventListener); else if (k === 'class') e.className = String(v); else if (k === 'style') e.setAttribute('style', String(v)); else if (k in e && k !== 'list') (e as unknown as Record<string, unknown>)[k] = v; else e.setAttribute(k, v === true ? '' : String(v)); }
   for (const c of kids) if (c) e.append(c); return e;
 }
-export const img = (n: string, cls = '', alt = '') => h('img', { src: `./assets/img/${n}.webp`, class: cls, alt, draggable: false });
+/** Cartella di immagini e musica: la copia per GitHub Pages usa quella dei sorgenti, senza duplicarla. */
+export const ASSETS = document.documentElement.dataset.assets ?? './assets';
+export const img = (n: string, cls = '', alt = '') => h('img', { src: `${ASSETS}/img/${n}.webp`, class: cls, alt, draggable: false });
 /** Ritratto: dipinto quando esiste, altrimenti il busto ripreso dal modello del gioco. */
 export const bust = (model: string, portrait?: string, cls = '', alt = '') => img(portrait ?? `busto-${model}`, cls, alt);
 const seen = new Map<string, number>();

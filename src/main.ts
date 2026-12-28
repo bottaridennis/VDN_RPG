@@ -7,7 +7,8 @@ import { loadArt } from './render/arte';
 import { bindArt } from './render/surface';
 import { loadSettings } from './game/settings';
 const fail = (m: string) => { const d = document.createElement('div'); d.className = 'fatal'; d.textContent = m; document.body.append(d); };
-const wait = document.createElement('div'); wait.className = 'attesa'; wait.setAttribute('role', 'status'); wait.textContent = 'Si accendono le lanterne…'; document.body.append(wait);
+/** L’attesa è già nella pagina: si vede anche mentre il gioco si scarica. */
+const wait = document.querySelector('.attesa')!;
 /** Prima texture e modelli, poi il gioco: niente oggetti che compaiono a scatti. */
 (async () => {
   try {

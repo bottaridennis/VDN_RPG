@@ -125,6 +125,10 @@ stateDiagram-v2
 
 Condizioni ed effetti sono stringhe brevi: `flag:contatto`, `!clue:patto_prestito`, `mem:aldren_risata=sacrificato`, `goto:ponte@centro`. Una scelta si applica per intero o per niente; un innesco `once` scatta una sola volta per partita.
 
+## GitHub Pages
+
+Pages serve i file così come sono, senza compilarli. `index.html` nella radice è la pagina dei sorgenti: se nessuno l'ha compilata rimanda a `gioco/`, che contiene pagina e programma pronti. Immagini e musica si leggono da `public/assets`, senza una seconda copia. `gioco/` la scrive `npm run build` (`tools/pagine.mjs`); uno scenario di `npm run e2e` controlla che corrisponda alla build e che si apra in una sottocartella usando soltanto i file registrati in git. `.nojekyll` evita che Pages rielabori i documenti.
+
 ## Grafica
 
 | File | Compito |

@@ -8,6 +8,7 @@ La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e
 
 - **Windows:** estrai lo ZIP e apri `Le Valli di Nebbia.exe`. L'eseguibile non è firmato: al primo avvio Windows può chiedere conferma (Ulteriori informazioni → Esegui comunque).
 - **Browser:** estrai lo ZIP web e apri `index.html` (Chrome, Edge o Firefox recenti, con WebGL 2). Non serve internet.
+- **GitHub Pages:** con «Deploy from a branch», ramo `main`, cartella `/ (root)`, la pagina del sito apre direttamente il gioco. Il primo caricamento scarica circa 9 MB, poi musica e immagini quando servono.
 - Se il gioco non è fluido: Impostazioni → Qualità → Media o Bassa.
 - F11 schermo intero (versione PC). I comandi completi sono in Impostazioni.
 
@@ -22,7 +23,7 @@ Node 22 o successivo.
     npm install
     npm run dev        # gioco in locale
     npm test           # regole, salvataggi, partite automatiche
-    npm run build      # tipi + validatore dei contenuti + build in dist/
+    npm run build      # tipi + validatore dei contenuti + build in dist/ e in gioco/ (la copia per GitHub Pages: va registrata nel commit)
     npm run e2e        # collaudo nel browser (richiede Playwright con Chromium)
     npm run grafo      # rigenera docs/GRAFO.md
     node tools/scrivi.mjs      # compila tools/racconto/*.txt in data/dialogues/
