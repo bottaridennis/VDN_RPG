@@ -4,6 +4,7 @@ import type { GameState, MapDef } from '../core/types';
 import { all } from '../core/conditions';
 import { Kit, U, dispose, rnd } from './kit';
 import { LAYER } from './arte';
+import { Gait } from './motion';
 import { NOISE, setPlanes, surface, water } from './surface';
 import { Post } from './post';
 import { dress } from './dress';
@@ -182,6 +183,14 @@ export class Stage {
   }
 
   // --- effetti ---
+  /** Sbuffo di polvere sotto il piede: un solo insieme di granelli riusato a giro. */
+  private puffs?: { p: THREE.Points; v: Float32Array; i: number };
+  dust(x: number, z: number) {
+    const N = 30; if (!this.puffs) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); g.setAttribute('e', new THREE.BufferAttribute(new Float32Array(N).fill(1), 1)); const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { h: { value: innerHeight }, c: { value: new THREE.Color() } }, vertexShader: 'uniform float h; attribute float e; varying float a; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); a = (1. - e) * smoothstep(0., .12, e); gl_Position = projectionMatrix * p; gl_PointSize = e >= 1. ? 0. : h * projectionMatrix[1][1] * .5 * (.1 + .26 * e) / -p.z; }', fragmentShader: 'uniform vec3 c; varying float a; void main(){ float d = length(gl_PointCoord * 2. - 1.); gl_FragColor = vec4(c, a * .22 * smoothstep(1., .1, d)); }' }); const p = new THREE.Points(g, m); p.frustumCulled = false; this.puffs = { p, v: new Float32Array(N * 3), i: 0 }; }
+    const { p, v } = this.puffs; if (!p.parent) { this.scene.add(p); (p.geometry.attributes.e.array as Float32Array).fill(1); } const m = p.material as THREE.ShaderMaterial, P = p.geometry.attributes.position.array as Float32Array, E = p.geometry.attributes.e.array as Float32Array; m.uniforms.h.value = this.r.domElement.height; (m.uniforms.c.value as THREE.Color).set('#a8926c').lerp((this.scene.fog as THREE.Fog | null)?.color ?? new THREE.Color('#a8926c'), 0.35);
+    for (let k = 0; k < 5; k++) { const i = this.puffs.i = (this.puffs.i + 1) % N, a = Math.random() * 6.283; P[i * 3] = x + Math.cos(a) * 0.07; P[i * 3 + 1] = this.y(x, z) + 0.04; P[i * 3 + 2] = z + Math.sin(a) * 0.07; v[i * 3] = Math.cos(a) * 0.3; v[i * 3 + 1] = 0.18 + Math.random() * 0.2; v[i * 3 + 2] = Math.sin(a) * 0.3; E[i] = 0; }
+  }
+  private settle(dt: number) { const u = this.puffs; if (!u?.p.parent) return; const P = u.p.geometry.attributes.position, E = u.p.geometry.attributes.e, a = P.array as Float32Array, e = E.array as Float32Array; for (let i = 0; i < e.length; i++) { if (e[i] >= 1) continue; e[i] = Math.min(1, e[i] + dt / 0.75); for (let q = 0; q < 3; q++) a[i * 3 + q] += u.v[i * 3 + q] * dt * (1 - e[i]); } P.needsUpdate = E.needsUpdate = true; }
   burst(x: number, z: number, h: number, color: string, n = 18, sp = 2.2, up = 1) { const g = new THREE.BufferGeometry(), P = new Float32Array(n * 3), v = Array.from({ length: n }, () => { const a = Math.random() * 6.28, e = Math.random() * 1.6 - 0.5; return [Math.cos(a) * Math.cos(e) * sp * (0.4 + Math.random()), (Math.sin(e) + 0.4) * sp * up, Math.sin(a) * Math.cos(e) * sp * (0.4 + Math.random())]; }), y = this.y(x, z) + h; for (let i = 0; i < n; i++) P.set([x, y, z], i * 3); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); const m = motes(color, 0.17, false, 3.2), o = new THREE.Points(g, m); this.scene.add(o); let t = 0; this.fx.push(dt => { t += dt; for (let i = 0; i < n; i++) { v[i][1] -= dt * 4 * up; for (let q = 0; q < 3; q++) P[i * 3 + q] += v[i][q] * dt; } g.attributes.position.needsUpdate = true; m.uniforms.k.value = 3.2 * (1 - t / 0.8); if (t > 0.8) { this.scene.remove(o); g.dispose(); m.dispose(); return false; } return true; }); }
   ring(x: number, z: number, R: number, color: string, d = 0.7) { this.warps.push({ p: new THREE.Vector3(x, this.y(x, z) + 0.6, z), t: 0, d: d * 1.1, k: Math.min(1, R * 0.7), R }); const m = magic(color), o = new THREE.Mesh(new THREE.RingGeometry(0.5, 1, 64, 6), m); o.rotation.x = -Math.PI / 2; o.position.set(x, this.y(x, z) + 0.1, z); this.scene.add(o); let t = 0; this.fx.push(dt => { t += dt; const k = t / d; o.scale.setScalar(0.1 + R * (1 - (1 - k) ** 2)); m.uniforms.k.value = k; if (k >= 1) { this.scene.remove(o); o.geometry.dispose(); m.dispose(); return false; } return true; }); }
   bolt(a: { x: number; z: number }, b: { x: number; z: number }, color: string, d = 0.32): Promise<void> { const o = new Kit().add(new THREE.OctahedronGeometry(0.09), color, { s: [1, 1, 2.6] }, 'glow').build(), A = new THREE.Vector3(a.x, this.y(a.x, a.z) + 1, a.z), B = new THREE.Vector3(b.x, this.y(b.x, b.z) + 0.85, b.z); this.scene.add(o); o.position.copy(A); o.lookAt(B); let t = 0; const N = 26, tp = new Float32Array(N * 3).fill(-99), tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(tp, 3)); const tm = motes(color, 0.2, false, 2.6), tr = new THREE.Points(tg, tm); tr.frustumCulled = false; this.scene.add(tr); let ti = 0; const trail = (p: THREE.Vector3) => { for (let q = 0; q < 2; q++) { tp.set([p.x + (Math.random() - 0.5) * 0.1, p.y + (Math.random() - 0.5) * 0.1, p.z + (Math.random() - 0.5) * 0.1], ti++ % N * 3); } tg.attributes.position.needsUpdate = true; }; return new Promise(r => this.fx.push(dt => { t += dt; const k = Math.min(1, t / d); o.position.lerpVectors(A, B, k); o.position.y += Math.sin(k * Math.PI) * 0.35; o.rotation.z += dt * 14; trail(o.position); if (k >= 1) { this.scene.remove(o, tr); dispose(o); tg.dispose(); tm.dispose(); r(); return false; } return true; })); }
@@ -193,7 +202,8 @@ export class Stage {
   lightning() { if (this.flashOk && !this.still) this.flash = 0.42; }
 
   frame(dt: number, gl = true) {
-    dt = Math.min(dt, 0.1); this.t += dt; U.time.value = this.t; for (const f of [...this.fx]) if (!f(dt)) this.fx.splice(this.fx.indexOf(f), 1);
+    if (this.level) { const l = this.level; Gait.ground = (x, z) => l.surface(x, z); }
+    dt = Math.min(dt, 0.1); this.t += dt; this.settle(dt); U.time.value = this.t; for (const f of [...this.fx]) if (!f(dt)) this.fx.splice(this.fx.indexOf(f), 1);
     for (const f of this.live) f(this.t, dt); for (const f of this.condLive) f(this.t, dt); for (const a of this.actors.values()) a.update(dt);
     this.camera(dt); this.sky.position.copy(this.cam.position);
     if (this.level) {
