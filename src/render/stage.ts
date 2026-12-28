@@ -4,6 +4,7 @@ import type { GameState, MapDef } from '../core/types';
 import { all } from '../core/conditions';
 import { Kit, U, dispose, rnd } from './kit';
 import { LAYER } from './arte';
+import { Gait } from './motion';
 import { NOISE, setPlanes, surface, water } from './surface';
 import { Post } from './post';
 import { dress } from './dress';
@@ -193,6 +194,7 @@ export class Stage {
   lightning() { if (this.flashOk && !this.still) this.flash = 0.42; }
 
   frame(dt: number, gl = true) {
+    if (this.level) { const l = this.level; Gait.ground = (x, z) => l.surface(x, z); }
     dt = Math.min(dt, 0.1); this.t += dt; U.time.value = this.t; for (const f of [...this.fx]) if (!f(dt)) this.fx.splice(this.fx.indexOf(f), 1);
     for (const f of this.live) f(this.t, dt); for (const f of this.condLive) f(this.t, dt); for (const a of this.actors.values()) a.update(dt);
     this.camera(dt); this.sky.position.copy(this.cam.position);
