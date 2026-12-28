@@ -4,6 +4,11 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, a: Record<strin
   for (const c of kids) if (c) e.append(c); return e;
 }
 export const img = (n: string, cls = '', alt = '') => h('img', { src: `./assets/img/${n}.webp`, class: cls, alt, draggable: false });
+/** Ritratto: dipinto quando esiste, altrimenti il busto ripreso dal modello del gioco. */
+export const bust = (model: string, portrait?: string, cls = '', alt = '') => img(portrait ?? `busto-${model}`, cls, alt);
+const seen = new Map<string, number>();
+/** Barra della vita: il valore scende subito, il danno resta visibile un istante e poi si ritira. */
+export function vita(key: string, pc: number, cls = '') { const was = seen.get(key) ?? pc; seen.set(key, pc); const i = h('i', { style: `width:${Math.min(was, pc)}%`, class: pc < 35 ? 'low' : '' }), u = h('u', { style: `width:${was}%` }); if (was !== pc) requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = u.style.width = `${pc}%`; })); return h('span', { class: `bar ${cls}` }, u, i); }
 const focusable = 'button:not([disabled]), input, select, [tabindex="0"]';
 export const topLayer = (): HTMLElement | undefined => [...document.querySelectorAll<HTMLElement>('.layer')].filter(e => !e.hidden && e.offsetParent !== null).sort((a, b) => Number(a.dataset.z ?? 0) - Number(b.dataset.z ?? 0)).at(-1);
 /** Navigazione spaziale con frecce o croce direzionale. */
