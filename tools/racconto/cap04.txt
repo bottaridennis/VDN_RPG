@@ -1,0 +1,666 @@
+// Capitolo IV · Le città senza nome
+# C04_VALLE cam=panorama art=04-respiro
++quest:nomi=aperta;chapter:4
+{!flag:catena_rotta} Il sentiero scende fra le felci. Per la prima volta da giorni, nessuno si volta indietro.
+{flag:catena_rotta} Il sentiero scende fra le felci. Vi voltate spesso. La nebbia, alle vostre spalle, cammina alla vostra stessa velocità.
+{status:aldren=perduto} Nessuno ha preso il posto in testa alla fila. Per un tratto camminate lasciandolo vuoto.
+{heart:aldren} Contro il fianco di Aldren il cuore batte piano. Le rane, lungo il fosso, tacciono al vostro passaggio.
+{heart:gabbia_jhoren} Nella gabbia di Jhoren il cuore batte piano. Le rane, lungo il fosso, tacciono al vostro passaggio.
+{flag:pane} jhoren| È rimasta una crosta. La tengo io, così so che c’è.
+In fondo c’è un fiume, e oltre il fiume dei tetti.
+>C04_MAPPA
+
+# C04_MAPPA cam=gruppo
+{present:jhoren} Jhoren apre la carta. Il fiume c’è, la strada anche. Accanto al disegno dei tetti c’è una striscia di pergamena vuota.
+{!present:jhoren} Aprite la carta di Jhoren. Il fiume c’è, la strada anche. Accanto al disegno dei tetti c’è una striscia di pergamena vuota.
+jhoren| Non è stato raschiato. La carta è liscia. È come se non l’avessi mai scritto.
+{quest:paese=promessa} È il paese del pastore. Gli avevate promesso di chiedere.
+{quest:paese=aperta} Dodici case e un forno, aveva detto il pastore. Le case, da qui, sembrano dodici.
+- diario: Cercare lo stesso nome nel diario.
+  chk jhoren indagare 12
+  ok clue:due_inchiostri > C04_MAPPA_DUE
+  ko time:10 > C04_MAPPA_NO
+- luce: Vala guarda la striscia vuota contro la luce.
+  chk vala arcano 13
+  ok clue:mappa_vuota > C04_MAPPA_LUCE
+  ko time:10 > C04_MAPPA_NO
+- via: Piegarla e scendere.
+  do clue:mappa_vuota
+  rep
+
+# C04_MAPPA_DUE cam=gruppo
+Nel diario lo spazio c’è, a metà di una frase. L’inchiostro prima è nero di fuliggine. Dopo è bruno.
+jhoren| Mi sono fermato a scrivere una parola e ho ripreso con un’altra boccetta. Quindi la parola c’era. Ci ho messo del tempo.
+>C04_MAPPA
+
+# C04_MAPPA_LUCE cam=gruppo
+vala| Non è un buco. È un bordo. Qualcuno ha tolto il nome come si toglie un quadro: intorno, la parete è più scura.
+>C04_MAPPA
+
+# C04_MAPPA_NO cam=gruppo
+La striscia vuota resta una striscia vuota. Più la guardate, più vi sembra giusto che lo sia.
+>C04_MAPPA
+
+# C04_CIPPO cam=cippo
+Una pietra miliare con due frecce. A ovest, scalpellato con cura: LAEN’DOR, UN GIORNO. A est, sotto la freccia, la pietra è liscia.
+{present:aldren;!mem:aldren_nome=sacrificato} Aldren passa il pollice sulla prima parola, lettera per lettera. Poi tira giù la manica.
+{mem:aldren_nome=sacrificato;present:aldren} aldren| Conosco questo posto. Conoscevo qualcuno, lì. Non chiedetemi chi.
+{status:aldren=perduto} jhoren| Era lì che voleva tornare. Lo diceva senza dirlo.
+- togli: Togliere il muschio dalla parte liscia.
+  chk leader indagare 12
+  ok clue:strade_mutano > C04_CIPPO_SI
+  ko time:10 > C04_CIPPO_NO
+- via: Proseguire.
+  rep
+
+# C04_CIPPO_SI cam=cippo
+Sotto il muschio la freccia a est è stata scolpita due volte. La prima indicava più a nord.
+La strada non è stata rifatta. Soltanto la freccia.
+>C04_CIPPO
+
+# C04_CIPPO_NO cam=cippo
+Il muschio viene via a manciate. Sotto c’è pietra, liscia come un sasso di fiume.
+>C04_CIPPO
+
+# C04_SOLCHI cam=solchi
+Solchi profondi nel fango secco: un convoglio, ruote ferrate, carico pesante. Vengono dalla montagna. Vanno a ovest.
+{clue:corona_rilievi} Accanto a un solco c’è un frammento di cera scura. Mezza corona, la parte spezzata.
+{heart:corona} Una cassa di piombo pesa così. Sapete anche che cosa contiene.
+- misura: Leggere i solchi.
+  chk aldren sopravvivenza 12
+  ok clue:convoglio > C04_SOLCHI_SI
+  ko time:10 > C04_SOLCHI_NO
+- cera: Raccogliere la cera.
+  do set:cera_vista
+  to C04_SOLCHI_CERA
+- via: Lasciar perdere.
+  rep
+
+# C04_SOLCHI_SI cam=solchi
+aldren| Quattro carri. Tre all’andata, vuoti. Quattro al ritorno, pieni. E a piedi, dietro, gente che non camminava volentieri: vedi come strisciano le punte.
+>C04_SOLCHI
+
+# C04_SOLCHI_NO cam=solchi
+Le impronte si sovrappongono finché non raccontano più nulla. Pesanti, comunque. Da quella parte.
+>C04_SOLCHI
+
+# C04_SOLCHI_CERA cam=solchi
+È cera da sigilli, buona, con un filo d’oro dentro. Non è cera da villaggio.
+>C04_SOLCHI
+
+// --- il viandante nel fiume ---
+# C04_VIANDANTE cam=viandante
+~flag:viandante_risolto>C04_RIVA
+Il ponte è caduto a metà. Un carro è inclinato nella corrente, e due muli lo tirano ciascuno dalla propria parte.
+Un uomo tiene le briglie con un braccio solo. L’altro lo tiene contro il petto.
+viandante| Non venite! No. Venite. Scusate. Non lo so.
+- corda_m: Myros si lega la corda in vita ed entra in acqua.
+  if item:corda
+  chk myros atletica 12
+  ok set:viandante_risolto;set:viandante_salvo;time:20;rel:myros.jhoren+1 > C04_VIANDANTE_FUORI
+  ko set:viandante_risolto;set:viandante_salvo;dmg:myros.1d8.contundenti;item-:corda;time:30 > C04_VIANDANTE_CARO
+- acqua_m: Myros entra in acqua senza corda.
+  if !item:corda
+  chk myros atletica 14
+  ok set:viandante_risolto;set:viandante_salvo;time:20 > C04_VIANDANTE_FUORI
+  ko set:viandante_risolto;set:viandante_salvo;dmg:myros.2d6.contundenti;time:30 > C04_VIANDANTE_CARO
+- spalla: Aldren mette la spalla sotto il carro. Uomo e carico.
+  chk aldren atletica 15
+  ok set:viandante_risolto;set:viandante_salvo;set:carro_salvo;time:40 > C04_VIANDANTE_CARRO
+  ko set:viandante_risolto;set:viandante_salvo;dmg:aldren.2d6.contundenti;time:30 > C04_VIANDANTE_CARO
+- mano: Vala scioglie i finimenti a distanza, con una mano che non è sua.
+  chk vala arcano 12
+  ok set:viandante_risolto;set:viandante_salvo;set:muli_salvi;time:10 > C04_VIANDANTE_MULI
+  ko set:viandante_risolto;set:viandante_salvo;time:20;set:viandante_grave > C04_VIANDANTE_CARO
+- catena: Fare una catena di braccia dalla riva.
+  chk leader atletica 13
+  adv party:>=3 :: siete abbastanza per tenervi
+  ok set:viandante_risolto;set:viandante_salvo;time:25 > C04_VIANDANTE_FUORI
+  ko set:viandante_risolto;set:viandante_salvo;set:viandante_grave;time:30 > C04_VIANDANTE_CARO
+- guado: Attraversare più a valle. Ha ancora un braccio buono.
+  do set:viandante_risolto;set:viandante_abbandonato;fac:civili-1
+  to C04_VIANDANTE_LASCIATO
+
+# C04_VIANDANTE_FUORI cam=viandante
+L’uomo esce dall’acqua un passo alla volta, tenendo un mulo per la cavezza. L’altro mulo è già sulla riva e scappa.
+Il carro si gira su se stesso, piano, e se ne va.
+viandante| Era farina. Pazienza. La farina non risponde quando la chiami.
+>C04_CURA
+
+# C04_VIANDANTE_MULI cam=viandante
+Le fibbie si aprono da sole. I muli risalgono la riva insieme, offesi. L’uomo li segue aggrappato a una coda.
+viandante| Tutti e due! Non mi è mai riuscito di tenerli tutti e due.
+>C04_CURA
+
+# C04_VIANDANTE_CARRO cam=viandante
+aldren| Adesso!
+Il carro geme e sale sulla riva con tutta la sua farina. Anche l’uomo. Anche i muli, che non ringraziano.
+viandante| Io vi… C’è pane per un mese, qui. Per il paese. Per il… sì. Per il paese.
+>C04_CURA
+
+# C04_VIANDANTE_CARO cam=viandante
+La corrente decide per conto suo. Un sacco vi passa accanto: è il vostro, quello del cibo. L’uomo è fuori, il carro no.
+{flag:viandante_grave} Il braccio dell’uomo perde sangue fino al gomito.
+viandante| Mi dispiace. Mi dispiace. Avevate fame anche voi?
++set:senza_viveri
+>C04_CURA
+
+# C04_VIANDANTE_LASCIATO cam=viandante
+Attraversate dove l’acqua è bassa. Dietro di voi l’uomo ha smesso di chiamare. Lo sentite parlare ai muli.
+jhoren| Non lo scrivo. … No. Lo scrivo.
+{rel:aldren.myros>=1} Myros cammina più in fretta degli altri. Non dice perché.
+{present:myros} myros| Avrei potuto farlo in tre minuti.
+
+# C04_CURA cam=viandante
+Ha un taglio lungo l’avambraccio. Trema, ma non per il freddo.
+- mani: Myros impone le mani.
+  need use:myros.imposizione>=5 ! Myros non ha più abbastanza da dare.
+  chi myros
+  cost 5 punti di Imposizione
+  do spend:myros.imposizione=5;set:viandante_curato
+  to C04_CURA_SI
+- parola: Jhoren canta sottovoce.
+  need slot:jhoren.1 ! Jhoren non ha più incantesimi.
+  chi jhoren
+  cost Slot di 1°
+  do slot:jhoren.1;set:viandante_curato
+  to C04_CURA_SI
+- benda: Pulire e fasciare.
+  chk leader medicina 11
+  ok set:viandante_curato;time:10 > C04_CURA_SI
+  ko time:20 > C04_CURA_NO
+- via: Fasciarlo alla meglio e mettersi in cammino.
+  to C04_VIANDANTE_STORIA
+
+# C04_CURA_SI cam=viandante
+Il taglio si chiude, o quasi. L’uomo muove le dita e le conta.
+viandante| Cinque. Bene. È il genere di cose che adesso controllo.
+>C04_VIANDANTE_STORIA
+
+# C04_CURA_NO cam=viandante
+Tiene. Non è una bella fasciatura. L’uomo la guarda come se fosse un regalo.
+>C04_VIANDANTE_STORIA
+
+# C04_VIANDANTE_STORIA cam=viandante
+viandante| Sto là, dove ci sono i tetti. Mia moglie questa mattina mi ha chiamato per nome tre volte, per essere sicura. Il mio se lo ricorda. Quello del paese no.
+{wit:pastore} viandante| Un pastore? Con un cappello così? È vivo? Sua sorella lo cerca da una settimana.
+- chiedi: «Possiamo scriverlo? Con le tue parole.»
+  chi jhoren
+  do wit:viandante;time:10
+  to C04_VIANDANTE_SCRITTO
+- vieni: «Ti accompagniamo.»
+  do set:viandante_amico;time:30;fac:civili+1
+  to C04_VIANDANTE_AMICO
+- soli: «Va’ avanti. Ti seguiamo.»
+  do set:viandante_amico
+  to C04_RIVA
+
+# C04_VIANDANTE_SCRITTO cam=viandante
+Jhoren scrive, poi legge ad alta voce. L’uomo corregge una virgola che non sa di aver corretto.
+viandante| Sì. Così. Se domani non me lo ricordo, venite a leggermelo?
+jhoren| Sì.
+>C04_VIANDANTE_STORIA
+
+# C04_VIANDANTE_AMICO cam=viandante
+Camminate al suo passo. Davanti a ogni casa abbandonata dice chi ci abitava. Due volte si ferma e scuote la testa.
+
+# C04_RIVA cam=gruppo
+Il fiume passa, marrone e veloce. Da questa parte del ponte non c’è altro.
+
+# C04_GUADO cam=gruppo
+La strada sale verso una palizzata. Un campanile basso, dodici camini, poco fumo.
+{flag:catena_rotta} Dal campanile, molto piano, arriva un suono. Contate senza volerlo.
+- entra: Andare alla palizzata.
+  do goto:borgo@porta
+- aggira: Passare sotto la riva, senza farsi vedere.
+  do set:borgo_evitato
+  to C04_AGGIRO
+- via: Aspettare.
+  rep
+
+# C04_AGGIRO cam=gruppo
+C’è un sentiero da pescatori sotto l’argine. In alto, sulla palizzata, qualcuno cammina avanti e indietro.
+- piano: Passare uno alla volta, nel rumore dell’acqua.
+  chk leader furtivita 13
+  dis party:>=4 :: siete in tanti
+  ok time:60 > C04_AGGIRO_SI
+  ko time:120;set:borgo_allarmato;fac:civili-1;susp:corona+1 > C04_AGGIRO_NO
+- ripensa: Tornare indietro e bussare.
+  do unset:borgo_evitato;goto:borgo@porta
+  to C04_EDRAN
+
+# C04_AGGIRO_SI cam=gruppo
+Nessuno grida. A sera sentite una campana, tre colpi lunghi e uno breve, e le imposte che si chiudono una dopo l’altra.
+Non sapete chi abbia bisogno di aiuto, là dentro. Era lo scopo.
+>C04_AGGIRO_NOTTE
+
+# C04_AGGIRO_NO cam=gruppo
+Una pietra rotola in acqua. Dalla palizzata una voce chiede chi è, e poi, più piano, chiede scusa.
+Correte finché non avete più fiato. Qualcuno racconterà di gente armata che passa di notte.
+>C04_AGGIRO_NOTTE
+
+# C04_AGGIRO_NOTTE cam=gruppo
++rest:breve;set:notte_fuori;quest:nomi=evitata
+Dormite in un fienile senza tetto, a turno, con gli stivali ai piedi.
++goto:piana@inizio
+
+// --- il borgo ---
+# C04_EDRAN cam=edran
+Una porta di pali. Sopra, un uomo anziano con un arco teso a metà. L’altra metà la tiene per dopo.
+edran| Le armi nel fodero. E non toccate la campana. Nessuno lo sa, e nessuno la tocchi.
+{flag:viandante_amico} viandante| Edran, sono loro che mi hanno tirato fuori. Sono io, Edran. Dimmi come mi chiamo.
+{flag:viandante_amico} edran| … Tarso. Ti chiami Tarso. Entra, scemo.
+{flag:viandante_abbandonato} edran| Tarso è arrivato un’ora fa, con un mulo solo. Dice che al fiume c’era gente. Non dice altro, perché è una persona educata.
+- amico: Entrare con Tarso.
+  if flag:viandante_amico
+  do set:edran_fidato;fac:civili+1;npc:edran=amico
+  to C04_BORGO
+- pastore: «Dodici case e un forno. Una sorella nella terza.»
+  if wit:pastore
+  do set:edran_fidato;set:sorella_avvisata;quest:paese=trovata;fac:civili+1;npc:edran=amico
+  to C04_EDRAN_PASTORE
+- fodero: Legare le armi al fodero, bene in vista.
+  do set:armi_legate;npc:edran=cauto
+  to C04_BORGO
+- ordine: «Nel nome dell’Ordine del Ferro. Aprite.»
+  chk myros intimidire 13
+  ok npc:edran=ostile;fac:civili-1;fac:ordine+1;set:entrati_forza > C04_EDRAN_ORDINE
+  ko npc:edran=ostile;fac:civili-2;set:entrati_forza;time:60 > C04_EDRAN_ORDINE_NO
+- via: Tornare sulla riva.
+  do set:borgo_evitato
+  to C04_AGGIRO
+
+# C04_EDRAN_PASTORE cam=edran
+L’arco scende.
+edran| Chi ve l’ha detto?
+jhoren| Un uomo con le pecore, sul crinale. Non sapeva più come si chiama il paese. Il resto lo sapeva tutto.
+edran| Il resto. Ah. Allora sta meglio di noi. La sorella è al pozzo. Diteglielo voi, che io poi non so dove guardare.
+>C04_BORGO
+
+# C04_EDRAN_ORDINE cam=edran
+Edran guarda lo stemma a lungo. Poi apre, e si mette di lato, come ci si mette di lato per un carro.
+edran| L’ultima volta che ho aperto a quello stemma avevamo ancora un nome.
+>C04_BORGO
+
+# C04_EDRAN_ORDINE_NO cam=edran
+edran| Quale Ordine? Ne sono passati due, quest’anno, con lo stesso stemma. Si sono chiesti i documenti a vicenda.
+Vi fa aspettare un’ora. Quando apre, dietro di lui le porte sono già chiuse.
++clue:insegne_due
+>C04_BORGO
+
+# C04_BORGO cam=panorama
++quest:nomi=dentro
+Dodici case. Un forno. Un pozzo con della gente intorno, che parla piano. Una chiesa chiusa.
+{npc:edran=ostile} Le imposte si accostano al vostro passaggio, una dopo l’altra, senza sbattere.
+{!npc:edran=ostile} Un bambino vi segue a venti passi. Quando vi voltate, si volta anche lui.
+{heart:portato} Il cuore ha cambiato ritmo. Tre lunghi, uno breve. Come se avesse riconosciuto qualcuno.
+
+# C04_EDRAN_PARLA cam=edran
+{npc:edran=ostile} edran| Che altro volete.
+{!npc:edran=ostile} edran| Chiedete. Se una cosa non la so, può darsi che la sapessi.
+- campana: «Che cos’ha la campana?»
+  do clue:campana_ferma
+  to C04_EDRAN_CAMPANA
+- sigillo: «Chi ha affisso i bandi sulla chiesa?»
+  if clue:bando_censimento
+  do clue:sigillo_tolto
+  to C04_EDRAN_SIGILLO
+- nome: «Perché non gliene date uno nuovo, di nome?»
+  do set:edran_nome;rel:aldren.jhoren+1
+  to C04_EDRAN_NOME
+- scrivi: «Posso scrivere quello che ci hai detto?»
+  chi jhoren
+  need flag:edran_nome;!npc:edran=ostile ! Non si fida ancora. O non gli avete ancora chiesto la cosa giusta.
+  do wit:edran
+  to C04_EDRAN_SCRITTO
+- cuore: Mostrargli il cuore, da vicino, senza dire niente.
+  if heart:portato;flag:edran_fidato
+  do set:edran_sa
+  to C04_EDRAN_CUORE
+- chiave: «Ci apriresti la chiesa?»
+  if clue:bando_censimento
+  need flag:edran_fidato ! Non vi conosce abbastanza da darvi una chiave.
+  do set:chiesa_aperta
+  to C04_EDRAN_CHIAVE
+- via: Lasciarlo alla sua porta.
+  rep
+
+# C04_EDRAN_CAMPANA cam=edran
+edran| Suona. Tutte le sere, quando si accendono i lumi. Tre lunghi e uno breve. E non si muove. Io ci ho dormito sotto, con la mano sul bronzo. Suonava e stava ferma.
+edran| La mattina dopo, qualcuno non sa più una parola. Una volta era il nome di un cane. Poi è stato quello del paese.
+>C04_EDRAN_PARLA
+
+# C04_EDRAN_SIGILLO cam=edran
+edran| Gente con i registri. Molto gentile. Hanno chiesto nome, mestiere e quanti figli. Hanno appeso i fogli e ci hanno messo il sigillo.
+edran| Il sigillo l’ho tolto io, col coltello. Sembrava che ci guardasse. La cera è rimasta.
+>C04_EDRAN_PARLA
+
+# C04_EDRAN_NOME cam=edran
+edran| Mia madre, alla fine, non sapeva più chi ero. Non le ho detto: allora chiamami in un altro modo, che è più comodo.
+Fa un nodo alla corda dell’arco, lo disfa, lo rifà.
+edran| Non si cambia nome a una persona solo perché non si riesce a ricordarlo.
+>C04_EDRAN_PARLA
+
+# C04_EDRAN_SCRITTO cam=edran
+Jhoren scrive e volta il diario perché l’altro legga. Edran legge muovendo le labbra. Alla fine mette il dito sotto il proprio nome.
+edran| Con la E. Sì. Lasciatene una copia qui, se vi avanza la carta.
++copy:edran
+>C04_EDRAN_PARLA
+
+# C04_EDRAN_CUORE cam=edran
+Edran non si avvicina. Conta i battiti con un dito, sul legno.
+edran| È quello. È la campana. No: la campana è quello.
+edran| Se incontrate un uomo con una corona spezzata all’anello, voi non l’avete mai visto. Né lui, né questo.
+>C04_EDRAN_PARLA
+
+# C04_EDRAN_CHIAVE cam=edran
+Vi dà una chiave lunga come una mano.
+edran| Quello che c’è dentro non è nostro. Ma leggetelo voi, che ce l’abbiamo un po’ tutti sullo stomaco.
+>C04_EDRAN_PARLA
+
+# C04_POZZO cam=vecchia
+Sul bordo del pozzo c’è una tavoletta di legno, liscia. Sette persone la guardano. Una donna molto vecchia ci tiene sopra due dita.
+vecchia| L’ha intagliata mio padre. C’erano dei fiori intorno e il nome in mezzo. I fiori li sento ancora.
+Qualcuno propone una parola. Gli altri la provano, piano, e la lasciano andare.
+{flag:sorella_avvisata} La donna vi guarda le mani, gli stivali, il fango del crinale sugli stivali.
+- fratello: «Vostro fratello sta bene. Conta le pecore. Vi ricorda nella terza casa.»
+  if (flag:sorella_avvisata|wit:pastore)
+  do quest:paese=restituita;set:sorella_avvisata;set:pozzo_fiducia;fac:civili+1
+  to C04_POZZO_FRATELLO
+- nomi: «Il nome del paese non lo so. Ma posso scrivere i vostri, uno per uno, se volete.»
+  chk jhoren persuasione 14
+  adv (flag:pozzo_fiducia|flag:edran_fidato) :: qualcuno, qui, garantisce per voi
+  dis (npc:edran=ostile|flag:pastore_tradito) :: si è saputo come entrate nelle case e nelle parole
+  ok wit:nomi_borgo;set:nomi_borgo_scritti;fac:civili+1;time:60;rel:jhoren.vala+1 > C04_POZZO_NOMI
+  ko set:pozzo_diffidenza > C04_POZZO_LISTA
+- nascosto: Jhoren scrive senza dirlo.
+  chk jhoren furtivita 13
+  ok wit:nomi_borgo;set:nomi_rubati > C04_POZZO_NASCOSTO
+  ko set:pozzo_diffidenza;fac:civili-1;set:nomi_scoperto > C04_POZZO_SCOPERTO
+- tavola: Vala chiede di toccare la tavoletta.
+  chk vala arcano 13
+  ok clue:bordo_nome;res:-1 > C04_POZZO_TAVOLA
+  ko dmg:vala.1d6.psichici;clue:bordo_nome > C04_POZZO_TAVOLA_NO
+- ascolta: Sedersi e ascoltare.
+  do time:30;set:pozzo_ascolto
+  to C04_POZZO_ASCOLTA
+- via: Lasciarli alla loro parola.
+  rep
+
+# C04_POZZO_FRATELLO cam=vecchia
+La vecchia non piange. Si siede, e poi si accorge di essersi seduta.
+vecchia| Nella terza. Sì. Con la porta che non chiude. Gliel’ho detto cento volte che la riparo.
+jhoren| Vi manda a dire che…
+vecchia| Non manda a dire niente, quello. Ma grazie.
+>C04_POZZO
+
+# C04_POZZO_NOMI cam=vecchia
+Vengono uno alla volta. Dicono il proprio nome come si posa una cosa fragile. Jhoren lo ripete, lo scrive, lo fa leggere.
+Un uomo resta in disparte. «Non voglio essere iscritto in un’altra lista.» Jhoren chiude il diario davanti a lui, e basta.
+jhoren| Quarantuno. E uno che ha detto di no. Scrivo anche questo, senza il nome.
+>C04_POZZO
+
+# C04_POZZO_LISTA cam=vecchia
+Un uomo si alza. Ha le mani di chi lavora la pietra e le tiene lontane dal corpo.
+«Non vogliamo essere iscritti in un’altra lista. L’ultima volta erano gentili anche loro.»
+{!present:jhoren} Nessuno aggiunge altro.
+jhoren| Ha ragione. Non glielo chiedo una seconda volta.
+>C04_POZZO
+
+# C04_POZZO_NASCOSTO cam=vecchia
+Jhoren tiene il diario sotto la mantella e scrive senza guardare. Quarantadue nomi. Uno, l’ultimo, è di un uomo che aveva appena detto di no.
+{rel:jhoren.vala>=2} vala| Che cosa stai facendo?
+{rel:jhoren.vala>=2} jhoren| Niente.
+>C04_POZZO
+
+# C04_POZZO_SCOPERTO cam=vecchia
+La vecchia allunga la mano e scosta la mantella. Non dice niente. Legge il proprio nome, ancora umido.
+vecchia| Bastava chiedere.
+Jhoren strappa la pagina e gliela dà. Il pozzo, intorno, si svuota.
+>C04_POZZO
+
+# C04_POZZO_TAVOLA cam=vecchia
+vala| C’è ancora. Non il nome: il posto del nome. È tenuto aperto. Qualcuno l’ha portato via intero, e questo di solito si fa con le cose che si vogliono conservare.
+La tavoletta, sotto le sue dita, per un istante è tiepida.
+>C04_POZZO
+
+# C04_POZZO_TAVOLA_NO cam=vecchia
+Vala ritira la mano di scatto. Le sanguina il naso.
+vala| È andato via tirando. Come un dente. Ma il posto è rimasto aperto.
+>C04_POZZO
+
+# C04_POZZO_ASCOLTA cam=vecchia
+Parlano di strade che la mattina finiscono altrove. Di un uomo, verso Laen’dor, che ha perduto i nomi dei figli e adesso li chiama tutti «tu».
+{present:aldren} Aldren ascolta la parola Laen’dor e guarda dentro il pozzo.
++clue:strade_mutano
+>C04_POZZO
+
+# C04_CHIESA cam=chiesa
+Porta sbarrata. Quattro fogli inchiodati uno sull’altro, tutti con la stessa scrittura.
+«Gli abitanti iscritti nel registro della giurisdizione potranno usufruire delle vie comuni.» Sotto, un cerchio di cera grattato via.
++clue:bando_censimento
+- confronta: Confrontare i quattro fogli.
+  chk jhoren storia 13
+  ok clue:sigillo_tolto;set:bando_letto > C04_CHIESA_FOGLI
+  ko time:20 > C04_CHIESA_NO
+- strappa: Portarsi via un foglio.
+  do item+:bando;susp:reggente+1
+  to C04_CHIESA_FOGLIO
+- forza: Aldren dà una spallata alla porta.
+  if !flag:chiesa_aperta
+  chk aldren atletica 14
+  ok set:chiesa_aperta;set:chiesa_forzata;fac:civili-1 > C04_CHIESA_DENTRO
+  ko dmg:aldren.1d4.contundenti;fac:civili-1 > C04_CHIESA_BLOCCO
+- entra: Entrare con la chiave.
+  if flag:chiesa_aperta;!done:C04_CHIESA_DENTRO
+  to C04_CHIESA_DENTRO
+- via: Andarsene.
+  rep
+
+# C04_CHIESA_FOGLI cam=chiesa
+jhoren| Il primo dice «volontario». Il secondo «raccomandato». Il terzo «dovuto». Il quarto non lo dice più: dà per scontato che ci siate.
+jhoren| Sono datati a otto giorni l’uno dall’altro.
+>C04_CHIESA
+
+# C04_CHIESA_NO cam=chiesa
+Le parole sono quasi uguali. È proprio il quasi che vi sfugge.
+>C04_CHIESA
+
+# C04_CHIESA_FOGLIO cam=chiesa
+Viene via con un rumore secco. Una donna, dall’altra parte della piazza, guarda e si rimette a stendere.
+>C04_CHIESA
+
+# C04_CHIESA_BLOCCO cam=chiesa
+La porta non si muove. Qualcuno ha impilato i banchi dall’interno, prima di uscire da un’altra parte.
+>C04_CHIESA
+
+# C04_CHIESA_DENTRO cam=chiesa
++clue:doppia_colonna;item+:minuta
+Banchi impilati, polvere, un tavolo pieghevole dimenticato. Sul tavolo c’è la minuta di un censimento.
+Due colonne. A sinistra i nomi. A destra, per alcuni soltanto, un segno: un cerchio spezzato da una linea verticale.
+{present:vala} Vala volta il foglio a faccia in giù.
+vala| Conosco quel segno. È in fondo al mio contratto di studio.
+
+# C04_CAMPANA cam=campana_borgo
+Una campana bassa, su un palo, all’altezza delle mani. Verderame, una crepa vecchia. Il batacchio è fasciato di stracci.
+{clue:cuore_ritmo} Quando non la guardate, la fune dondola. Tre volte piano, una in fretta.
+- ascolta: Appoggiare l’orecchio al bronzo.
+  chk leader percezione 13
+  ok clue:campana_lontana > C04_CAMPANA_SI
+  ko time:5 > C04_CAMPANA_NO
+- magia: Vala guarda la magia attorno al bronzo.
+  need slot:vala.1 ! Vala non ha più incantesimi.
+  chi vala
+  cost Slot di 1°
+  do slot:vala.1;clue:campana_lontana;set:campana_letta
+  to C04_CAMPANA_MAGIA
+- suona: Togliere gli stracci e suonarla.
+  do set:campana_suonata;res:+1;fac:civili-2;susp:corona+1
+  to C04_CAMPANA_SUONA
+- via: Non toccarla.
+  rep
+
+# C04_CAMPANA_SI cam=campana_borgo
+È fredda, e dentro il freddo c’è un’altra campana, molto più grande, che ha appena finito di suonare.
+Viene da ovest.
+>C04_CAMPANA
+
+# C04_CAMPANA_NO cam=campana_borgo
+Un ronzio che vi resta nei denti. Edran, dalla porta, vi guarda come si guarda chi mette il piede su un ponte marcio.
+>C04_CAMPANA
+
+# C04_CAMPANA_MAGIA cam=campana_borgo
+vala| Questa non fa niente. Ripete. C’è un filo che parte da qui e uno che parte da lì, e laggiù. Vanno tutti dalla stessa parte. A Laen’dor.
+>C04_CAMPANA
+
+# C04_CAMPANA_SUONA cam=campana_borgo
+Suona una volta sola, e per un attimo è soltanto una campana. Poi, al pozzo, una donna chiama una bambina e si ferma dopo la prima sillaba.
+Nessuno vi grida contro. Edran viene, rimette gli stracci, stringe il nodo.
+edran| Si chiamava Ila. Lo so perché l’avevo scritto. Sul legno. Adesso vado a vedere se c’è ancora.
++set:ila_perduta;npc:edran=ostile
+{present:jhoren} Jhoren scrive ILA in fondo a una pagina, grande, e soffia sull’inchiostro finché non è asciutto.
+
+# C04_LOCANDA cam=locanda
+{npc:edran=ostile} La locanda è aperta. L’oste no. Vi mette davanti quattro scodelle senza guardarvi e ne porta via una quando si accorge di aver contato male.
+{!npc:edran=ostile} La locanda ha tre tavoli e una zuppa di cavolo. Il cavolo c’è davvero.
+{present:vala;!mem:vala_zuppa=sacrificato} vala| A Mythern il cavolo bisognava immaginarlo.
+{flag:carro_salvo} Sul tavolo c’è pane bianco. Per una sera, ce n’è per tutti.
+{flag:senza_viveri} Mangiate in fretta. Era da ieri.
+- dormi: Prendere una stanza e dormire.
+  do set:notte_borgo
+  to C04_RINTOCCHI
+- voci: Ascoltare i discorsi degli altri tavoli.
+  chk leader intuizione 12
+  ok clue:voci_strade > C04_LOCANDA_VOCI
+  ko time:30 > C04_LOCANDA_NIENTE
+- via: Uscire ancora un poco.
+  rep
+
+# C04_LOCANDA_VOCI cam=locanda
+«I primi avevano una corona con le punte sottili. Quelli dopo, una corona piena, come un piatto. Si salutavano, ma storto.»
+«Ai secondi ho chiesto: di chi siete? E quello con il panno rosso ha guardato la lista per rispondermi.»
++clue:insegne_due
+>C04_LOCANDA
+
+# C04_LOCANDA_NIENTE cam=locanda
+Quando vi avvicinate parlano di capre. Quando vi allontanate anche: forse parlavano davvero di capre.
+>C04_LOCANDA
+
+// --- la notte ---
+# C04_RINTOCCHI cam=locanda
+Tre colpi lunghi. Uno breve. Uno spazio.
+Dalla finestra si vede la campana. È ferma, con i suoi stracci.
+{heart:portato} Nel buio della stanza il cuore risponde. Un battito indietro, come chi impara una canzone.
+Poi, da una casa vicina, qualcuno chiama un nome. Lo ripete. Lo ripete come una domanda.
+- aiuta: Andare a vedere.
+  do set:notte_aiuto;time:90
+  to C04_NOTTE
+- dormi: Restare a letto. Domani si cammina.
+  do rest:lungo;time:480;set:notte_dormita
+  to C04_MATTINA
+- cuore: Coprire il cuore, perché smetta di rispondere.
+  if heart:portato
+  chk leader ts_sag 13
+  ok res:-1;set:cuore_zitto > C04_RINTOCCHI_ZITTO
+  ko res:+1 > C04_RINTOCCHI_PARLA
+
+# C04_RINTOCCHI_ZITTO cam=locanda
+Una mano sopra, senza stringere. Tre lunghi. Nella pausa, prima del breve, il cuore si ferma ad ascoltare quella mano.
+Fuori, la campana sbaglia un colpo.
+>C04_RINTOCCHI
+
+# C04_RINTOCCHI_PARLA cam=locanda
+Il cuore copia. Copia la campana, poi copia voi, poi per un istante è la campana che copia lui.
+>C04_RINTOCCHI
+
+# C04_NOTTE cam=gruppo
+Un bambino sta in piedi al centro di una stanza. Un uomo è in ginocchio davanti a lui e non lo tocca.
+«Mi guarda e mi dà del voi» dice l’uomo.
+- racconta: Jhoren gli chiede di raccontare una cosa qualsiasi di suo padre.
+  chk jhoren intrattenere 13
+  ok set:bambino_salvo;wit:padre_borgo;fac:civili+2 > C04_NOTTE_SI
+  ko set:bambino_fragile;fac:civili+1 > C04_NOTTE_META
+- mestiere: Aldren si siede accanto all’uomo. «Che lavoro fate? Fatelo.»
+  chk aldren intuizione 13
+  ok set:bambino_salvo;fac:civili+2 > C04_NOTTE_MANI
+  ko set:bambino_fragile;fac:civili+1 > C04_NOTTE_META
+- protezione: Vala traccia un cerchio attorno al letto.
+  need slot:vala.1 ! Vala non ha più incantesimi.
+  chi vala
+  cost Slot di 1°
+  do slot:vala.1;set:bambino_salvo;clue:campana_lontana;fac:civili+1
+  to C04_NOTTE_CERCHIO
+- prega: Myros prega con loro, ad alta voce.
+  chk myros religione 13
+  ok set:bambino_salvo;fac:civili+2;fac:ordine+1 > C04_NOTTE_PREGA
+  ko set:bambino_fragile;fac:civili+1 > C04_NOTTE_META
+- resta: Restare con loro fino all’alba, senza saper fare altro.
+  do set:bambino_fragile;fac:civili+1
+  to C04_NOTTE_META
+
+# C04_NOTTE_SI cam=gruppo
+«Ha un cerotto sul pollice» dice il bambino. «Sempre. Sbaglia sempre lo stesso dito.» Poi dice: «Papà». Come se fosse la fine della frase.
+jhoren| Me lo fate scrivere? Il pollice. Solo il pollice.
+>C04_NOTTE_FINE
+
+# C04_NOTTE_MANI cam=gruppo
+L’uomo intreccia vimini. Le mani gli tremano, poi smettono. Il bambino guarda il cesto, guarda le mani, gli passa il giunco giusto.
+Aldren resta seduto anche dopo. Non dice perché.
+>C04_NOTTE_FINE
+
+# C04_NOTTE_CERCHIO cam=gruppo
+Il gesso stride. Fuori, un ultimo rintocco arriva fino alla porta e si ferma lì, come un cane davanti a una soglia.
+vala| Tiene finché resta il gesso. Non lavate per terra.
+>C04_NOTTE_FINE
+
+# C04_NOTTE_PREGA cam=gruppo
+La preghiera ha dentro una fila di nomi. Myros, al posto di quelli dei santi, mette quelli della casa. Il bambino li ripete tutti.
+{mem:myros_voto=sacrificato} myros| Non so più se ci credo. Funziona lo stesso.
+>C04_NOTTE_FINE
+
+# C04_NOTTE_META cam=gruppo
+All’alba il bambino chiama l’uomo per nome. Non «papà»: per nome, come un vicino.
+L’uomo dice che va bene. Dice che da qualche parte si comincia.
+>C04_NOTTE_FINE
+
+# C04_NOTTE_FINE cam=locanda
++rest:breve;time:240
+Di sonno ne resta poco. Dormite vestiti, con la candela accesa.
+>C04_MATTINA
+
+# C04_MATTINA cam=gruppo
++set:mattina
+{flag:notte_dormita} Vi svegliate riposati. Nella casa accanto non chiama più nessuno. L’oste dice che è passata, e non dice che cosa.
+{flag:bambino_salvo} Sul davanzale qualcuno ha lasciato quattro uova e un cesto di vimini troppo grande per quattro uova.
+{flag:bambino_fragile} Sul davanzale qualcuno ha lasciato quattro uova. Un bambino vi guarda dalla porta e saluta con la mano.
+{present:jhoren;flag:nomi_borgo_scritti} Jhoren conta i nomi nel diario. Quarantuno. Li riconta.
+{present:jhoren;flag:nomi_rubati} Jhoren conta i nomi nel diario. Quarantadue. Uno si è scolorito nella notte: quello di chi aveva detto di no.
+
+# C04_STRADA cam=edran
+La strada per Laen’dor esce dall’altra parte del paese. Un giorno di cammino, dice la pietra.
+{!flag:notte_borgo} È ancora pomeriggio. Camminereste di notte.
+{present:aldren} aldren| Devo vedere se c’è ancora qualcuno da ricordare.
+{status:aldren=perduto} vala| Se lui è rimasto là dentro, il posto da cui veniva è l’unica cosa che ci può dire perché.
+{!present:aldren;!status:aldren=perduto} jhoren| Aveva detto Laen’dor. Una volta sola. Andiamoci noi.
+- muli: Chiedere a Tarso un mulo.
+  if flag:viandante_amico;(flag:muli_salvi|flag:carro_salvo)
+  do item+:mulo;fac:civili+1
+  to C04_STRADA_MULO
+- copia: Lasciare a Edran una copia dei nomi.
+  if flag:nomi_borgo_scritti
+  chi jhoren
+  do copy:nomi_borgo;verify:nomi_borgo;time:60;set:copia_borgo
+  to C04_STRADA_COPIA
+- parti: Partire.
+  do quest:nomi=partiti;goto:piana@inizio
+- via: Restare ancora.
+  rep
+
+# C04_STRADA_MULO cam=edran
+viandante| Prendete la grigia. Morde solo chi le è simpatico.
+>C04_STRADA
+
+# C04_STRADA_COPIA cam=edran
+Jhoren copia quarantuno nomi su due fogli del registro delle capre. Edran li inchioda sotto la tavoletta liscia.
+edran| Così, se dimentichiamo chi siamo, almeno sappiamo in quanti.
+>C04_STRADA

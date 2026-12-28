@@ -1,0 +1,4 @@
+{"id":"fossa","name":"Il giudizio","map":"eco_fossa","objective":"Resistere all’altro Myros","objectiveText":"Abbatti il doppio e le lame, oppure usa «Aprire le mani»: due prove riuscite pongono fine allo scontro senza un vincitore.",
+"enemies":[{"def":"doppio","x":18,"z":11},{"def":"lama_sospesa","x":15,"z":13},{"def":"lama_sospesa","x":21,"z":13}],"party":[{"x":18,"z":17}],
+"goal":{"type":"sconfiggi"},"nonLethal":true,"special":[{"id":"tregua","label":"Aprire le mani","actor":"myros","save":"car","dc":13,"need":2,"hint":"TS Carisma CD 13. Riconoscere la colpa invece di combatterla. Servono due successi."}],
+"onWin":"C02_FOSSA_VINTO","onLose":"C02_FOSSA_PERSO","onSpecial":"C02_FOSSA_TREGUA"}

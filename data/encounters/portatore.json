@@ -1,0 +1,3 @@
+{"id":"portatore","name":"Il cavaliere senza volto","map":"ponte","objective":"Hai scelto di combatterlo","objectiveText":"Abbatterlo ha un prezzo che non conosci. Puoi abbassare le armi in qualsiasi momento.",
+"enemies":[{"def":"portatore","x":32,"z":13}],"party":[{"x":29,"z":13},{"x":26,"z":13},{"x":27,"z":14}],
+"goal":{"type":"sconfiggi"},"nonLethal":true,"retreat":{"label":"Abbassare le armi","next":"C03_PORTATORE_RITIRATA"},"onWin":"C03_PORTATORE_VINTO","onLose":"C03_PORTATORE_PERSO"}

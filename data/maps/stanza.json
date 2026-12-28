@@ -1,0 +1,214 @@
+{
+ "id": "stanza",
+ "name": "La stanza",
+ "subtitle": "Epilogo",
+ "chapter": 13,
+ "music": "tema-principale",
+ "ambience": [
+  "candele"
+ ],
+ "theme": "stanza",
+ "intro": "C13_STANZA",
+ "safe": true,
+ "grid": [
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbooooooooooobbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbb"
+ ],
+ "elev": [
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000"
+ ],
+ "spawns": {
+  "porta": { "x": 8, "z": 11, "rot": 3.14 }
+ },
+ "entities": [
+  { "id": "diario13", "kind": "oggetto", "x": 8, "z": 7, "label": "Il diario", "node": "C13_DIARIO", "r": 1.5 },
+  { "id": "gabbia13", "kind": "oggetto", "x": 5, "z": 5, "label": "La mensola della gabbietta", "node": "C13_GABBIA", "r": 1.4 },
+  { "id": "finestra13", "kind": "oggetto", "x": 11, "z": 5, "label": "La finestra", "node": "C13_FINESTRA", "r": 1.4 },
+  {
+   "id": "scarpe13",
+   "kind": "oggetto",
+   "x": 4,
+   "z": 7,
+   "label": "Una punta di carta",
+   "node": "C13_SCARPE",
+   "r": 1.2,
+   "if": [
+    "wit:fornaia"
+   ]
+  },
+  {
+   "id": "penna13",
+   "kind": "oggetto",
+   "x": 7,
+   "z": 5,
+   "label": "Una penna di corvo",
+   "node": "C13_PENNA",
+   "r": 1.1,
+   "if": [
+    "wit:senti"
+   ]
+  },
+  {
+   "id": "terra13",
+   "kind": "oggetto",
+   "x": 13,
+   "z": 7,
+   "label": "Un vaso di terra",
+   "node": "C13_TERRA",
+   "r": 1.2,
+   "if": [
+    "wit:vecchio"
+   ]
+  },
+  {
+   "id": "spigolo13",
+   "kind": "oggetto",
+   "x": 13,
+   "z": 9,
+   "label": "Uno spigolo di legno",
+   "node": "C13_SPIGOLO",
+   "r": 1.2,
+   "if": [
+    "wit:smarrita"
+   ]
+  },
+  {
+   "id": "nomi13",
+   "kind": "oggetto",
+   "x": 4,
+   "z": 9,
+   "label": "Un foglio con quarantuno nomi",
+   "node": "C13_NOMI",
+   "r": 1.2,
+   "if": [
+    "wit:nomi_borgo"
+   ]
+  },
+  {
+   "id": "tavoletta13",
+   "kind": "oggetto",
+   "x": 13,
+   "z": 11,
+   "label": "Una tavoletta di pietra",
+   "node": "C13_TAVOLETTA",
+   "r": 1.2,
+   "if": [
+    "clue:eraine"
+   ]
+  },
+  {
+   "id": "ago13",
+   "kind": "oggetto",
+   "x": 4,
+   "z": 11,
+   "label": "Un ago e un pezzo di orlo",
+   "node": "C13_AGO",
+   "r": 1.2,
+   "if": [
+    "wit:ricamatrice"
+   ]
+  }
+ ],
+ "props": [
+  { "m": "tavolo_diario", "x": 8, "z": 6.8, "s": 1, "r": 0, "solid": 0.8 },
+  { "m": "sedia", "x": 9.4, "z": 7.8, "s": 1, "r": 2.6 },
+  { "m": "mensola", "x": 5, "z": 4.1, "s": 1, "r": 0, "solid": 0.4 },
+  {
+   "m": "gabbietta",
+   "x": 5,
+   "z": 4.1,
+   "s": 1,
+   "r": 0.3,
+   "y": 1.02,
+   "if": [
+    "!flag:resta_jhoren"
+   ]
+  },
+  { "m": "finestra", "x": 11, "z": 3.7, "s": 1, "r": 0 },
+  { "m": "mensola", "x": 3.2, "z": 8, "s": 1, "r": 1.57, "solid": 0.4 },
+  { "m": "mensola", "x": 13.9, "z": 8, "s": 1, "r": -1.57, "solid": 0.4 },
+  { "m": "letto", "x": 12.4, "z": 5.2, "s": 0.9, "r": 1.57, "solid": 0.5 },
+  { "m": "scaffale", "x": 3.2, "z": 10.4, "s": 0.7, "r": 1.57, "solid": 0.4, "v": 2 },
+  { "m": "candelabro", "x": 9.8, "z": 5, "s": 0.8, "r": 0, "solid": 0.3 },
+  {
+   "m": "foglio_oggetto",
+   "x": 3.2,
+   "z": 7,
+   "s": 1,
+   "r": 0,
+   "y": 1,
+   "v": 0,
+   "if": [
+    "wit:fornaia"
+   ]
+  },
+  {
+   "m": "foglio_oggetto",
+   "x": 3.2,
+   "z": 9,
+   "s": 1,
+   "r": 0,
+   "y": 1,
+   "v": 1,
+   "if": [
+    "wit:nomi_borgo"
+   ]
+  },
+  {
+   "m": "foglio_oggetto",
+   "x": 13.9,
+   "z": 7,
+   "s": 1,
+   "r": 0,
+   "y": 1,
+   "v": 2,
+   "if": [
+    "wit:vecchio"
+   ]
+  },
+  {
+   "m": "foglio_oggetto",
+   "x": 13.9,
+   "z": 9,
+   "s": 1,
+   "r": 0,
+   "y": 1,
+   "v": 3,
+   "if": [
+    "wit:smarrita"
+   ]
+  }
+ ],
+ "lights": [
+  { "x": 8, "z": 6.6, "y": 1.9, "color": "#ffc070", "int": 14, "dist": 9, "flicker": true },
+  { "x": 11, "z": 5, "y": 2.4, "color": "#9fb4e0", "int": 9, "dist": 8, "flicker": false },
+  { "x": 4, "z": 9, "y": 2, "color": "#ffb060", "int": 5, "dist": 6, "flicker": true }
+ ]
+}

@@ -1,0 +1,5 @@
+/** Statistica su partite casuali: esiti, scontri, nodi mai visti. Uso: npx vite-node tools/campione.ts [n] [prefisso] */
+import { play } from '../tests/bot'; import { NODES } from '../src/core/data';
+const n = Number(process.argv[2] ?? 20), pre = process.argv[3] ?? 'c'; const end: Record<string, number> = {}, fights: Record<string, number> = {}, err: Record<string, number> = {}, seen: Record<string, number> = {}; const t0 = Date.now();
+for (let i = 0; i < n && Date.now() - t0 < 55000; i++) { try { const l = await play(`${pre}${i}`, undefined, { style: (['normale', 'speciale', 'passivo', 'normale'] as const)[i % 4], curious: (i % 5) / 2 }); end[`${l.ending} (${l.s.party.length})`] = (end[`${l.ending} (${l.s.party.length})`] ?? 0) + 1; for (const [k, v] of Object.entries(l.combats)) fights[`${k}:${v}`] = (fights[`${k}:${v}`] ?? 0) + 1; for (const v of l.visited) seen[v] = (seen[v] ?? 0) + 1; } catch (e) { const m = (e as Error).message.slice(0, 420); err[m] = (err[m] ?? 0) + 1; } }
+console.log(JSON.stringify({ sec: (Date.now() - t0) / 1000, end, fights, err, mai: Object.keys(NODES).filter(k => !seen[k]) }, null, 1));

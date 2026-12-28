@@ -1,0 +1,63 @@
+{
+ "id": "eco_foglio",
+ "name": "Una stanza",
+ "subtitle": "In attesa",
+ "chapter": 2,
+ "music": "capitolo-02",
+ "ambience": [
+  "silenzio"
+ ],
+ "theme": "foglio",
+ "intro": "C02_STANZA",
+ "grid": [
+  "                 ",
+  "                 ",
+  "                 ",
+  "      ooooo      ",
+  "    ooooooooo    ",
+  "    ooooooooo    ",
+  "   ooooooooooo   ",
+  "   ooooooooooo   ",
+  "   ooooooooooo   ",
+  "    ooooooooo    ",
+  "    ooooooooo    ",
+  "      ooooo      ",
+  "                 ",
+  "                 ",
+  "                 "
+ ],
+ "elev": [
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000",
+  "00000000000000000"
+ ],
+ "spawns": {
+  "inizio": { "x": 8, "z": 9, "rot": 3.14 }
+ },
+ "entities": [
+  { "id": "foglio", "kind": "oggetto", "x": 8, "z": 7, "label": "Il foglio", "node": "C02_FOGLIO", "r": 2.4 }
+ ],
+ "props": [
+  { "m": "scrivania", "x": 8, "z": 6, "s": 1, "r": 0, "solid": 1 },
+  { "m": "fogli", "x": 4.6, "z": 8, "s": 1, "r": 0.4 },
+  { "m": "fogli", "x": 11.4, "z": 8.4, "s": 1, "r": 1.4 },
+  { "m": "fogli", "x": 5.4, "z": 4.6, "s": 1, "r": 2.2 },
+  { "m": "fogli", "x": 11, "z": 4.4, "s": 1, "r": 3 },
+  { "m": "sedia", "x": 8, "z": 8, "s": 1, "r": 3.14 }
+ ],
+ "lights": [
+  { "x": 8, "z": 6.6, "y": 3.6, "color": "#fff0cc", "int": 22, "dist": 9, "flicker": false }
+ ]
+}

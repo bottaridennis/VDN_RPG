@@ -1,0 +1,43 @@
+{
+ "id": "discesa2",
+ "name": "L’Anello di Pietra",
+ "subtitle": "Capitolo XI · I nomi che restano",
+ "chapter": 11,
+ "music": "capitolo-11",
+ "ambience": [
+  "profondo",
+  "battito"
+ ],
+ "theme": "spirale",
+ "generator": "spirale",
+ "intro": "C11_DISCESA",
+ "grid": [],
+ "spawns": {
+  "inizio": { "x": 40, "z": 21, "rot": -1.57 }
+ },
+ "entities": [
+  { "id": "impronte", "kind": "oggetto", "x": 0, "z": 0, "label": "Le impronte", "node": "C11_IMPRONTE", "phi": 3.2, "r": 1.9 },
+  { "id": "nicchia", "kind": "oggetto", "x": 0, "z": 0, "label": "Il gradino largo", "node": "C11_NICCHIA", "phi": 9.4, "off": 1, "r": 1.8 },
+  { "id": "fondo", "kind": "uscita", "x": 0, "z": 0, "phi": 14.6, "r": 1.7, "label": "Entrare nella sala cava", "node": "C11_FONDO" }
+ ],
+ "props": [
+  { "m": "nicchia", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 9.4, "off": 2.1 },
+  { "m": "elmo", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 3.4, "off": 0.7 },
+  { "m": "elmo", "x": 0, "z": 0, "s": 1, "r": 1, "phi": 7.1, "off": -0.6 },
+  { "m": "fagotti", "x": 0, "z": 0, "s": 0.8, "r": 0, "phi": 6.6, "off": 0.9 },
+  { "m": "portale", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 14.8 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 0.6, "off": 1.5 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 3.6, "off": 1.5 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 6.7, "off": 1.5 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 9.6, "off": 1.5 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 12.4, "off": 1.5 }
+ ],
+ "lights": [
+  { "x": 0, "z": 0, "y": 1.8, "color": "#ff8a3a", "int": 8, "dist": 9, "flicker": true, "phi": 0.6, "off": 1.2 },
+  { "x": 0, "z": 0, "y": 1.8, "color": "#ff8a3a", "int": 8, "dist": 9, "flicker": true, "phi": 3.6, "off": 1.2 },
+  { "x": 0, "z": 0, "y": 1.8, "color": "#ff8a3a", "int": 8, "dist": 9, "flicker": true, "phi": 6.7, "off": 1.2 },
+  { "x": 0, "z": 0, "y": 1.8, "color": "#ff8a3a", "int": 8, "dist": 9, "flicker": true, "phi": 9.6, "off": 1.2 },
+  { "x": 0, "z": 0, "y": 1.8, "color": "#ff8a3a", "int": 8, "dist": 9, "flicker": true, "phi": 12.4, "off": 1.2 },
+  { "x": 0, "z": 0, "y": 1, "color": "#3fae8a", "int": 16, "dist": 14, "flicker": false, "phi": 14.8, "off": -1 }
+ ]
+}

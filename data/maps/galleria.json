@@ -1,0 +1,143 @@
+{
+ "id": "galleria",
+ "name": "I gradini bianchi",
+ "subtitle": "Capitolo III · La catena del custode",
+ "chapter": 3,
+ "music": "capitolo-03",
+ "ambience": [
+  "profondo"
+ ],
+ "theme": "galleria",
+ "grid": [
+  "####################################################",
+  "####################################################",
+  "####################################################",
+  "####################################################",
+  "####################################################",
+  "#############################..########.############",
+  "###########################................#########",
+  "##########################.......s..........########",
+  "########################.s..................########",
+  "######################......................########",
+  "##############...............######.........########",
+  "############................#######.................",
+  "###########.................########................",
+  "##########..ss..............##########.##...........",
+  "#########....s.............###############..........",
+  "#.......s.....####..s..s..##################........",
+  ".............######....s..##########################",
+  ".....s......#########..s############################",
+  "...........##########...############################",
+  "#........############...############################",
+  "#####################...############################",
+  "#####################...############################",
+  "######################.#############################"
+ ],
+ "elev": [
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii",
+  "001112233344455566677888999aaabbcccdddeeefffgghhhiii"
+ ],
+ "spawns": {
+  "inizio": { "x": 3, "z": 17, "rot": 1.57 },
+  "cunicolo": { "x": 22, "z": 17, "rot": 3.14 }
+ },
+ "entities": [
+  {
+   "id": "fuga",
+   "kind": "innesco",
+   "x": 5,
+   "z": 17,
+   "r": 3,
+   "node": "C03_FUGA",
+   "once": true,
+   "if": [
+    "flag:catena_rotta"
+   ]
+  },
+  {
+   "id": "lastre",
+   "kind": "oggetto",
+   "x": 14,
+   "z": 10,
+   "label": "Esaminare le lastre",
+   "node": "C03_LASTRE",
+   "r": 2,
+   "if": [
+    "!flag:catena_rotta"
+   ]
+  },
+  {
+   "id": "cunicolo",
+   "kind": "uscita",
+   "x": 22,
+   "z": 20,
+   "r": 1.8,
+   "label": "Il cunicolo laterale",
+   "node": "C03_VOCI",
+   "if": [
+    "!flag:catena_rotta"
+   ]
+  },
+  {
+   "id": "fenditura",
+   "kind": "uscita",
+   "x": 49,
+   "z": 13,
+   "label": "La fenditura",
+   "node": "C03_FENDITURA",
+   "r": 1.6,
+   "if": [
+    "!flag:catena_rotta"
+   ]
+  }
+ ],
+ "props": [
+  { "m": "lastra", "x": 12.4, "z": 9.8, "s": 1, "r": 0.5 },
+  { "m": "lastra", "x": 15, "z": 9.2, "s": 1.1, "r": 0 },
+  { "m": "lastra", "x": 26, "z": 5.6, "s": 1, "r": 0.4 },
+  { "m": "lastra", "x": 33, "z": 4.9, "s": 1, "r": 0 },
+  { "m": "lastra", "x": 40, "z": 5.4, "s": 1.1, "r": -0.3 },
+  { "m": "lastra", "x": 5, "z": 14.4, "s": 1, "r": 0 },
+  { "m": "fenditura", "x": 51, "z": 13, "s": 1, "r": -1.57 },
+  { "m": "stalagmite", "x": 23.69, "z": 10.56, "s": 0.54, "r": 4.64, "solid": 0.4 },
+  { "m": "stalagmite", "x": 31.68, "z": 6, "s": 0.47, "r": 3.7, "solid": 0.4 },
+  { "m": "stalagmite", "x": 41.74, "z": 9.05, "s": 0.76, "r": 5.2, "solid": 0.4 },
+  { "m": "stalagmite", "x": 36.32, "z": 9.95, "s": 0.43, "r": 2.05, "solid": 0.4 },
+  { "m": "stalagmite", "x": 4.88, "z": 17.77, "s": 0.77, "r": 4.08, "solid": 0.4 },
+  { "m": "stalagmite", "x": 3.12, "z": 14.75, "s": 0.74, "r": 3.52, "solid": 0.4 },
+  { "m": "stalagmite", "x": 46.53, "z": 14.44, "s": 0.6, "r": 0.04, "solid": 0.4 },
+  { "m": "stalagmite", "x": 39.73, "z": 5.76, "s": 0.5, "r": 5.5, "solid": 0.4 },
+  { "m": "stalagmite", "x": 19.8, "z": 15.13, "s": 0.56, "r": 0.62, "solid": 0.4 },
+  { "m": "stalagmite", "x": 10.28, "z": 16.15, "s": 0.53, "r": 4.97, "solid": 0.4 },
+  { "m": "stalagmite", "x": 15.16, "z": 14.19, "s": 0.44, "r": 1.98, "solid": 0.4 },
+  { "m": "stalagmite", "x": 25.2, "z": 13.82, "s": 0.44, "r": 1.6, "solid": 0.4 }
+ ],
+ "lights": [
+  { "x": 6, "z": 17, "y": 2.4, "color": "#cfe6da", "int": 7, "dist": 9, "flicker": false },
+  { "x": 22, "z": 12, "y": 2.6, "color": "#cfe6da", "int": 8, "dist": 10, "flicker": false },
+  { "x": 38, "z": 9, "y": 2.6, "color": "#cfe6da", "int": 8, "dist": 10, "flicker": false },
+  { "x": 50, "z": 13, "y": 2.4, "color": "#fff2d0", "int": 18, "dist": 11, "flicker": false },
+  { "x": 22, "z": 21, "y": 1.6, "color": "#ff9a4a", "int": 5, "dist": 6, "flicker": true }
+ ]
+}

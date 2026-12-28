@@ -1,0 +1,109 @@
+{
+ "id": "archivio_ferro",
+ "name": "L’archivio di ferro",
+ "subtitle": "La torre senza finestre",
+ "chapter": 6,
+ "music": "capitolo-06",
+ "ambience": [
+  "silenzio"
+ ],
+ "theme": "ferro",
+ "intro": "C06_ARCHIVIO",
+ "grid": [
+  "bbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbtttttttttttttttttttbbb",
+  "bbbbbbbbbbbtttbbbbbbbbbbb",
+  "bbbbbbbbbbbtttbbbbbbbbbbb",
+  "bbbbbbbbbbbtttbbbbbbbbbbb",
+  "bbbbbbbbbbbtttbbbbbbbbbbb",
+  "bbbbbbbbbbbtttbbbbbbbbbbb",
+  "bbbbbbbbbbbbbbbbbbbbbbbbb"
+ ],
+ "elev": [
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000",
+  "0000000000000000000000000"
+ ],
+ "spawns": {
+  "porta": { "x": 12, "z": 18, "rot": 3.14 }
+ },
+ "entities": [
+  { "id": "cassa_ferro", "kind": "oggetto", "x": 12, "z": 7, "label": "La cassa di ferro", "node": "C06_CASSA", "r": 1.9 },
+  { "id": "gabbia_grande", "kind": "oggetto", "x": 17, "z": 8, "label": "La gabbia", "node": "C06_GABBIA", "r": 2 },
+  { "id": "scaffali", "kind": "oggetto", "x": 6, "z": 13, "label": "Gli elenchi di carico", "node": "C06_CARICO", "r": 1.9 },
+  { "id": "segno", "kind": "oggetto", "x": 19, "z": 13, "label": "Un marchio sullo scaffale", "node": "C06_SEGNO", "r": 1.9, "once": true },
+  { "id": "uscita", "kind": "uscita", "x": 12, "z": 21, "label": "Uscire dall’archivio", "node": "C06_ARCHIVIO_ESCI", "r": 1.4 }
+ ],
+ "props": [
+  { "m": "cassa_ferro", "x": 12, "z": 5.6, "s": 1, "r": 0, "solid": 0.8 },
+  { "m": "gabbia_grande", "x": 17, "z": 6.8, "s": 1.05, "r": 0, "solid": 0.8 },
+  {
+   "m": "cuore_in_cassa",
+   "x": 17,
+   "z": 6.8,
+   "s": 1,
+   "r": 0,
+   "if": [
+    "heart:corona"
+   ]
+  },
+  { "m": "scaffale", "x": 4.3, "z": 4.2, "s": 1.05, "r": 0, "solid": 0.5, "v": 0 },
+  { "m": "scaffale", "x": 6.4, "z": 4.2, "s": 1.05, "r": 0, "solid": 0.5, "v": 2 },
+  { "m": "scaffale", "x": 8.5, "z": 4.2, "s": 1.05, "r": 0, "solid": 0.5, "v": 4 },
+  { "m": "scaffale", "x": 20.4, "z": 4.2, "s": 1.05, "r": 0, "solid": 0.5, "v": 1 },
+  { "m": "scaffale", "x": 4.6, "z": 11.8, "s": 1.05, "r": 0, "solid": 0.5, "v": 1 },
+  { "m": "scaffale", "x": 6.7, "z": 11.8, "s": 1.05, "r": 0, "solid": 0.5, "v": 2 },
+  { "m": "scaffale", "x": 18.2, "z": 11.8, "s": 1.05, "r": 0, "solid": 0.5, "v": 3 },
+  { "m": "scaffale", "x": 20.3, "z": 11.8, "s": 1.05, "r": 0, "solid": 0.5, "v": 4 },
+  { "m": "scaffale", "x": 4.6, "z": 15.6, "s": 1.05, "r": 0, "solid": 0.5, "v": 2 },
+  { "m": "scaffale", "x": 6.7, "z": 15.6, "s": 1.05, "r": 0, "solid": 0.5, "v": 3 },
+  { "m": "scaffale", "x": 18.2, "z": 15.6, "s": 1.05, "r": 0, "solid": 0.5, "v": 4 },
+  { "m": "scaffale", "x": 20.3, "z": 15.6, "s": 1.05, "r": 0, "solid": 0.5, "v": 5 },
+  { "m": "candelabro", "x": 9.4, "z": 7.6, "s": 1, "r": 0, "solid": 0.4 },
+  { "m": "candelabro", "x": 14.8, "z": 14.6, "s": 1, "r": 0, "solid": 0.4 },
+  { "m": "casse", "x": 10, "z": 14.8, "s": 1, "r": 0.4, "solid": 0.6 },
+  { "m": "fogli", "x": 13.6, "z": 10.4, "s": 1, "r": 0.8 }
+ ],
+ "lights": [
+  { "x": 12, "z": 7.4, "y": 1.4, "color": "#ff8a4a", "int": 9, "dist": 8, "flicker": true },
+  { "x": 9.4, "z": 8, "y": 2, "color": "#ffb060", "int": 9, "dist": 8, "flicker": true },
+  { "x": 17, "z": 8.4, "y": 3, "color": "#8fb4e0", "int": 9, "dist": 8, "flicker": false },
+  { "x": 14.6, "z": 14.4, "y": 2, "color": "#ffb060", "int": 9, "dist": 8, "flicker": true },
+  { "x": 12, "z": 19, "y": 2, "color": "#cfdcea", "int": 4, "dist": 6, "flicker": false }
+ ]
+}

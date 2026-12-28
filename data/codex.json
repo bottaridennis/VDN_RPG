@@ -1,0 +1,1911 @@
+{
+ "speakers": {
+  "aldren": {
+   "name": "Aldren",
+   "portrait": "portrait-aldren",
+   "color": "#cda476"
+  },
+  "myros": {
+   "name": "Myros",
+   "portrait": "portrait-myros",
+   "color": "#a9bfd6"
+  },
+  "vala": {
+   "name": "Vala",
+   "portrait": "portrait-vala",
+   "color": "#8ba7ea"
+  },
+  "jhoren": {
+   "name": "Jhoren",
+   "portrait": "portrait-jhoren",
+   "color": "#dbb165"
+  },
+  "pastore": {
+   "name": "Il pastore",
+   "color": "#b9b29a"
+  },
+  "donna": {
+   "name": "Lei",
+   "portrait": "npc-donna",
+   "color": "#d9a08c"
+  },
+  "doppio": {
+   "name": "L’altro Myros",
+   "portrait": "npc-doppio",
+   "color": "#8f98a6"
+  },
+  "libro": {
+   "name": "Il libro",
+   "portrait": "npc-precettori",
+   "color": "#d0a860"
+  },
+  "voce": {
+   "name": "Una voce",
+   "color": "#8fa39a"
+  },
+  "cuore": {
+   "name": "Il cuore",
+   "portrait": "npc-cuore",
+   "color": "#a8565f"
+  },
+  "portatore": {
+   "name": "Il cavaliere senza volto",
+   "portrait": "npc-portatore",
+   "color": "#9db8ab"
+  },
+  "rilevatrice": {
+   "name": "La Rilevatrice",
+   "color": "#c4b08a"
+  },
+  "pozzo": {
+   "name": "Dal pozzo",
+   "portrait": "npc-pozzo",
+   "color": "#6fa3b3"
+  },
+  "viandante": {
+   "name": "Il viandante",
+   "color": "#b8a27a"
+  },
+  "edran": {
+   "name": "Edran",
+   "color": "#a9a48c"
+  },
+  "vecchia": {
+   "name": "La donna del pozzo",
+   "color": "#b7a8a0"
+  },
+  "madre": {
+   "name": "La donna della porta verde",
+   "color": "#c9a27c"
+  },
+  "bambina": {
+   "name": "La bambina",
+   "color": "#e0c490"
+  },
+  "neria": {
+   "name": "Neria",
+   "color": "#b89c8c"
+  },
+  "berrin": {
+   "name": "Berrin",
+   "color": "#a8a8a0"
+  },
+  "sergente": {
+   "name": "Il sergente",
+   "color": "#c07a6a"
+  },
+  "carrettiere": {
+   "name": "Il carrettiere",
+   "color": "#c2a878"
+  },
+  "profuga": {
+   "name": "La donna con la porta",
+   "color": "#9fb0b8"
+  },
+  "odran": {
+   "name": "Odran",
+   "color": "#c4ccd4"
+  },
+  "vaeron": {
+   "name": "Vaeron",
+   "color": "#c9bd8c"
+  },
+  "copista": {
+   "name": "La copista",
+   "color": "#c8c0a0"
+  },
+  "studente": {
+   "name": "Lo studente",
+   "color": "#b8c49c"
+  },
+  "impiegato": {
+   "name": "L’impiegato",
+   "color": "#a8a49a"
+  },
+  "serev": {
+   "name": "Serev",
+   "color": "#c9c3b0"
+  },
+  "aster": {
+   "name": "Aster",
+   "color": "#b4b8c4"
+  },
+  "portiere": {
+   "name": "Il portiere",
+   "color": "#c2ae8a"
+  },
+  "ilenne": {
+   "name": "Ilenne",
+   "color": "#d6bc94"
+  },
+  "fornaia": {
+   "name": "La fornaia",
+   "color": "#e0ceb0"
+  },
+  "barcaiolo": {
+   "name": "Un barcaiolo",
+   "color": "#9cb8c4"
+  },
+  "barcaiola": {
+   "name": "Una barcaiola",
+   "color": "#a4c4b8"
+  },
+  "cappellano": {
+   "name": "Il cappellano",
+   "color": "#b8b0a8"
+  },
+  "messaggero": {
+   "name": "Il messaggero",
+   "color": "#c89888"
+  },
+  "dera": {
+   "name": "Dera",
+   "color": "#cfa88c"
+  },
+  "senti": {
+   "name": "Senti",
+   "color": "#e2c88c"
+  },
+  "vecchio": {
+   "name": "Il vecchio",
+   "color": "#b8a888"
+  },
+  "ruel": {
+   "name": "Capitano Ruel",
+   "color": "#b0b8c8"
+  },
+  "teren": {
+   "name": "Teren",
+   "color": "#c4ccd0"
+  },
+  "smarrita": {
+   "name": "La donna con la chiave",
+   "color": "#b8b4d0"
+  },
+  "perduto": {
+   "name": "Un soldato",
+   "color": "#a8a4a0"
+  },
+  "sentinella": {
+   "name": "La sentinella",
+   "color": "#b4aca4"
+  },
+  "pergamena": {
+   "name": "Una pergamena",
+   "color": "#e6d9b6"
+  },
+  "cugina": {
+   "name": "La donna con la coperta",
+   "color": "#c4b4a8"
+  },
+  "ricamatrice": {
+   "name": "La donna che cuce",
+   "color": "#c8a4a4"
+  },
+  "delegata": {
+   "name": "La delegata della reggente",
+   "color": "#c9b26c"
+  },
+  "delegato": {
+   "name": "Il delegato del principe",
+   "color": "#8c9cc4"
+  }
+ },
+ "clues": {
+  "tre_registri": {
+   "title": "Uomini che contano",
+   "kind": "fatto",
+   "text": "Due giorni prima di noi, tre persone con registri e strumenti sono salite verso la montagna. Non cercavano pascoli: contavano le pietre."
+  },
+  "nome_svuotato": {
+   "title": "Un paese senza nome",
+   "kind": "fatto",
+   "text": "Il pastore non mente e non è confuso. Ricorda i tetti, il campanile, il pane del sabato. Il nome del suo paese non c’è più."
+  },
+  "ritmo_edicola": {
+   "title": "Tre lunghi, uno breve",
+   "kind": "fatto",
+   "text": "Sull’edicola del crinale qualcuno ha inciso la stessa figura, molte volte: tre tratti lunghi, uno breve, uno spazio."
+  },
+  "corona_rilievi": {
+   "title": "Il sigillo della corona spezzata",
+   "kind": "fatto",
+   "text": "Un registro di misure dell’Anello, chiuso da un sigillo: una corona spezzata sopra un milite inginocchiato. Alla voce «contenuto» è scritto: un organo, da trasferire."
+  },
+  "osserva": {
+   "title": "La pietra non è vuota",
+   "kind": "ipotesi",
+   "text": "Secondo Vala qualcosa, sotto, osserva. Non ci aspetta: ci riconosce."
+  },
+  "segno_prestito": {
+   "title": "Il segno del prestito",
+   "kind": "fatto",
+   "text": "Nella nicchia della spirale c’è un segno che Jhoren ha visto nei contratti di Mythern: una cosa lasciata al posto di un’altra, fino al compimento di un patto."
+  },
+  "quinti_passi": {
+   "title": "Cinque passi",
+   "kind": "contraddizione",
+   "text": "Siamo in quattro. Sui gradini, per un tratto, i passi erano cinque."
+  },
+  "cuore_ritmo": {
+   "title": "Il cuore imita",
+   "kind": "fatto",
+   "text": "Tre impulsi lunghi, uno breve, una pausa. Quando lo si ascolta, il cuore cambia passo e copia quello di chi ascolta. Nella pausa non ascolta nessuno."
+  },
+  "reliquie_vive": {
+   "title": "Reliquie vive",
+   "kind": "ipotesi",
+   "text": "I testi senza autore parlano di organi sopravvissuti ai loro corpi, che continuano a pensare, a ricordare, a sognare."
+  },
+  "filo_nord": {
+   "title": "Un filo verso il basso",
+   "kind": "fatto",
+   "text": "Il cuore non è la sorgente della magia di questo luogo. Un legame lo attraversa e scende, oltre il corridoio a nord, verso qualcosa che tira."
+  },
+  "ne_sacro": {
+   "title": "Né sacro né profano",
+   "kind": "contraddizione",
+   "text": "Myros ha cercato nel cuore la traccia di un dio o di un demone. Non ha trovato assenza: ha trovato qualcosa a cui la domanda non interessa."
+  },
+  "non_lei": {
+   "title": "Non era lei",
+   "kind": "fatto",
+   "text": "La donna sulla soglia sa ciò che Aldren ricorda di lei. Non sa nient’altro."
+  },
+  "porta_pozzo": {
+   "title": "La porta conduce in basso",
+   "kind": "fatto",
+   "text": "Dietro la porta azzurra non c’è una casa. C’è una scala."
+  },
+  "ordine_teleran": {
+   "title": "L’ordine di Tel-Eran",
+   "kind": "fatto",
+   "text": "Sullo stendardo della Fossa, Myros ha riletto l’ordine che eseguì: chiudere i varchi. Dentro c’erano ancora i civili. In fondo, accanto al sigillo dell’Ordine, una corona spezzata."
+  },
+  "vincolo_due": {
+   "title": "Due vincoli, una catena",
+   "kind": "fatto",
+   "text": "Il libro mostrava due prigionieri legati da un solo ferro: uno in basso, che ha fame, e uno in alto, che lo sorveglia. Spezzare il ferro libera entrambi."
+  },
+  "domande": {
+   "title": "Domande permesse",
+   "kind": "ipotesi",
+   "text": "Il libro voleva essere letto. Vala si è chiesta, per la prima volta, che cosa ci guadagnasse il libro."
+  },
+  "nome_rifiutato": {
+   "title": "Il foglio rifiuta il mio nome",
+   "kind": "fatto",
+   "text": "Jhoren non può scrivere il proprio nome. Chi testimonia non può testimoniare per sé."
+  },
+  "nomi_altrui": {
+   "title": "I nomi degli altri restano",
+   "kind": "fatto",
+   "text": "L’inchiostro tiene i nomi scritti da qualcun altro. Scrivere il nome di chi manca è un modo di trattenerlo."
+  },
+  "profezia": {
+   "title": "Uno di loro rimase indietro",
+   "kind": "ipotesi",
+   "text": "«E allora uno di loro rimase indietro, perché qualcuno doveva ricordare.» La frase era interrotta. Non diceva chi, né che fosse inevitabile."
+  },
+  "ponte_piega": {
+   "title": "Il ponte si piega",
+   "kind": "contraddizione",
+   "text": "Vala conta cinque pietre, Jhoren sette. Un sasso lanciato nel vuoto ricade accanto a noi. Il ponte non è lungo: è ripiegato."
+  },
+  "doppio_vincolo": {
+   "title": "Due ombre",
+   "kind": "fatto",
+   "text": "Il custode proietta due ombre. Una è sua. L’altra è un’immagine fissata sopra la sua: un legame che scende verso il pozzo."
+  },
+  "patto_prestito": {
+   "title": "Non è una serratura, è un patto",
+   "kind": "fatto",
+   "text": "«Il ferro trattiene chi è stato messo a guardia del prigioniero. Se viene infranto, entrambi escono.» Per sostituire ciò che è legato bisogna dare qualcosa che si possiede ancora: un ricordo vero, lasciato volontariamente."
+  },
+  "patto_dubbio": {
+   "title": "Un’iscrizione a metà",
+   "kind": "ipotesi",
+   "text": "Sotto il ponte c’è un testo su una restituzione. Manca metà delle clausole. Jhoren non vuole inventare il resto."
+  },
+  "catena_funzione": {
+   "title": "Aprire una porta",
+   "kind": "fatto",
+   "text": "Il cuore non chiedeva di spezzare un ostacolo. Chiedeva di aprire una porta."
+  },
+  "custode_carne": {
+   "title": "Chi portava il Silenzio",
+   "kind": "fatto",
+   "text": "Il custode aveva una carne e una voce. Credevano che dare un nome alla creatura bastasse a rinchiuderla. Il suo, di nome, si è consumato nell’attesa."
+  },
+  "lastre": {
+   "title": "Le lastre di chi è disceso",
+   "kind": "ipotesi",
+   "text": "Nella galleria bianca c’è una lastra per ogni persona discesa. Vala e Jhoren leggono sulla stessa pietra segni diversi. Da verificare."
+  },
+  "ufficio_nomi": {
+   "title": "L’ufficio dei nomi",
+   "kind": "fatto",
+   "text": "La Rilevatrice lavora per un cancelliere della Corona Spezzata. Censiscono ciò che resta senza testimoni. Il cuore, secondo loro, serve a tenere in ordine i nomi."
+  },
+  "voce_falsa": {
+   "title": "La voce sbagliata",
+   "kind": "contraddizione",
+   "text": "Fuori dalla montagna qualcosa ci ha chiamati con una voce che conoscevamo. Era esatta. Non sapeva fischiare."
+  },
+  "due_inchiostri": {
+   "title": "Due inchiostri",
+   "kind": "fatto",
+   "text": "Nel diario di Jhoren lo spazio vuoto cade fra due boccette diverse. Il nome del paese era stato scritto: qualcosa l’ha tolto dopo."
+  },
+  "mappa_vuota": {
+   "title": "La striscia vuota",
+   "kind": "fatto",
+   "text": "Sulla carta il nome del paese non è stato cancellato. Manca, con un bordo attorno."
+  },
+  "strade_mutano": {
+   "title": "Le strade si spostano",
+   "kind": "fatto",
+   "text": "Fra il fiume e Laen’dor le strade cambiano. Le frecce vengono riscolpite, le strade no."
+  },
+  "convoglio": {
+   "title": "Quattro carri",
+   "kind": "fatto",
+   "text": "Un convoglio ferrato è venuto dalla montagna diretto a ovest. Dietro, a piedi, gente che non camminava volentieri."
+  },
+  "insegne_due": {
+   "title": "Due corone diverse",
+   "kind": "ipotesi",
+   "text": "Si parla di due pattuglie con stemmi simili: una corona dalle punte sottili, una corona piena."
+  },
+  "campana_ferma": {
+   "title": "La campana che non si muove",
+   "kind": "fatto",
+   "text": "Al villaggio la campana suona ogni sera senza muoversi: tre lunghi, uno breve. La mattina, qualcuno ha perso una parola."
+  },
+  "campana_lontana": {
+   "title": "La campana ripete",
+   "kind": "fatto",
+   "text": "Quella del villaggio non suona: ripete. Il richiamo parte da ovest, da Laen’dor."
+  },
+  "bando_censimento": {
+   "title": "Il bando del censimento",
+   "kind": "fatto",
+   "text": "Solo chi è iscritto nel registro della giurisdizione può usare le vie comuni."
+  },
+  "sigillo_tolto": {
+   "title": "Il sigillo grattato via",
+   "kind": "fatto",
+   "text": "I bandi portavano un sigillo di cera scura. Edran l’ha tolto. A ogni ristampa, il testo è diventato più severo."
+  },
+  "bordo_nome": {
+   "title": "Il posto del nome",
+   "kind": "ipotesi",
+   "text": "Il nome del paese non è stato distrutto. È stato portato via intero, e il suo posto è rimasto aperto."
+  },
+  "doppia_colonna": {
+   "title": "La seconda colonna",
+   "kind": "fatto",
+   "text": "Nella minuta del censimento alcuni nomi hanno accanto un cerchio spezzato da una linea verticale."
+  },
+  "voci_strade": {
+   "title": "Voci di locanda",
+   "kind": "ipotesi",
+   "text": "Due pattuglie, due corone. Il sergente della seconda ha dovuto leggere sulla lista chi lo comandava."
+  },
+  "sogno_torre": {
+   "title": "Il sogno di Vala",
+   "kind": "ipotesi",
+   "text": "Una torre. Una mano di ferro, vuota, che alza una spada. Qualcuno cade senza rumore."
+  },
+  "annegati_strada": {
+   "title": "La strada sotto l’acqua",
+   "kind": "fatto",
+   "text": "Alla piana non è salita l’acqua: è scesa la strada, questa primavera, con trentuno persone sopra."
+  },
+  "porta_verde": {
+   "title": "Sotto il verde",
+   "kind": "fatto",
+   "text": "La porta è stata ridipinta. Sotto c’è l’azzurro che Aldren ricordava."
+  },
+  "liria_casa": {
+   "title": "Un nome sotto il davanzale",
+   "kind": "fatto",
+   "text": "La casa di Liria era vuota da anni quando fu assegnata. Il nome è ancora inciso nel legno."
+  },
+  "baule": {
+   "title": "Il baule",
+   "kind": "fatto",
+   "text": "Quelli dei registri hanno portato via un baule di vestiti. Hanno scritto «effetti»."
+  },
+  "trasferibili": {
+   "title": "«Trasferibile»",
+   "kind": "fatto",
+   "text": "Nel secondo conteggio, accanto ad alcuni nomi, la parola era già scritta."
+  },
+  "sotto_campana": {
+   "title": "Sotto la campana più recente",
+   "kind": "fatto",
+   "text": "Neria: la gente di Laen’dor fu portata alla torre e contata. Qualcosa è nascosto sotto la campana nuova."
+  },
+  "senn": {
+   "title": "Senn",
+   "kind": "fatto",
+   "text": "Il fratello di Berrin non risulta fra i vivi, i morti o i trasferiti. Doveva dodici soldi al fornaio."
+  },
+  "trasferiti": {
+   "title": "Trentadue «trasferiti»",
+   "kind": "fatto",
+   "text": "Dopo la battaglia trentadue abitanti di Laen’dor figurano come «trasferiti». Il registro civile e la copia del censimento non dicono la stessa cosa."
+  },
+  "corona_milite": {
+   "title": "Il timbro delle consegne",
+   "kind": "fatto",
+   "text": "Corona spezzata sopra un milite inginocchiato: il timbro dell’Ordine per le consegne straordinarie."
+  },
+  "ricevuti": {
+   "title": "«Ricevuti»",
+   "kind": "fatto",
+   "text": "In fondo alle pagine bruciate la parola è «ricevuti»: come per un carico."
+  },
+  "sigillo_sorella": {
+   "title": "La campana sorella",
+   "kind": "fatto",
+   "text": "Uno dei due sigilli lega la campana nuova a una campana lontana. Se una si muove, l’altra suona."
+  },
+  "sigillo_nome": {
+   "title": "Il sigillo che ascolta",
+   "kind": "fatto",
+   "text": "L’altro sigillo risponde a un nome detto a voce. In silenzio, è sordo."
+  },
+  "servo_ordine": {
+   "title": "Un guardiano di reliquie",
+   "kind": "fatto",
+   "text": "Il servo di bronzo è stato consacrato dall’Ordine per impedire una profanazione."
+  },
+  "ricevuta_piombo": {
+   "title": "Una cassa di piombo",
+   "kind": "fatto",
+   "text": "Una ricevuta: l’elenco dei trasferiti, da Laen’dor alla fortezza presso la Fossa, poi in deposito alla biblioteca di Mythern."
+  },
+  "giorno_battaglia": {
+   "title": "Sei ore prima",
+   "kind": "contraddizione",
+   "text": "La ricevuta porta la data della battaglia di Tel-Eran, sei ore prima dello scontro."
+  },
+  "due_parole": {
+   "title": "«Fossa» e «piombo»",
+   "kind": "ipotesi",
+   "text": "Due parole lette di sfuggita su un cilindro di ferro, sotto la campana di Laen’dor."
+  },
+  "insegne": {
+   "title": "Tre corone",
+   "kind": "fatto",
+   "text": "A punte sottili il principe, piena la reggente, spezzata la cancelleria, che firma per tutti e due."
+  },
+  "registri_sostitutivi": {
+   "title": "Registri sostitutivi",
+   "kind": "fatto",
+   "text": "Alla fortezza arrivano registri nuovi con la polvere finta. Alla voce «memorie dei testimoni» c’è già scritto «concordi»."
+  },
+  "vidimazione": {
+   "title": "La vidimazione",
+   "kind": "fatto",
+   "text": "Un ordine valido ha una seconda firma accanto al sigillo. Su quello che riguarda l’archivio non c’è."
+  },
+  "lettura": {
+   "title": "Soltanto con gli occhi",
+   "kind": "fatto",
+   "text": "Il marchio della cassa di ferro si chiude quando qualcuno pronuncia ciò che vi è scritto."
+  },
+  "ordine_odran": {
+   "title": "Odran firmò due volte",
+   "kind": "fatto",
+   "text": "Il primo ordine diceva di chiudere i varchi dopo l’uscita dei civili. Il secondo era più corto."
+  },
+  "gabbia_scopo": {
+   "title": "La gabbia ascolta",
+   "kind": "fatto",
+   "text": "La gabbia preparata per il Cuore non serve a tenerlo fermo. Serve a scegliere a chi parla."
+  },
+  "persone_carico": {
+   "title": "Iniziali al posto dei pesi",
+   "kind": "fatto",
+   "text": "Negli elenchi di carico le sigle sono iniziali ed età. «La polvere ha irritato mio marito.»"
+  },
+  "segno_precettori": {
+   "title": "Il cerchio spezzato",
+   "kind": "fatto",
+   "text": "Il marchio negli archivi dell’Ordine è quello dei Precettori di Mythern. È lo stesso in fondo al contratto di Vala."
+  },
+  "ordine_cucito": {
+   "title": "Due ordini cuciti insieme",
+   "kind": "fatto",
+   "text": "Stessa data, stessa firma. Nel secondo mancano cinque parole: «dopo l’uscita dei civili»."
+  },
+  "ordine_meta": {
+   "title": "Metà di un ordine",
+   "kind": "fatto",
+   "text": "Il marchio si è chiuso. In mano è rimasta la metà che dice quando, non quella che dice perché."
+  },
+  "vaeron_motivi": {
+   "title": "Che cosa vuole Vaeron",
+   "kind": "ipotesi",
+   "text": "Che quando la gente dimentica trovi scritto qualcosa. Anche se scritto da lui."
+  },
+  "vaeron_principe": {
+   "title": "Che cosa teme Vaeron",
+   "kind": "ipotesi",
+   "text": "Il principe torna dalla guerra e userebbe il Cuore su un esercito. Vaeron lo vuole prima di lui."
+  },
+  "tacche": {
+   "title": "La terza tacca",
+   "kind": "fatto",
+   "text": "La chiusa minore ha tre tacche. La terza è più lunga, e il gancio graffia."
+  },
+  "ricevute_due": {
+   "title": "La ricevuta raschiata",
+   "kind": "fatto",
+   "text": "Ai Precettori si paga due volte: la prima volta per il libro, la seconda perché qualcuno ha raschiato «libro»."
+  },
+  "tavola_stelle": {
+   "title": "Stelle corrette a matita",
+   "kind": "ipotesi",
+   "text": "Sopra le valli le stelle non tornano. A margine: «non è il cielo che si è spostato»."
+  },
+  "custode_maggiore": {
+   "title": "Articolo quarantuno",
+   "kind": "fatto",
+   "text": "Ciò che è conteso fra un Precettore e un custode si sospende finché non arriva il custode maggiore."
+  },
+  "segni_vetrata": {
+   "title": "Cornici ricopiate",
+   "kind": "ipotesi",
+   "text": "Chi ha sostituito i vetri ha ricopiato i segni senza capirli. Sono a gruppi di quattro."
+  },
+  "ombra_lago": {
+   "title": "La linea oltre il vetro",
+   "kind": "ipotesi",
+   "text": "Nel lago c’è qualcosa che si piega quando un pesce si avvicina. Ha imparato a contare le dita."
+  },
+  "avviso_interno": {
+   "title": "Pagine incollate",
+   "kind": "fatto",
+   "text": "I testi con forme di testimonianza sono stati spostati nella sala inferiore, con lo stesso marchio dei documenti di Tel-Eran."
+  },
+  "lettura_inversa": {
+   "title": "Una riga da destra a sinistra",
+   "kind": "fatto",
+   "text": "«Chi conserva da solo, custodisce una serratura.»"
+  },
+  "ordine_falso": {
+   "title": "Una firma, due ordini",
+   "kind": "contraddizione",
+   "text": "Il primo ordine parla di sfollati, il secondo di testimonianze. La firma è identica perché è una matrice."
+  },
+  "tre_giorni_dopo": {
+   "title": "Tre giorni dopo",
+   "kind": "fatto",
+   "text": "L’Accademia registrò la cassa di piombo tre giorni dopo la battaglia."
+  },
+  "sette_cerchi": {
+   "title": "Sette cerchi",
+   "kind": "ipotesi",
+   "text": "Un nome è quello che una persona ha lasciato negli altri. Togliendo le tracce, la persona si allenta. Il cuore sta al centro."
+  },
+  "quattro_testimoni": {
+   "title": "Quattro lettori",
+   "kind": "fatto",
+   "text": "La formula ha quattro segni e quattro voci. Ognuno si ferma, e nessuno la conosce intera."
+  },
+  "mano_sorretta": {
+   "title": "Una mano che ne regge un’altra",
+   "kind": "fatto",
+   "text": "Il terzo segno non stringe nulla: sostiene un’altra mano per le dita."
+  },
+  "quarto_segno": {
+   "title": "Il quarto segno",
+   "kind": "ipotesi",
+   "text": "Una porta. «Il testimone non scrive il proprio nome. Altri lo scrivono.»"
+  },
+  "serev_criteri": {
+   "title": "Chi decide i criteri",
+   "kind": "contraddizione",
+   "text": "Serev dice che si salva chi si può. Non sa dire chi abbia scelto il criterio."
+  },
+  "cuore_solo": {
+   "title": "Perché vi ha chiamati",
+   "kind": "ipotesi",
+   "text": "Il cuore non voleva più essere solo."
+  },
+  "arco_riflesso": {
+   "title": "L’arco nel lago",
+   "kind": "ipotesi",
+   "text": "Nel lago di Mythern si riflette un arco di bronzo che, sopra, non esiste."
+  },
+  "mappa_due": {
+   "title": "Una mappa di due materie",
+   "kind": "fatto",
+   "text": "Metà pergamena, metà qualcos’altro. Quando una parte mente, l’altra se ne accorge."
+  },
+  "molte_copie": {
+   "title": "Molte copie",
+   "kind": "fatto",
+   "text": "In mani che non si conoscono. Ma prima si domanda a chi appartengono le parole."
+  },
+  "scarpe": {
+   "title": "Non basta un nome",
+   "kind": "ipotesi",
+   "text": "Un nome non è l’intero racconto di un uomo."
+  },
+  "gazza": {
+   "title": "Che cosa c’era nella gabbia",
+   "kind": "fatto",
+   "text": "Una gazza con un’ala storta. Curare una cosa non significa possederla."
+  },
+  "formula": {
+   "title": "La formula intera",
+   "kind": "fatto",
+   "text": "Due fogli, dorso contro dorso. Sapete da dove si comincia e, soprattutto, dove ci si ferma."
+  },
+  "due_versioni": {
+   "title": "Di notte, e di giorno",
+   "kind": "contraddizione",
+   "text": "La stessa casa è sparita in due momenti diversi. Su una cosa i due testimoni sono d’accordo: la casa."
+  },
+  "niente_promesse": {
+   "title": "Il cappellano non promette",
+   "kind": "fatto",
+   "text": "Se avrà paura consegnerà la copia. Ma intanto l’avrà letta."
+  },
+  "requisizioni": {
+   "title": "Un funzionario, due corone",
+   "kind": "contraddizione",
+   "text": "La stessa mano ha requisito lo stesso grano per la reggente e per il principe."
+  },
+  "segno_mulino": {
+   "title": "La croce e il semicerchio",
+   "kind": "fatto",
+   "text": "Una pala e una ruota: a ovest, al mulino, si può dormire."
+  },
+  "bambini_iscritti": {
+   "title": "Minori non accompagnati",
+   "kind": "fatto",
+   "text": "Al ponte basso i bambini senza un genitore vengono iscritti a una corona."
+  },
+  "trenta_nomi": {
+   "title": "Scrivere piano",
+   "kind": "fatto",
+   "text": "Teren scrive lentamente apposta. Finché scrive, qualcuno passa."
+  },
+  "ruota_riflessa": {
+   "title": "La ruota nel canale",
+   "kind": "ipotesi",
+   "text": "Il riflesso della ruota gira al contrario, e ha tutte le pale."
+  },
+  "casa_piegata": {
+   "title": "La casa piegata",
+   "kind": "ipotesi",
+   "text": "Le case non spariscono: vengono piegate dall’altra parte."
+  },
+  "tre_ore": {
+   "title": "Non erano passate tre ore",
+   "kind": "contraddizione",
+   "text": "Il quaderno del cuoco ripete la stessa sera per quaranta pagine."
+  },
+  "vaeron_passato": {
+   "title": "Cera ancora molle",
+   "kind": "fatto",
+   "text": "Gli uomini di Vaeron sono passati dalle valli prima di voi, o sono appena arrivati. Qui non è molto diverso."
+  },
+  "cielo_sotto": {
+   "title": "La rete dei fili",
+   "kind": "ipotesi",
+   "text": "Ogni persona è legata alle altre da fili sottili. Dove sono pochi, il cielo si abbassa. Il cuore ne vorrebbe uno."
+  },
+  "fessura": {
+   "title": "La terza roccia",
+   "kind": "fatto",
+   "text": "Dietro la terza roccia del crinale c’è una crepa da cui esce aria calda."
+  },
+  "impronte": {
+   "title": "Dodici, poi tre",
+   "kind": "fatto",
+   "text": "Gli uomini di Vaeron non sono caduti. A un certo punto hanno dimenticato di scendere."
+  },
+  "tavolette": {
+   "title": "Nome, luogo, data",
+   "kind": "contraddizione",
+   "text": "Vaeron ha inciso undicimila nomi e nessuna storia."
+  },
+  "eraine": {
+   "title": "Eraine",
+   "kind": "fatto",
+   "text": "La sorella di Vaeron. Menta nell’acqua, una borsa troppo grande. Non c’era una colonna per scriverlo."
+  },
+  "avevamo": {
+   "title": "«Avevamo»",
+   "kind": "ipotesi",
+   "text": "Il Portatore parla al plurale. Qualcuno restò con lui, e nessuno lo scrisse."
+  }
+ },
+ "items": {
+  "corda": {
+   "name": "Corda di canapa",
+   "text": "Quindici metri. L’ultima rimasta asciutta."
+  },
+  "torce": {
+   "name": "Torce",
+   "text": "Un fascio di torce impregnate."
+  },
+  "gabbia_vuota": {
+   "name": "Gabbia minuscola",
+   "text": "Una gabbietta vuota appesa allo zaino di Jhoren. Quando gli si chiede a cosa serva, cambia discorso."
+  },
+  "diario": {
+   "name": "Diario di Jhoren",
+   "text": "Cuoio consunto, inchiostro di fuliggine. Non conferisce poteri: conserva parole."
+  },
+  "fischietto": {
+   "name": "Fischietto d’osso",
+   "text": "Il pastore lo usa per il gregge. «Le pecore riconoscono chi soffia, non il suono.»"
+  },
+  "registro_corona": {
+   "name": "Registro della Corona Spezzata",
+   "text": "Misure dell’Anello, una firma illeggibile, un sigillo. Prova che qualcuno conosceva il cuore prima di noi."
+  },
+  "pagina": {
+   "name": "Pagina strappata",
+   "text": "Vala l’ha strappata in una visione. È nella sua tasca lo stesso. Le righe cambiano quando nessuno le legge."
+  },
+  "mulo": {
+   "name": "La mula grigia",
+   "text": "Morde solo chi le è simpatico."
+  },
+  "bando": {
+   "name": "Un bando del censimento",
+   "text": "Strappato dalla porta della chiesa. La formula di cancelleria è completa."
+  },
+  "minuta": {
+   "name": "Minuta del censimento",
+   "text": "Due colonne: i nomi e, per alcuni, un cerchio spezzato."
+  },
+  "rondine": {
+   "name": "Rondine di legno",
+   "text": "Ha un buco nel becco. Quando gira fa quasi il verso di una risata."
+  },
+  "biglietto_neria": {
+   "name": "Biglietto di Neria",
+   "text": "Piegato in otto, scritto con la mano sinistra."
+  },
+  "copia_censimento": {
+   "name": "Copia del censimento",
+   "text": "Trentadue «trasferiti», trascritti riga per riga, con il timbro disegnato a margine."
+  },
+  "registro_rubato": {
+   "name": "Un registro di Laen’dor",
+   "text": "Autentico. Preso senza chiedere: nessuno può testimoniare dove fosse."
+  },
+  "elenco_cenere": {
+   "name": "Elenco dalla cenere",
+   "text": "I trentadue nomi copiati mentre la cenere stava ferma a mezz’aria. L’originale non esiste più."
+  },
+  "frammento_bronzo": {
+   "name": "Scheggia di bronzo",
+   "text": "Mezza runa, da una campana troppo nuova."
+  },
+  "ricevuta": {
+   "name": "Ricevuta della cassa",
+   "text": "Da Laen’dor alla Fossa, dalla Fossa a Mythern."
+  },
+  "lista_sergente": {
+   "name": "Lista del sergente",
+   "text": "Nomi di villaggi. Sul fiume, fra due nomi, uno spazio."
+  },
+  "panni_rossi": {
+   "name": "Panni rossi",
+   "text": "Fasce da braccio della pattuglia. Sotto è cucita un’altra corona."
+  },
+  "credenziali": {
+   "name": "Credenziali false",
+   "text": "L’inchiostro è ancora un po’ lucido. Jhoren ne va fiero e se ne vergogna."
+  },
+  "foglio_sostitutivo": {
+   "name": "Pagina di un registro sostitutivo",
+   "text": "I testimoni, dice, sono concordi."
+  },
+  "chiave_archivio": {
+   "name": "Chiave dell’archivio",
+   "text": "Odran l’ha tenuta tre mesi dentro un guanto."
+  },
+  "registro_odran": {
+   "name": "Quaderno di Odran",
+   "text": "Persone vive e nascoste, ciascuna con il nome di chi può giurare che esiste."
+  },
+  "ordine_originale": {
+   "name": "L’ordine di Tel-Eran",
+   "text": "L’originale, preso dalla cassa di ferro."
+  },
+  "ordine_copia": {
+   "name": "Copia dell’ordine",
+   "text": "I due testi e il disegno della cucitura che li teneva insieme."
+  },
+  "lista_carico": {
+   "name": "Elenco di carico",
+   "text": "Dove dovrebbe esserci il peso ci sono delle iniziali."
+  },
+  "patto_scritto": {
+   "name": "Patto con Vaeron",
+   "text": "Tre condizioni, due copie, una virgola tolta."
+  },
+  "carta_bianca": {
+   "name": "Dieci fogli bianchi",
+   "text": "Contati due volte."
+  },
+  "registro_trasferimenti": {
+   "name": "Registro dei trasferimenti",
+   "text": "Diciassette anni. Sul dorso: «unica copia»."
+  },
+  "copia_trasferimenti": {
+   "name": "Ultime pagine dei trasferimenti",
+   "text": "Quattrocento righe, in fretta. Le ultime venti sono di questo mese."
+  },
+  "mappa_membranacea": {
+   "name": "Mappa di due materie",
+   "text": "Una metà è pergamena. L’altra, a tenerla in mano, è tiepida."
+  },
+  "permesso_serev": {
+   "name": "Permesso di Serev",
+   "text": "Quattro persone, e materiali al seguito."
+  },
+  "volume_unico": {
+   "name": "Il volume di Ilenne",
+   "text": "Tutto quello che avete raccolto, cucito bene, in un posto solo."
+  },
+  "ricevuta_requisizione": {
+   "name": "Ricevuta di requisizione",
+   "text": "Grano, da conteggiare in deposito. Anche il gatto."
+  }
+ },
+ "witnesses": {
+  "pastore": {
+   "title": "Il pastore senza paese",
+   "voice": "Un pastore del crinale",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«C’erano dodici case e un forno. Mia sorella vive nella terza. Il nome lo sapevo ieri.» Raccolta con il suo consenso."
+  },
+  "portatore": {
+   "title": "Che fui un uomo",
+   "voice": "Il Portatore del Silenzio",
+   "kind": "fatto",
+   "keeper": "aldren",
+   "text": "«Avevamo un cavallo.» Non sa chi altro ci fosse, nella parola."
+  },
+  "myros_teleran": {
+   "title": "Ciò che accadde alla Fossa",
+   "voice": "Myros",
+   "kind": "fatto",
+   "keeper": "myros",
+   "text": "«L’ordine diceva di chiudere i varchi. Io li ho chiusi. Ho sentito bussare.» È la prima volta che lo dice a qualcuno."
+  },
+  "rilevatrice": {
+   "title": "La Rilevatrice",
+   "voice": "Un’ufficiale della Corona Spezzata",
+   "kind": "voce",
+   "keeper": "jhoren",
+   "text": "«Non cancelliamo nessuno. Registriamo chi è già stato dimenticato.» Ha esitato, prima di dirlo."
+  },
+  "viandante": {
+   "title": "L’uomo del carro",
+   "voice": "Tarso, che abita al villaggio sul fiume",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Mia moglie questa mattina mi ha chiamato per nome tre volte. Il mio se lo ricorda. Quello del paese no.»"
+  },
+  "edran": {
+   "title": "Il guardiano della campana",
+   "voice": "Edran",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Suonava e stava ferma. Io ci ho dormito sotto, con la mano sul bronzo.» Ha letto il testo prima di acconsentire."
+  },
+  "nomi_borgo": {
+   "title": "I nomi del villaggio",
+   "voice": "Gli abitanti del villaggio sul fiume",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "Un elenco di nomi detti ad alta voce al pozzo, uno per uno. Il paese che abitano non ne ha più uno."
+  },
+  "padre_borgo": {
+   "title": "Il pollice di un padre",
+   "voice": "Un bambino del villaggio",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Ha un cerotto sul pollice. Sbaglia sempre lo stesso dito.» Così l’ha riconosciuto."
+  },
+  "madre": {
+   "title": "Un letto rifatto",
+   "voice": "La donna della porta verde",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Scrivete che qualcuno, prima di andarsene, aveva rifatto il letto.»"
+  },
+  "neria": {
+   "title": "La torre di Laen’dor",
+   "voice": "Neria",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Li abbiamo portati alla torre. I bambini per primi. Noi credevamo che contassero per salvarci.»"
+  },
+  "berrin": {
+   "title": "Il fratello che non risulta",
+   "voice": "Berrin",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Non è fra i morti. Non è fra i vivi. Non è fra i trasferiti.» Senn doveva dodici soldi al fornaio."
+  },
+  "profuga": {
+   "title": "Il paese sott’acqua",
+   "voice": "La donna con la porta",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Undici case, una fontana, un cane di tutti.» Alla fortezza le hanno risposto che non risulta."
+  },
+  "odran": {
+   "title": "Chi firmò l’ordine",
+   "voice": "Odran, comandante della fortezza",
+   "kind": "fatto",
+   "keeper": "myros",
+   "text": "«L’ho firmato due volte. Il secondo era più corto. Sì, ho letto la differenza.»"
+  },
+  "fornaia": {
+   "title": "Le scarpe",
+   "voice": "Una fornaia di Mythern",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Ci metteva la carta davanti, perché erano di suo fratello. Diceva: così arrivo sempre un poco prima.»"
+  },
+  "barcaioli": {
+   "title": "La casa sull’isola",
+   "voice": "Due barcaioli",
+   "kind": "voce",
+   "keeper": "jhoren",
+   "text": "Lui l’ha sentita sparire di notte. Lei l’ha vista sparire di giorno. Le due colonne sono affiancate."
+  },
+  "vecchio": {
+   "title": "La terra del campo",
+   "voice": "Un vecchio su un sacco",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Cece, lupino, orzo, e l’anno buono niente, che la terra si riposi.»"
+  },
+  "senti": {
+   "title": "Undici uccelli",
+   "voice": "Senti",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "Le piace il miele. Fa il merlo, e il merlo quando ha paura. Tiene la penna dalla parte sbagliata."
+  },
+  "dera": {
+   "title": "Il formaggio",
+   "voice": "Dera",
+   "kind": "fatto",
+   "keeper": "jhoren",
+   "text": "«Al ponte li ho contati, e c’erano tutti. Sapevo fare il formaggio. Non era buono. Lo mangiavano lo stesso.»"
+  },
+  "smarrita": {
+   "title": "Lo spigolo della cucina",
+   "voice": "La donna con la chiave",
+   "kind": "fatto",
+   "keeper": "vala",
+   "text": "«La porta si apriva in dentro. In cucina si urtava sempre lo stesso spigolo.»"
+  },
+  "pergamena": {
+   "title": "«Resto io»",
+   "voice": "Una pergamena",
+   "kind": "voce",
+   "keeper": "vala",
+   "text": "«Mio fratello disse: resto io. E io dissi: no, sei più giovane. Volevo solo che si sapesse che me l’aveva chiesto.»"
+  },
+  "vaeron": {
+   "title": "Menta nell’acqua",
+   "voice": "Vaeron",
+   "kind": "fatto",
+   "keeper": "myros",
+   "text": "«Eraine metteva la menta nell’acqua. Andava al mercato con una borsa troppo grande, perché non si sa mai.»"
+  },
+  "ricamatrice": {
+   "title": "L’orlo della Fossa",
+   "voice": "La donna che cuce",
+   "kind": "fatto",
+   "keeper": "myros",
+   "text": "I nomi della porta, cuciti dal basso. Ogni tanto si ferma e dice: questo era antipatico."
+  }
+ },
+ "memories": {
+  "aldren_risata": {
+   "owner": "aldren",
+   "title": "La risata sotto il lenzuolo",
+   "text": "Una mattina d’estate a Laen’dor. Il vento le strappa il lenzuolo di mano, il tessuto gli copre la testa, lei ride. Per un momento, nessuna necessità di partire.",
+   "lost": "Il lenzuolo c’è. I pali ci sono. Lei si copre la bocca con una mano. Non arriva alcun suono, e Aldren non sa più perché quell’istante lo avesse reso felice.",
+   "cost": "Il motivo per cui valeva la pena restare."
+  },
+  "aldren_pietra": {
+   "owner": "aldren",
+   "title": "La pietra da affilare",
+   "text": "Suo padre gli tiene la lama sulla pietra umida. L’odore dell’olio, la luce sulla mano.",
+   "lost": "Aldren sa ancora affilare una lama. Non sa più chi glielo abbia insegnato.",
+   "cost": "La mano di suo padre."
+  },
+  "aldren_nome": {
+   "owner": "aldren",
+   "title": "Il nome di lei",
+   "text": "Il nome della donna di Laen’dor. Non lo pronuncia da diciassette anni.",
+   "lost": "Al posto del nome c’è uno spazio, perfettamente delimitato.",
+   "cost": "Un nome: qualcosa che altri potrebbero restituirgli, e che il pozzo ora conosce."
+  },
+  "myros_voto": {
+   "owner": "myros",
+   "title": "La sera del voto",
+   "text": "Un cortile, la neve, la mano del priore sulla spalla. Myros sente di essere finalmente al suo posto.",
+   "lost": "Myros ricorda le parole del giuramento. Non ricorda più di averle volute.",
+   "cost": "La certezza di aver scelto."
+  },
+  "vala_zuppa": {
+   "owner": "vala",
+   "title": "La mensa di Mythern",
+   "text": "Una zuppa in cui era stato immaginato un cavolo, e sei ragazzi che ridono fino a farsi cacciare.",
+   "lost": "Vala ricorda i nomi dei sei. Non ricorda che fossero amici suoi.",
+   "cost": "L’unica cosa di Mythern che non le faceva male."
+  },
+  "jhoren_gabbia": {
+   "owner": "jhoren",
+   "title": "Che cosa c’era nella gabbia",
+   "text": "Un cardellino. Il fratello minore. Un davanzale. Jhoren non ne parla mai.",
+   "lost": "Jhoren porta ancora la gabbia. Quando gli si chiede a cosa serva, adesso risponde la verità: non lo sa.",
+   "cost": "L’unica cosa che scriveva senza doverla scrivere."
+  },
+  "aldren_porta": {
+   "owner": "aldren",
+   "title": "Il colore di una porta",
+   "text": "Azzurra. L’aveva voluta lei, contro il parere di tutti.",
+   "lost": "Aldren sa che c’era una porta. Il colore glielo hanno detto gli altri.",
+   "cost": "Il modo in cui si torna a casa."
+  },
+  "myros_camerata": {
+   "owner": "myros",
+   "title": "Tre colpi sul muro",
+   "text": "In camerata, a luci spente, il vicino di branda batteva tre colpi. Myros rispondeva. Voleva dire: ci sono.",
+   "lost": "Myros batte tre colpi e aspetta. Non sa chi dovrebbe rispondere.",
+   "cost": "Il primo amico."
+  },
+  "vala_finestra": {
+   "owner": "vala",
+   "title": "La finestra del terzo piano",
+   "text": "A Mythern c’era una finestra da cui si vedeva il fiume. Vala ci studiava con i piedi fuori.",
+   "lost": "Vala ricorda tutto quello che ha studiato. Non ricorda dove fosse seduta.",
+   "cost": "L’unico posto dove stava bene da sola."
+  },
+  "jhoren_madre": {
+   "owner": "jhoren",
+   "title": "Quattro note",
+   "text": "Sua madre fischiettava quattro note per dire che era pronto da mangiare.",
+   "lost": "Jhoren ne ricorda tre.",
+   "cost": "La quarta nota."
+  }
+ },
+ "quests": {
+  "anello": {
+   "title": "L’Anello di Pietra",
+   "stages": {
+    "cerca": "Seguire il crinale fino al punto in cui la strada finisce.",
+    "scendi": "Scendere la spirale.",
+    "cuore": "Capire che cosa galleggia nella sala cava, e decidere.",
+    "ponte": "Attraversare il ponte di giada.",
+    "divisi": "Il ponte ci ha divisi. Ritrovare Aldren.",
+    "custode": "Il custode è libero di parlare. Trovare l’uscita.",
+    "fuga": "Correre.",
+    "fuori": "Siamo fuori dalla montagna."
+   }
+  },
+  "patto": {
+   "title": "La catena del custode",
+   "stages": {
+    "aperta": "Una catena unisce il pozzo e il cavaliere senza volto. Il cuore, o chi per lui, chiede di spezzarla. Capire che cosa trattiene.",
+    "compiuto": "Il vincolo è stato rinnovato con un ricordo.",
+    "debole": "Il vincolo è stato rinnovato con qualcosa che si può restituire. Non durerà.",
+    "collettivo": "Il vincolo è stato diviso fra più persone.",
+    "rotto": "La catena è rotta.",
+    "evitato": "Aldren è tornato senza pagare il patto. Il custode resta legato."
+   }
+  },
+  "contatori": {
+   "title": "Quelli che contano le pietre",
+   "stages": {
+    "tracce": "Qualcuno ha misurato l’Anello prima di noi.",
+    "sala": "Sono scesi nella sala del cuore.",
+    "risolta": "Li abbiamo incontrati.",
+    "ignorata": "Li abbiamo lasciati lavorare."
+   }
+  },
+  "paese": {
+   "title": "Dodici case e un forno",
+   "stages": {
+    "aperta": "Un pastore ha perso il nome del suo paese. Si trova oltre la montagna, dove si scende verso il fiume.",
+    "promessa": "Abbiamo promesso al pastore di chiedere del suo paese, a valle.",
+    "trovata": "Il villaggio sul fiume è quello del pastore. Sua sorella è al pozzo.",
+    "restituita": "La sorella del pastore sa che lui è vivo e che si ricorda della terza casa."
+   }
+  },
+  "nomi": {
+   "title": "Le città senza nome",
+   "stages": {
+    "aperta": "Scendere a valle e capire perché il nome del paese è sparito dalla carta.",
+    "dentro": "Il villaggio ha ancora dei nomi, ma non il proprio. Parlare con chi è rimasto, trovare un letto per la notte, poi partire per Laen’dor.",
+    "evitata": "Siamo passati oltre il villaggio senza entrare.",
+    "partiti": "La strada per Laen’dor."
+   }
+  },
+  "censimento": {
+   "title": "Il censimento dei morti",
+   "stages": {
+    "aperta": "Attraversare la piana e raggiungere Laen’dor.",
+    "laendor": "Scoprire che cosa accadde alla gente di Laen’dor. Qualcuno, in paese, lo sa.",
+    "campana": "Neria ha indicato la campana più recente, in cima alla torre.",
+    "ricevuta": "L’elenco dei trasferiti partì in una cassa di piombo per la fortezza presso la Fossa, e poi per Mythern.",
+    "persa": "Quello che c’era sotto la campana è rimasto lì. Restano due parole: «Fossa» e «piombo».",
+    "chiuso": "La strada per la Fossa."
+   }
+  },
+  "ferro": {
+   "title": "L’Ordine del Ferro",
+   "stages": {
+    "aperta": "Raggiungere la fortezza dell’Ordine e decidere se entrarci, e come.",
+    "dentro": "Trovare l’archivio: è nella torre più alta, quella con la corona spezzata. Qualcuno, qui, potrebbe aiutare.",
+    "archivio": "Cercare le carte di Tel-Eran senza farsi notare. Poi uscire.",
+    "custodia": "Siamo ospiti, e la porta si chiude da fuori.",
+    "grata": "Alzare la grata e raggiungere il fosso.",
+    "fuori": "Allontanarsi dalla fortezza. Mythern è oltre la collina.",
+    "registrati": "Custoditi."
+   }
+  },
+  "biblioteca": {
+   "title": "La biblioteca sommersa",
+   "stages": {
+    "aperta": "Entrare nella biblioteca di Mythern. Si parla di una chiusa minore, su un canale secondario.",
+    "dentro": "Cercare le carte di Tel-Eran e la sala inferiore, dove sono finiti i testi di testimonianza.",
+    "ardesia": "Studiare la lastra d’ardesia. Poi uscire: qualcuno, qui sotto, vi aspettava.",
+    "fuori": "Allontanarsi dal lago.",
+    "vasche": "Raggiungere la legatrice, nel quartiere delle vasche.",
+    "chiusa": "Quello che avete visto sotto il lago esiste, adesso, almeno in quattro teste."
+   }
+  },
+  "diario": {
+   "title": "Il libro e la gabbia",
+   "stages": {
+    "aperta": "Dalla legatrice Ilenne: ricomporre la formula, decidere quante copie fare e chi le terrà, prepararsi. Ogni settimana ha un costo.",
+    "chiusa": "In viaggio verso l’Anello."
+   }
+  },
+  "marcia": {
+   "title": "La marcia delle due corone",
+   "stages": {
+    "aperta": "Attraversare la pianura. La strada si divide: il ponte basso, i mulini, i campi.",
+    "mulino": "Passare la notte al mulino vecchio, poi salire sulla collina.",
+    "chiusa": "Oltre la nebbia."
+   }
+  },
+  "valli": {
+   "title": "Il cielo rovesciato",
+   "stages": {
+    "aperta": "Orientarsi nelle valli, dove le strade tornano su sé stesse.",
+    "crinale": "Trovare un ingresso all’Anello, sul crinale rosso.",
+    "chiusa": "Di nuovo dentro la montagna."
+   }
+  },
+  "ultima": {
+   "title": "I nomi che restano",
+   "stages": {
+    "aperta": "Scendere.",
+    "sala": "Attraversare la sala delle voci, con il cuore se è ancora qui, e raggiungere il Ponte.",
+    "ponte": "Decidere che cosa fare di Vaeron, della catena, del cuore. E di chi resta.",
+    "chiusa": "Uscire a raccontarlo."
+   }
+  },
+  "alba": {
+   "title": "L’alba dei dimenticati",
+   "stages": {
+    "aperta": "Raggiungere le vecchie pietre della Fossa. Le due corone vogliono una versione.",
+    "ritorno": "Mesi dopo, a Laen’dor.",
+    "chiusa": "È sera."
+   }
+  },
+  "epilogo": {
+   "title": "La stanza",
+   "stages": {
+    "aperta": "Il diario è aperto sul tavolo. C’è spazio per una riga."
+   }
+  }
+ },
+ "endings": {
+  "testimone": {
+   "title": "Il testimone",
+   "subtitle": "Qualcuno è rimasto, e lo si sa",
+   "art": "11-jhoren-scelta",
+   "text": [
+    "L’Anello è chiuso. Dall’altra parte c’è una stanza con un tavolo, e qualcuno che non ha smesso di scrivere.",
+    "Il Portatore si era consumato perché nessuno aveva raccontato di lui. Questa volta lo raccontano in molti, e non sono mai d’accordo sui particolari."
+   ]
+  },
+  "molti_nomi": {
+   "title": "I molti nomi",
+   "subtitle": "Nessuno è rimasto indietro da solo",
+   "art": "08-copie",
+   "text": [
+    "L’Anello non è chiuso: è abitato. Il peso che stava su uno è diviso fra una fornaia, una bambina, due barcaioli che litigano, e altri che non sapete.",
+    "Ogni tanto qualcuno dimentica la propria parte. Qualcun altro, senza saperlo, la dice al posto suo."
+   ]
+  },
+  "due_corone": {
+   "title": "Le due corone",
+   "subtitle": "Il cuore ha un padrone",
+   "art": "09-guerra",
+   "text": [
+    "La nebbia se ne va quando glielo ordinano. I nomi tornano in ordine alfabetico, con un numero accanto.",
+    "È una pace. Per averne una copia bisogna fare domanda."
+   ]
+  },
+  "cielo_aperto": {
+   "title": "Il cielo aperto",
+   "subtitle": "Ogni sera, ad alta voce",
+   "art": "10-cielo",
+   "text": [
+    "Sopra le valli il cielo non si è richiuso. Guarda, e a chi non viene raccontato toglie un pezzo ogni giorno.",
+    "I paesi hanno imparato a leggere la sera, a turno, con le finestre aperte. Quelli che leggono, restano. È un lavoro che non finisce."
+   ]
+  },
+  "registrati": {
+   "title": "Custoditi",
+   "subtitle": "I vostri nomi sono al sicuro",
+   "art": "06-ordine",
+   "text": [
+    "Avete un letto, una finestra, un numero. I vostri nomi sono scritti correttamente in tre registri.",
+    "Fuori, un anno dopo, qualcuno al villaggio sul fiume prova a ricordare come si chiamavano quei quattro. Le parole non arrivano."
+   ],
+   "failure": true
+  },
+  "nessun_nome": {
+   "title": "Nessun nome",
+   "subtitle": "La montagna si richiude",
+   "art": "01-anello",
+   "failure": true,
+   "text": [
+    "Non resta nessuno che possa raccontare come siete scesi.",
+    "Sul crinale, un pastore si domanda se quella mattina sia passato qualcuno."
+   ]
+  }
+ },
+ "epilogues": [
+  {
+   "id": "solo",
+   "g": "solo",
+   "if": [
+    "flag:resta_solo"
+   ],
+   "who": "jhoren",
+   "text": "Fuori non c’era più nessuno ad aspettare. Una fornaia, a Mythern, ha letto una pagina ad alta voce, e ha detto: «Questo qui chi era?». Qualcuno ha cominciato a rispondere."
+  },
+  {
+   "id": "a_cust",
+   "g": "aldren",
+   "if": [
+    "flag:resta_aldren"
+   ],
+   "who": "aldren",
+   "text": "Aldren è nella stanza bianca. A Laen’dor una bambina fa due giri di filo, e dice sempre chi glielo ha insegnato."
+  },
+  {
+   "id": "a_morto",
+   "g": "aldren",
+   "if": [
+    "status:aldren=morto"
+   ],
+   "who": "aldren",
+   "text": "Aldren è caduto lungo la strada. La spada con la rondine è appesa sopra un forno. Non l’ha chiesta nessun museo."
+  },
+  {
+   "id": "a_perd",
+   "g": "aldren",
+   "if": [
+    "status:aldren=perduto"
+   ],
+   "who": "aldren",
+   "text": "Aldren non è tornato dal foglio che gli prometteva una porta. Ogni anno qualcuno, sul crinale, lo chiama per nome. Una volta, giurano, ha risposto."
+  },
+  {
+   "id": "a_risata",
+   "g": "aldren",
+   "if": [
+    "present:aldren",
+    "mem:aldren_risata=sacrificato",
+    "!flag:resta_solo"
+   ],
+   "who": "aldren",
+   "text": "Aldren abita in fondo al paese. Non ricorda la risata di Liria. Neria gliela descrive: forte, male, fino al ponte."
+  },
+  {
+   "id": "a_nome",
+   "g": "aldren",
+   "if": [
+    "present:aldren",
+    "mem:aldren_nome=sacrificato",
+    "!flag:resta_solo"
+   ],
+   "who": "aldren",
+   "text": "Aldren dice «lei», e in paese capiscono tutti. Il nome glielo tengono da parte gli altri."
+  },
+  {
+   "id": "a_vivo",
+   "g": "aldren",
+   "if": [
+    "present:aldren",
+    "!flag:resta_solo"
+   ],
+   "who": "aldren",
+   "text": "Aldren ripara pali, tetti, una ruota. La sera ricorda un lenzuolo, e non gli chiede di tornare."
+  },
+  {
+   "id": "m_cust",
+   "g": "myros",
+   "if": [
+    "flag:resta_myros"
+   ],
+   "who": "myros",
+   "text": "Myros tiene una porta. Aperta. Sul diario, prima di scrivere di lui, battono tre colpi."
+  },
+  {
+   "id": "m_morto",
+   "g": "myros",
+   "if": [
+    "status:myros=morto"
+   ],
+   "who": "myros",
+   "text": "Myros non è arrivato alla Fossa. Qualcuno, al suo posto, ha letto quello che aveva fatto. Gli hanno risposto lo stesso."
+  },
+  {
+   "id": "m_giud",
+   "g": "myros",
+   "if": [
+    "present:myros",
+    "flag:myros_giudicato",
+    "!flag:resta_solo"
+   ],
+   "who": "myros",
+   "text": "Una volta all’anno Myros torna alle vecchie pietre e racconta tutto dall’inizio. L’ultima volta lo hanno corretto su un particolare: la pentola era di rame."
+  },
+  {
+   "id": "m_pub",
+   "g": "myros",
+   "if": [
+    "present:myros",
+    "flag:myros_pubblico",
+    "!flag:resta_solo"
+   ],
+   "who": "myros",
+   "text": "Myros porta ancora l’ago che gli hanno dato alla Fossa. Sull’orlo della gonna, tre nomi li ha cuciti lui. Male."
+  },
+  {
+   "id": "m_zitto",
+   "g": "myros",
+   "if": [
+    "present:myros",
+    "!flag:resta_solo"
+   ],
+   "who": "myros",
+   "text": "Myros non ha detto tutto. La notte sente bussare, si alza, e apre. Non c’è mai nessuno. Apre lo stesso."
+  },
+  {
+   "id": "v_cust",
+   "g": "vala",
+   "if": [
+    "flag:resta_vala"
+   ],
+   "who": "vala",
+   "text": "Vala è dietro la porta che sapeva leggere. Nel diario, ogni tanto, compare una correzione a margine."
+  },
+  {
+   "id": "v_morto",
+   "g": "vala",
+   "if": [
+    "status:vala=morto"
+   ],
+   "who": "vala",
+   "text": "Il bastone di Vala è nella bottega di Ilenne. Lo usano per aprire la finestra più alta."
+  },
+  {
+   "id": "v_acc",
+   "g": "vala",
+   "if": [
+    "present:vala",
+    "flag:registri_accademia",
+    "!flag:resta_solo"
+   ],
+   "who": "vala",
+   "text": "Vala insegna a Mythern, in una sala da cui ha fatto togliere la porta. Gli studenti pagano i libri una volta sola."
+  },
+  {
+   "id": "v_vivo",
+   "g": "vala",
+   "if": [
+    "present:vala",
+    "!flag:resta_solo"
+   ],
+   "who": "vala",
+   "text": "Vala ha rifiutato la cattedra. Lavora da Ilenne, e sul banco tiene un cartello: «non lo so, chiedete anche a un altro»."
+  },
+  {
+   "id": "j_cust",
+   "g": "jhoren",
+   "if": [
+    "flag:resta_jhoren"
+   ],
+   "who": "jhoren",
+   "text": "Jhoren non ha chiuso il diario. Una cosa vera su di lui, oggi: metteva da parte la crosta per la mula."
+  },
+  {
+   "id": "j_morto",
+   "g": "jhoren",
+   "if": [
+    "status:jhoren=morto"
+   ],
+   "who": "jhoren",
+   "text": "Il diario di Jhoren ha una pagina che finisce a metà parola. Nessuno l’ha completata. Hanno voltato, e scritto dopo."
+  },
+  {
+   "id": "j_note",
+   "g": "jhoren",
+   "if": [
+    "present:jhoren",
+    "mem:jhoren_madre=sacrificato",
+    "!flag:resta_solo"
+   ],
+   "who": "jhoren",
+   "text": "Jhoren gira le valli con una borsa di carta. Fischietta tre note. Una bambina, una volta, ha aggiunto la quarta. Era sbagliata. L’ha tenuta."
+  },
+  {
+   "id": "j_vivo",
+   "g": "jhoren",
+   "if": [
+    "present:jhoren",
+    "!flag:resta_solo"
+   ],
+   "who": "jhoren",
+   "text": "Jhoren gira le valli con una borsa di carta, e insegna a scrivere. Comincia sempre dalla S, col becco."
+  },
+  {
+   "id": "va_cust",
+   "g": "vaeron",
+   "if": [
+    "flag:resta_vaeron"
+   ],
+   "who": "vaeron",
+   "text": "Vaeron è nella stanza della misura giusta. Sulla sua pagina c’è scritto «menta», e nessuno ha aggiunto un titolo."
+  },
+  {
+   "id": "va_ucc",
+   "g": "vaeron",
+   "if": [
+    "flag:ucciso_vaeron"
+   ],
+   "who": "vaeron",
+   "text": "La tavoletta di Eraine è rimasta in mano a Vaeron. Chi lo ha sepolto ha letto il nome ad alta voce. Non sapeva che fosse di un’altra."
+  },
+  {
+   "id": "va_solo",
+   "g": "vaeron",
+   "if": [
+    "flag:vaeron_solo"
+   ],
+   "who": "vaeron",
+   "text": "Vaeron lesse la formula tutta intera, da solo. Di lui resta un registro, tenuto benissimo, fino a una certa riga."
+  },
+  {
+   "id": "va_pot",
+   "g": "vaeron",
+   "if": [
+    "flag:potere_ceduto"
+   ],
+   "who": "vaeron",
+   "text": "Vaeron ha un tavolo più grande. Ogni mattina qualcuno gli porta dell’acqua. Lui guarda il bicchiere, poi firma."
+  },
+  {
+   "id": "va_cam",
+   "g": "vaeron",
+   "if": [
+    "flag:vaeron_cammina"
+   ],
+   "who": "vaeron",
+   "text": "Vaeron cammina da un paese all’altro e restituisce tavolette. Quando gli chiedono di entrare, resta sulla porta. Alla quattrocentesima, è entrato."
+  },
+  {
+   "id": "va_giu",
+   "g": "vaeron",
+   "if": [
+    "flag:vaeron_giudicato"
+   ],
+   "who": "vaeron",
+   "text": "Il processo di Vaeron dura da mesi. Vuole parlare chiunque abbia perso qualcuno. Lui prende appunti, e per la prima volta non sono nomi."
+  },
+  {
+   "id": "va_con",
+   "g": "vaeron",
+   "if": [
+    "flag:vaeron_consegnato"
+   ],
+   "who": "vaeron",
+   "text": "Le due corone custodiscono Vaeron a mesi alterni. Ognuna gli chiede come fa l’altra a tenere i registri."
+  },
+  {
+   "id": "d_salvi",
+   "g": "dera",
+   "if": [
+    "flag:trenta_figli"
+   ],
+   "who": "dera",
+   "text": "Dera ha una casa, trenta figli secondo un registro, e una capra. Il formaggio non è migliorato."
+  },
+  {
+   "id": "d_ok",
+   "g": "dera",
+   "if": [
+    "flag:profughi_salvi"
+   ],
+   "who": "dera",
+   "text": "Dera ha una casa e una capra. Senti sa scrivere quattordici uccelli, di cui tre inventati."
+  },
+  {
+   "id": "d_persi",
+   "g": "dera",
+   "if": [
+    "flag:civili_persi"
+   ],
+   "who": "dera",
+   "text": "I bambini del ponte basso sono stati iscritti. In un cortile della reggente uno di loro fa il merlo, e tutti gli altri gli rispondono."
+  },
+  {
+   "id": "d_abb",
+   "g": "dera",
+   "if": [
+    "flag:civili_abbandonati"
+   ],
+   "who": "dera",
+   "text": "Della donna col carretto non sapete più niente. Sulla strada dei mulini qualcuno ha trovato una ruota, riparata bene."
+  },
+  {
+   "id": "r_ucc",
+   "g": "ruel",
+   "if": [
+    "flag:ucciso_ruel"
+   ],
+   "who": "ruel",
+   "text": "Sulla pietra di Ruel c’è scritto che dava la minestra. Teren ci passa ogni mese, e aggiorna il conto."
+  },
+  {
+   "id": "r_firma",
+   "g": "ruel",
+   "if": [
+    "flag:teren_firma"
+   ],
+   "who": "teren",
+   "text": "Teren ha firmato la pace. Adesso, quando firma una ricevuta, la rilegge tre volte."
+  },
+  {
+   "id": "r_parla",
+   "g": "ruel",
+   "if": [
+    "flag:ruel_parla"
+   ],
+   "who": "ruel",
+   "text": "Ruel ha lasciato il ponte. Fa il traghettatore, dove un ponte c’è già. Dice che così si parla di più."
+  },
+  {
+   "id": "r_evac",
+   "g": "ruel",
+   "if": [
+    "flag:evacuati"
+   ],
+   "who": "ruel",
+   "text": "Il rapporto di Ruel dice che dal ponte non passò nessuno. È stato archiviato fra i documenti attendibili."
+  },
+  {
+   "id": "r_batt",
+   "g": "ruel",
+   "if": [
+    "flag:ruel_battuto"
+   ],
+   "who": "ruel",
+   "text": "Ruel ha imparato a scrivere con l’altra mano. Dice che è più lenta, e meno sicura, e che è un bene."
+  },
+  {
+   "id": "s_ucc",
+   "g": "serev",
+   "if": [
+    "flag:ucciso_serev"
+   ],
+   "who": "serev",
+   "text": "La sala dell’ardesia è chiusa. Sulla cattedra di Serev c’è una formula lasciata a metà, con una correzione."
+  },
+  {
+   "id": "s_ced",
+   "g": "serev",
+   "if": [
+    "flag:serev_cede"
+   ],
+   "who": "serev",
+   "text": "Serev copia la lastra con la mano sinistra. È alla nona copia. Le lascia in giro, sui tavoli, come se le avesse dimenticate."
+  },
+  {
+   "id": "s_cens",
+   "g": "serev",
+   "if": [
+    "flag:censura"
+   ],
+   "who": "serev",
+   "text": "Serev rilegge ogni tanto i fogli che vi ha trattenuto. Non li ha distrutti. Li ha corretti."
+  },
+  {
+   "id": "s_batt",
+   "g": "serev",
+   "if": [
+    "flag:serev_battuto"
+   ],
+   "who": "serev",
+   "text": "Serev tiene ancora lezione. All’inizio di ogni corso insegna, per prima cosa, come interromperlo."
+  },
+  {
+   "id": "n_salvi",
+   "g": "senza",
+   "if": [
+    "flag:senzanome_salvi"
+   ],
+   "who": "perduto",
+   "text": "Cinque soldati di due eserciti hanno aperto una locanda. Si chiama «Chi va là». I nomi, a poco a poco, sono quasi tutti giusti."
+  },
+  {
+   "id": "n_ucc",
+   "g": "senza",
+   "if": [
+    "flag:senzanome_uccisi"
+   ],
+   "who": "perduto",
+   "text": "Sul crinale rosso c’è una pietra senza nome. Quattro uomini ci portano da bere, e non sanno dire perché."
+  },
+  {
+   "id": "n_lasc",
+   "g": "senza",
+   "if": [
+    "flag:senzanome_lasciati"
+   ],
+   "who": "perduto",
+   "text": "I pastori dicono che sul crinale rosso, certe sere, cinque ombre si passano una borraccia."
+  },
+  {
+   "id": "t_resta",
+   "g": "sentin",
+   "if": [
+    "flag:sentinella_resta"
+   ],
+   "who": "sentinella",
+   "text": "L’uomo di guardia è ancora alla sua roccia. Fa passare soltanto chi esce. Finora ha contato voi."
+  },
+  {
+   "id": "c_dist",
+   "g": "copie",
+   "if": [
+    "flag:copie_distribuite"
+   ],
+   "who": "ilenne",
+   "text": "Le copie di Mythern non le ha contate nessuno. L’ultima è stata trovata dentro una rete, a due giorni di fiume, con aggiunte."
+  },
+  {
+   "id": "c_bagn",
+   "g": "copie",
+   "if": [
+    "flag:volume_bagnato"
+   ],
+   "who": "ilenne",
+   "text": "Il volume di Ilenne è quasi tutto bianco. Lei l’ha scucito, asciugato, ricucito. «C’è posto», ha detto."
+  },
+  {
+   "id": "c_unico",
+   "g": "copie",
+   "if": [
+    "flag:archivio_unico"
+   ],
+   "who": "ilenne",
+   "text": "Il volume di Ilenne è uno, intero, bellissimo. Ogni volta che piove qualcuno si alza a controllare il tetto."
+  },
+  {
+   "id": "g_ap",
+   "g": "registri",
+   "if": [
+    "flag:registri_aperti"
+   ],
+   "who": "delegata",
+   "text": "I registri sono in ogni paese. Non coincidono. Una volta all’anno la gente si incontra per litigarne, e portano da mangiare."
+  },
+  {
+   "id": "g_ac",
+   "g": "registri",
+   "if": [
+    "flag:registri_accademia"
+   ],
+   "who": "serev",
+   "text": "I registri sono a Mythern, dietro una porta senza chiave. Bisogna solo sapere che esistono."
+  },
+  {
+   "id": "g_co",
+   "g": "registri",
+   "if": [
+    "flag:registri_corone"
+   ],
+   "who": "delegato",
+   "text": "I registri sono in una cassa con due serrature. Le due corone si vedono ogni mese per aprirla. A volte restano a cena."
+  },
+  {
+   "id": "g_br",
+   "g": "registri",
+   "if": [
+    "flag:registri_bruciati"
+   ],
+   "who": "delegato",
+   "text": "I registri sono cenere. Un uomo ha salvato mezza riga, e la mostra a tutti: «…e sapeva nuotare»."
+  },
+  {
+   "id": "p_arm",
+   "g": "pace",
+   "if": [
+    "flag:armistizio"
+   ],
+   "who": "teren",
+   "text": "Chi cammina, passi: il foglio è ancora appeso ai ponti. Quando si stacca, qualcuno lo riscrive."
+  },
+  {
+   "id": "p_tre",
+   "g": "pace",
+   "if": [
+    "flag:tregua"
+   ],
+   "who": "teren",
+   "text": "Il foglio senza firme è rimasto sul tavolo tutto l’inverno, sotto una pietra. Nessuno l’ha firmato, e nessuno ha osato spostare la pietra."
+  },
+  {
+   "id": "b_scr",
+   "g": "borgo",
+   "if": [
+    "flag:nomi_borgo_scritti"
+   ],
+   "who": "edran",
+   "text": "Al villaggio sul fiume, la sera, leggono quarantuno nomi. Al quarantaduesimo fanno silenzio, e lui, dal fondo, dice: «presente»."
+  },
+  {
+   "id": "b_ila",
+   "g": "borgo",
+   "if": [
+    "flag:ila_perduta"
+   ],
+   "who": "edran",
+   "text": "Edran ha inciso ILA sul legno del pozzo. La madre lo legge ogni mattina, prima di chiamarla."
+  },
+  {
+   "id": "b_rub",
+   "g": "borgo",
+   "if": [
+    "flag:nomi_rubati"
+   ],
+   "who": "edran",
+   "text": "Al villaggio sul fiume non aprono più a chi ha una penna."
+  },
+  {
+   "id": "b_evi",
+   "g": "borgo",
+   "if": [
+    "flag:borgo_evitato"
+   ],
+   "who": "edran",
+   "text": "Del villaggio sul fiume avete sentito parlare da altri. Dicono che ci sia un pozzo, e molta gente che si presenta."
+  },
+  {
+   "id": "k_rest",
+   "g": "pastore",
+   "if": [
+    "quest:paese=restituita"
+   ],
+   "who": "pastore",
+   "text": "Il pastore è tornato a vedere una porta riparata. Le pecore lo hanno aspettato. Non era scontato."
+  },
+  {
+   "id": "k_trad",
+   "g": "pastore",
+   "if": [
+    "flag:pastore_tradito"
+   ],
+   "who": "pastore",
+   "text": "Il pastore racconta di quattro forestieri che rubano le parole. Col tempo sono diventati sei, e uno ha le corna."
+  },
+  {
+   "id": "u_mulo",
+   "g": "mulo",
+   "if": [
+    "item:mulo"
+   ],
+   "who": "jhoren",
+   "text": "La mula grigia ha morso un delegato. È agli atti."
+  },
+  {
+   "id": "o_lib",
+   "g": "portat",
+   "if": [
+    "wit:portatore"
+   ],
+   "who": "portatore",
+   "text": "Raccontate che fu un uomo, e che aveva un cavallo. Lo raccontano. Ogni tanto il cavallo ha un nome diverso."
+  },
+  {
+   "id": "a_prig",
+   "g": "aldren",
+   "if": [
+    "status:aldren=prigioniero"
+   ],
+   "who": "aldren",
+   "text": "Aldren è ancora in un registro, alla voce «custoditi». Ogni mese qualcuno va a chiederne notizia, e firma."
+  },
+  {
+   "id": "m_prig",
+   "g": "myros",
+   "if": [
+    "status:myros=prigioniero"
+   ],
+   "who": "myros",
+   "text": "Myros è ancora in un registro, alla voce «custoditi». Ogni mese qualcuno va a chiederne notizia, e firma."
+  },
+  {
+   "id": "v_prig",
+   "g": "vala",
+   "if": [
+    "status:vala=prigioniero"
+   ],
+   "who": "vala",
+   "text": "Vala è ancora in un registro, alla voce «custoditi». Ogni mese qualcuno va a chiederne notizia, e firma."
+  },
+  {
+   "id": "j_prig",
+   "g": "jhoren",
+   "if": [
+    "status:jhoren=prigioniero"
+   ],
+   "who": "jhoren",
+   "text": "Jhoren è ancora in un registro, alla voce «custoditi». Ogni mese qualcuno va a chiederne notizia, e firma."
+  }
+ ]
+}

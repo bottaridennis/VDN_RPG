@@ -1,0 +1,407 @@
+// Capitolo XII · L'alba dei dimenticati
+# C12_ALBA cam=panorama art=12-alba
++chapter:12;quest:alba=aperta;rest:lungo
+{!flag:fine_cielo} È quasi giorno. Nella Fossa le due corone hanno levato gli stendardi. Non attaccano. Nessuno ricorda esattamente chi dovesse cominciare.
+{flag:fine_cielo} È giorno, ma non per merito del sole. Sopra la Fossa il cielo è aperto, e guarda. Le due corone hanno smesso di guardarsi fra loro. È una specie di pace.
+{!flag:fine_cielo} Lungo il pendio la gente cerca parenti, strade, sé stessa. I nomi tornano. Non tutti, e non insieme.
+{flag:resta_jhoren} La gabbietta non è allo zaino di nessuno. Ve ne accorgete tutti nello stesso momento, dal silenzio.
+{flag:resta_vala} Qualcuno indica un uccello e si volta per chiedere a Vala come si chiami.
+{flag:resta_aldren} Nessuno cammina davanti. Per un pezzo, camminate tutti in seconda fila.
+{flag:resta_myros} Nessuno ha dato il segnale di partenza. Restate fermi più del dovuto.
+{flag:fine_molti} Siete tutti quelli che eravate stamattina. Continuate a contarvi lo stesso.
+{flag:fine_corone} Vaeron cammina davanti. Ha già chiesto un tavolo.
+
+# C12_CUGINA cam=cugina
+~done:C12_CUGINA/acqua>C12_CUGINA_DOPO
+Una donna seduta accanto a un roveto stringe una coperta. Le chiedete se ha mangiato. Non lo sa.
+- acqua: Darle da bere, piano, e aspettare con lei.
+  do fac:civili+1;time:40
+  to C12_CUGINA_SI
+- nome: Leggerle dei nomi, finché uno sia il suo.
+  need voci:>=2 ! Avete troppe poche pagine. Diventerebbe chiunque.
+  chk leader intuizione 13
+  ok set:cugina_nome;time:30 > C12_CUGINA_SI
+  ko time:60 > C12_CUGINA_NO
+- via: Passare oltre.
+  rep
+
+# C12_CUGINA_SI cam=cugina
+Un uomo scende dal pendio fischiando male. La donna alza un braccio.
+cugina| Quello è mio cugino.
+Poi si ferma, sorpresa.
+cugina| Non so come mi chiamo io. Ma quello è mio cugino, e deve ancora ridarmi una scala.
+{flag:fine_cielo} In alto, qualcosa sbatte le palpebre. Lei non ci fa caso. Pensa alla scala.
+
+# C12_CUGINA_NO cam=cugina
+cugina| Forse. Anche quello, forse. Mi piacciono tutti.
+
+# C12_CUGINA_DOPO cam=cugina
+Il cugino le sta spiegando la scala. La sua versione è diversa.
+
+# C12_MURO cam=muro12
+{!flag:fine_cielo} Dov’era l’Anello c’è una parete di muschio. È fredda. È soltanto pietra.
+{flag:fine_cielo} Dov’era l’Anello c’è un orlo. Dall’orlo, guardando giù, si vede il cielo.
+- mano: Appoggiarci la mano.
+  if !flag:fine_cielo
+  do time:20
+  to C12_MURO_MANO
+- pagina: Leggere una pagina, ad alta voce, verso il basso.
+  if flag:fine_cielo;voci:>=1
+  do set:letto_al_cielo;res:-1
+  to C12_MURO_PAGINA
+- via: Andare.
+  rep
+
+# C12_MURO_MANO cam=muro12
+{flag:resta_jhoren;present:vala} vala| Non posso dirti se riesca a sentirci.
+{flag:resta_jhoren;present:aldren} aldren| Lo so.
+{flag:resta_jhoren} Glielo raccontate lo stesso: del cugino, della scala.
+{(flag:resta_vala|flag:resta_aldren|flag:resta_myros|flag:resta_vaeron)} Raccontate alla pietra della donna, del cugino, della scala. La pietra è un’ottima ascoltatrice. Forse qualcosa in più.
+{flag:fine_molti} Sotto il palmo, per un attimo, un ronzio: come una piazza sentita da molto lontano.
+{flag:fine_corone} Sotto il palmo, per un attimo, uno scatto. Come una serratura.
+
+# C12_MURO_PAGINA cam=muro12
+Il cielo ascolta. Per tutto il tempo che leggete, sul pendio, nessuno dimentica niente.
+Quando smettete, ricomincia. Allora è questo, il lavoro.
+
+# C12_RICAMO cam=ricamo
+~wit:ricamatrice>C12_RICAMO_DOPO
+Una donna ha cucito dei nomi sull’orlo della gonna. Ha cominciato dal basso, ed è arrivata al ginocchio.
+ricamatrice| Sono quelli della Fossa. Quelli che si sapevano. Per gli altri ho lasciato l’orlo senza finire.
+- ascolta: Ascoltarli tutti.
+  do wit:ricamatrice;time:40
+  to C12_RICAMO_SI
+- via: Lasciarla cucire.
+  rep
+
+# C12_RICAMO_SI cam=ricamo
+Ci vuole del tempo. Ogni tanto si ferma e dice: questo era antipatico.
+{present:myros} Myros ascolta in piedi, senza elmo, con le mani dove si vedono.
+
+# C12_RICAMO_DOPO cam=ricamo
+Sull’orlo c’è un ago infilato, pronto.
+
+# C12_TEREN cam=teren12
+{flag:ruel_parla} teren| Il capitano ha detto che la penna si può riparare. Ha detto anche: con calma.
+{flag:evacuati} teren| Il capitano ha scritto che al ponte non è passato nessuno. Trenta volte, una per riga.
+{flag:ruel_battuto;!flag:ucciso_ruel} teren| Il capitano non muove il braccio. Dice che gli fa bene stare zitto con una mano.
+{flag:ucciso_ruel} teren| Lo abbiamo messo qui. Non sapevo che cosa scrivere sulla pietra, allora ho scritto che dava la minestra.
+{!flag:ruel_parla;!flag:evacuati;!flag:ruel_battuto} teren| Voi eravate al ponte. O forse no. Eravate in tanti a passare senza guardare.
+- scusa: «Mi dispiace.»
+  do fac:reggente+1
+  to C12_TEREN_SI
+- udienza: Chiedergli di portarvi dai due comandi.
+  do set:teren_guida
+  to C12_TEREN_GUIDA
+- via: Salutarlo.
+  rep
+
+# C12_TEREN_SI cam=teren12
+Teren non se l’aspettava. Cerca la casella. Non c’è.
+>C12_TEREN
+
+# C12_TEREN_GUIDA cam=teren12
+teren| Non vogliono incontrarsi. Ma vogliono tutt’e due sapere che cosa dirà l’altro. Si può usare.
+>C12_TEREN
+
+// --- udienza ---
+# C12_PIETRE cam=pietre art=12-testimonianza
+~flag:udienza_fatta>C12_PIETRE_DOPO
+Le vecchie pietre della Fossa, in cerchio. Qui diciassette anni fa c’era una porta. Da un lato la delegata della reggente, dall’altro il delegato del principe. In mezzo nessuno, e un tavolo.
+- comincia: Entrare nel cerchio.
+  do set:udienza_fatta
+  to C12_UDIENZA
+- via: Non ancora.
+  rep
+
+# C12_PIETRE_DOPO cam=pietre
+Il cerchio è vuoto. Qualcuno ha lasciato il tavolo, e la gente lo usa per mangiare.
+
+# C12_UDIENZA cam=pietre
+delegata| La reggente desidera sapere chi ha salvato le valli, per ringraziarsi.
+delegato| Il principe desidera sapere chi le ha perdute, per ricordarlo ad altri.
+{flag:fine_cielo} In alto, l’occhio si sposta dall’una all’altro. Abbassano la voce tutti e due.
+{flag:fine_corone} Vaeron ha già distribuito un verbale. Contiene anche le risposte.
+Il cerchio attorno è fitto. Sono venuti con le coperte.
+- myros: Myros racconta che cosa fece alla porta.
+  chi myros
+  do add:pace=1;set:myros_pubblico;set:myros_intero;if:!wit:myros_teleran?wit:myros_teleran
+  to C12_UDIENZA_MYROS
+- voci: Leggere le voci raccolte, una dopo l’altra, e tacere.
+  need voci:>=3 ! Non ne restano abbastanza. Dovreste riempire i vuoti voi.
+  do add:pace=1;set:voci_lette;time:120
+  to C12_UDIENZA_VOCI
+- vaeron: Lasciare che parli Vaeron.
+  if !flag:ucciso_vaeron;!flag:resta_vaeron;!flag:vaeron_solo
+  do if:flag:vaeron_alleato?add:pace=1;set:vaeron_parla
+  to C12_UDIENZA_VAERON
+- corona: Dare a una delle due la versione che desidera.
+  do set:versione_venduta;fac:reggente+2;fac:civili-2
+  to C12_UDIENZA_CORONA
+- poco: Dire soltanto ciò che avete visto, e dove non eravate.
+  do set:detto_poco;time:30
+  to C12_UDIENZA_POCO
+
+# C12_UDIENZA_MYROS cam=pietre
+myros| Avevo ventidue anni e un chiavistello. Bussarono. Non aprii. Mi avevano detto di non aprire, ma questo non è il motivo: è soltanto quello che era successo prima.
+La donna dell’orlo attraversa il cerchio, gli arriva davanti, e gli sputa sui piedi.
+myros| Sì.
+ricamatrice| Non mi basta.
+myros| Lo so.
+La donna gli porge l’ago. Myros non sa cucire. Impara lì.
+>C12_REGISTRI
+
+# C12_UDIENZA_VOCI cam=pietre
+All’inizio qualcuno tossisce. Alla terza voce qualcuno dice: *no, era un mercoledì.* Alla quinta c’è una discussione. Alla settima nessuno guarda più i due delegati.
+{wit:barcaioli} Quando leggete dei barcaioli, metà del cerchio dice *di notte* e metà *di giorno*, e i delegati, spaventati, credono che stia per cominciare una battaglia.
+>C12_REGISTRI
+
+# C12_UDIENZA_VAERON cam=pietre
+{flag:vaeron_alleato} vaeron| Ho firmato con due penne. Ho diviso delle famiglie per ordine alfabetico. Credevo che fosse conservare.
+{flag:vaeron_alleato} vaeron| Mia sorella metteva la menta nell’acqua. Vorrei che fosse agli atti.
+{flag:vaeron_alleato} Lo scrivano lo mette agli atti.
+{!flag:vaeron_alleato;!flag:potere_ceduto} vaeron| Risponderò quando avrò letto le accuse. Le ho scritte io, credo, un paio di mesi fa.
+{flag:potere_ceduto} vaeron| L’Ufficio ha agito nell’interesse di tutti. L’elenco di tutti è in allegato.
+>C12_REGISTRI
+
+# C12_UDIENZA_CORONA cam=pietre
+delegata| Eccellente. Lo faremo incidere.
+Un uomo, in fondo, raccoglie la coperta e se ne va. Poi un altro. Quando finite di parlare avete davanti soltanto persone pagate per restare.
+>C12_REGISTRI
+
+# C12_UDIENZA_POCO cam=pietre
+Dura poco. «Non c’ero» è una frase che nessuno, in quel cerchio, aveva mai sentito dire da qualcuno importante.
+Lo scrivano lascia degli spazi bianchi. Non li riempie.
+>C12_REGISTRI
+
+# C12_REGISTRI cam=pietre
+delegato| E i registri? Le tavolette, le liste, gli elenchi. Di chi sono?
+- aperti: «Di chi c’è scritto. Una copia per ogni paese, e nessun ufficio che le abbia tutte.»
+  do set:registri_aperti;add:pace=1;fac:civili+2;fac:corona-2
+  to C12_REGISTRI_APERTI
+- accademia: «A Mythern. Con le porte aperte, questa volta.»
+  do set:registri_accademia;fac:accademia+2
+  to C12_REGISTRI_ACCADEMIA
+- corone: «A voi due, insieme. Così dovrete parlarvi.»
+  do set:registri_corone;add:pace=1;fac:reggente+1;fac:principe+1
+  to C12_REGISTRI_CORONE
+- fuoco: «Bruciateli.»
+  do set:registri_bruciati;fac:civili-1
+  to C12_REGISTRI_FUOCO
+
+# C12_REGISTRI_APERTI cam=pietre
+delegata| Sarà un disordine.
+{flag:copie_distribuite} «Lo è già. Funziona.»
+{!flag:copie_distribuite} «Sì.»
+La gente comincia a chiedere carta. Non basta. Usano il retro dei bandi.
+>C12_VAERON
+
+# C12_REGISTRI_ACCADEMIA cam=pietre
+{flag:serev_cede} Un uomo in grigio, in fondo, annuisce. Ha dell’inchiostro sulla mano sinistra.
+{!flag:serev_cede} Tutti guardano verso il lago, dove le porte, per ora, sono chiuse.
+>C12_VAERON
+
+# C12_REGISTRI_CORONE cam=pietre
+I due delegati si guardano per la prima volta. Uno dice: *la chiave la tengo io*. L’altro dice: *la serratura è mia*. È un inizio.
+>C12_VAERON
+
+# C12_REGISTRI_FUOCO cam=pietre
+Bruciano bene. Qualcuno si scalda. Qualcuno cerca, correndo, di leggere un’ultima riga prima che diventi nera.
+>C12_VAERON
+
+# C12_VAERON cam=vaeron12
+~(flag:ucciso_vaeron|flag:resta_vaeron|flag:vaeron_solo|flag:fine_corone)>C12_VAERON_ASSENTE
+Resta Vaeron. È seduto su una pietra, con le mani in grembo. Davanti ha una brocca d’acqua, e non osa chiedere.
+- giudizio: Che lo giudichino quelli che ha contato.
+  do set:vaeron_giudicato;add:pace=1;fac:civili+1
+  to C12_VAERON_GIUDIZIO
+- lavoro: Che restituisca i nomi, a piedi, uno alla volta.
+  need (flag:vaeron_alleato|clue:eraine) ! Non sapete ancora se camminerebbe o scapperebbe.
+  do set:vaeron_cammina
+  to C12_VAERON_LAVORO
+- corone: Consegnarlo ai delegati.
+  do set:vaeron_consegnato;fac:reggente+1
+  to C12_VAERON_CORONE
+- acqua: Dargli da bere, e poi decidere.
+  do set:acqua_vaeron
+  to C12_VAERON_ACQUA
+
+# C12_VAERON_ASSENTE cam=pietre
+{flag:resta_vaeron} Qualcuno chiede dove sia il cancelliere. Rispondete la verità. Per un momento nessuno sa se debba scriverla fra i colpevoli o fra i testimoni. Lo scrivano fa una colonna in più.
+{flag:ucciso_vaeron} Qualcuno chiede dove sia il cancelliere. Glielo dite. Una donna dice *peccato*, e non per pietà: aveva delle domande.
+{flag:vaeron_solo} Qualcuno chiede dove sia il cancelliere. Indicate in alto.
+{flag:fine_corone} Vaeron raccoglie i fogli, li pareggia sul tavolo con due colpi. Per lui l’udienza è finita.
+>C12_SALVACONDOTTO
+
+# C12_VAERON_GIUDIZIO cam=vaeron12
+Si alza. Nessuno gli ha detto di alzarsi. Trentadue persone vogliono parlare per prime, e per la prima volta c’è qualcuno che le lascia fare.
+>C12_SALVACONDOTTO
+
+# C12_VAERON_LAVORO cam=vaeron12
+vaeron| Undicimila. Alla mia età.
+«Allora vi conviene cominciare.»
+Prende la prima tavoletta e chiede la strada a un bambino.
+>C12_SALVACONDOTTO
+
+# C12_VAERON_CORONE cam=vaeron12
+Lo portano via in due, uno per corona, uno per braccio. Discutono su chi debba tenere il destro.
+>C12_SALVACONDOTTO
+
+# C12_VAERON_ACQUA cam=vaeron12
+{present:aldren} aldren| Bevete.
+{!present:aldren} «Bevete.»
+Beve. Cerca qualcosa, nel fondo del bicchiere. Una foglia, forse.
+>C12_VAERON
+
+# C12_SALVACONDOTTO cam=pietre
+Ultimo foglio. *Chi cammina, passi.* Quattro parole, due firme. I delegati lo guardano come se scottasse.
+- convinci: Chiedere le firme.
+  chk leader persuasione 15
+  adv flag:pace>=3 :: il cerchio, attorno, si è alzato in piedi
+  dis (flag:versione_venduta|flag:ucciso_ruel) :: qualcuno, qui, ha buone ragioni per non fidarsi di voi
+  ok set:armistizio;fac:civili+2 > C12_ARMISTIZIO
+  ko set:tregua > C12_TREGUA
+- penna: Dare la penna a Teren.
+  if !flag:ucciso_teren;(flag:ruel_parla|flag:evacuati|flag:teren_guida)
+  do set:armistizio;set:teren_firma
+  to C12_ARMISTIZIO_TEREN
+- lascia: Lasciarlo sul tavolo, sotto una pietra. Chi vuole, sa dov’è.
+  do set:tregua
+  to C12_TREGUA
+
+# C12_ARMISTIZIO cam=pietre
+Firmano. Prima l’una, poi l’altro, poi litigano su chi abbia firmato prima.
+In fondo alla piana qualcuno, con un carretto, non ha aspettato di saperlo.
+>C12_MYROS_GIUDIZIO
+
+# C12_ARMISTIZIO_TEREN cam=pietre
+teren| Io non conto niente.
+«Per questo.»
+Firma, lentamente e male. I due delegati, che non possono lasciare a un ragazzo l’unica firma in calce, firmano subito dopo.
+>C12_MYROS_GIUDIZIO
+
+# C12_TREGUA cam=pietre
+{flag:tregua} Nessuno firma. Ma nessuno strappa il foglio. Resta sul tavolo tutto l’inverno, e la gente passa.
+>C12_MYROS_GIUDIZIO
+
+# C12_MYROS_GIUDIZIO cam=pietre
+~!present:myros>C12_PARTENZA
+myros| Manco io.
+Il cerchio si stava già sciogliendo.
+myros| Vorrei essere giudicato. Non assolto. Giudicato.
+- ascolta: Restare finché qualcuno gli risponde.
+  do set:myros_giudicato;time:200;rel:aldren.myros+1
+  to C12_MYROS_SI
+- via: «Andiamo, Myros.»
+  do set:myros_rimandato
+  to C12_MYROS_NO
+
+# C12_MYROS_SI cam=pietre
+Gli rispondono in nove. Non dicono la stessa cosa.
+Alla fine gli danno un compito, non una pena: ogni anno, in questo giorno, verrà qui e racconterà tutto dall’inizio. Se un anno abbellisce, qualcuno lo correggerà.
+>C12_PARTENZA
+
+# C12_MYROS_NO cam=pietre
+Myros vi segue. Dopo un miglio si volta. Dopo due, smette di voltarsi, e questo non gli piace.
+>C12_PARTENZA
+
+# C12_PARTENZA cam=panorama
++quest:alba=ritorno;chapter:12;time:200000;rest:lungo
+{flag:armistizio} Poi passano dei mesi, e per una volta passano e basta.
+{!flag:armistizio} Poi passano dei mesi. Non è pace. È gente che ha da fare.
+{flag:fine_cielo} Il cielo resta aperto. Ci si abitua: si impara a leggere la sera, ad alta voce, prima di dormire. I paesi che leggono, restano.
++goto:ritorno@strada
+>C12_RITORNO
+
+// --- Laen'dor, mesi dopo ---
+# C12_RITORNO cam=panorama art=12-ritorno
+{flag:campana_rotta} Laen’dor. La torre ha un’impalcatura. In cima, al posto della campana, qualcuno ha appeso una pentola.
+{!flag:campana_rotta} Laen’dor. La torre ha un’impalcatura. La campana c’è ancora, girata sottosopra, piena d’acqua piovana. Ci bevono gli uccelli.
+{!flag:fine_cielo} Il paese ha di nuovo un cartello. Il nome è scritto tre volte, da tre mani, in tre modi. Li hanno lasciati tutti.
+{flag:fine_cielo} In alto, l’occhio è socchiuso. Dalle finestre, a quest’ora, escono voci che leggono.
+
+# C12_NERIA cam=neria12
+{!done:C12_NERIA;flag:neria_chiusa} La porta del mulino è socchiusa. Dopo un po’ si apre.
+{!done:C12_NERIA;!flag:neria_chiusa} Neria è sulla soglia. Ha in mano un paio di guanti da bambina.
+{!done:C12_NERIA;present:aldren} neria| Sono di Liria. Aveva nove anni. Voleva fermare la ruota con le mani, e poi invece rimase ad aiutare chi c’era finito sotto.
+{!done:C12_NERIA;!present:aldren} neria| Erano di una che voi non avete conosciuto. Lui sì. Dov’è?
+{done:C12_NERIA} Neria ha appeso i guanti accanto alla farina.
+- resto: Chiedere il resto della storia.
+  do wit:neria;time:60
+  to C12_NERIA_SI
+- via: Lasciarla al lavoro.
+  rep
+
+# C12_NERIA_SI cam=neria12
+neria| Non dovete ricordare ogni cosa, per portare qualcuno con voi. Io mi ricordo i guanti. Voi il lenzuolo. Fra tutti e due, quasi un pomeriggio.
+{present:aldren;mem:aldren_risata=sacrificato} aldren| Rideva forte?
+{present:aldren;mem:aldren_risata=sacrificato} neria| Fortissimo. Male. Si sentiva fino al ponte.
+
+# C12_BAMBINA cam=bambina12
+{(item:rondine|flag:rondine_lasciata)} La bambina ha una rondine di legno, con il becco storto. Il filo si è rotto di nuovo.
+{!item:rondine;!flag:rondine_lasciata} La bambina sta scolpendo un pezzo di palo. Potrebbe diventare una rondine. O un cucchiaio.
+- filo: Aiutarla con il filo.
+  do set:rondine_riparata;time:20
+  to C12_BAMBINA_SI
+- palo: Rimettere in piedi il palo del bucato.
+  chk leader atletica 10
+  ok set:palo_su;time:40 > C12_BAMBINA_PALO
+  ko set:palo_storto;time:80 > C12_BAMBINA_PALO
+- via: Salutarla.
+  rep
+
+# C12_BAMBINA_SI cam=bambina12
+bambina| Due giri. Uno per volare e uno perché torni.
+{present:aldren} aldren| Chi te l’ha detto?
+{present:aldren} bambina| Tu.
+{!present:aldren} Glielo ha insegnato qualcuno. Lo tira esattamente come faceva lui.
+>C12_BAMBINA
+
+# C12_BAMBINA_PALO cam=bambina12
+{flag:palo_su} Sta su. La madre ci appende un lenzuolo prima ancora che abbiate tolto le mani.
+{flag:palo_storto} Sta su, storto. La madre ci appende un lenzuolo. Pende da una parte, e prende meglio il vento.
+>C12_BAMBINA
+
+# C12_BERRIN cam=berrin12
+{flag:berrin_perso} Berrin vi saluta con molta cortesia. Non sa chi siete. Sulla scrivania ha un foglio, con la sua grafia: *fidati di loro.*
+{!flag:berrin_perso} berrin| È venuto il figlio di un fornaio. Dice che Senn gli rubava il pane, e che suo padre faceva finta di niente.
+{!flag:berrin_perso} Berrin ripete la frase due volte. Ruba. Pane. Finta. Non ha mai avuto tanto materiale su suo fratello.
+- scrivi: Aiutarlo a trascriverlo.
+  do wit:berrin;time:40
+  to C12_BERRIN_SI
+- via: Lasciarlo leggere.
+  rep
+
+# C12_BERRIN_SI cam=berrin12
+Sotto la colonna *trasferiti* Berrin ne traccia un’altra, a mano libera. La intitola: *altro*.
+È già la più lunga.
+
+# C12_LETTERA cam=lettera12
+~done:C12_LETTERA>C12_LETTERA_DOPO
+{flag:profughi_salvi} Sulla bacheca della dogana c’è una lettera per voi. *Stiamo in una casa con la porta che si apre in dentro. Senti sa scrivere fino alla R. La capra è antipatica. Dera.* Sotto, disegnato, un merlo che firma.
+{flag:civili_persi} Sulla bacheca della dogana c’è un elenco stampato di minori iscritti. Al numero diciannove, a penna, qualcuno ha aggiunto un merlo.
+{flag:civili_abbandonati;!flag:civili_persi} Sulla bacheca della dogana c’è una penna di corvo, infilata in una fessura. Nessuno ricorda chi l’abbia portata.
+{flag:myros_giudicato;present:myros} Myros porta il mantello di un templare qualunque. Ha rinunciato al comando. Quando qualcuno lo chiama capitano, si volta sempre un attimo troppo tardi.
+{present:vala} Vala ha ricevuto l’offerta di una cattedra. L’ha usata per accendere il forno di Ilenne. Va lì tutti i mesi, e corregge i nomi sulla copertina.
+{flag:resta_jhoren} Ogni sera, a turno, qualcuno scrive nel diario una cosa vera su Jhoren. Oggi: *non sapeva fischiare, e lo faceva lo stesso.*
+{flag:resta_vala} Ogni sera, a turno, qualcuno scrive nel diario una cosa vera su Vala. Con un errore, apposta.
+{flag:resta_aldren} Ogni sera, a turno, qualcuno scrive nel diario una cosa vera su Aldren. Oggi: *lasciava a tutti la fetta più grande e poi la guardava.*
+{flag:resta_myros} Ogni sera, a turno, qualcuno scrive nel diario una cosa vera su Myros. Prima di chiuderlo, battono tre colpi sul tavolo.
+{flag:resta_vaeron} Ogni sera, a turno, qualcuno scrive nel diario una cosa vera su Vaeron. È difficile. Ne trovano sempre una.
+{(status:aldren=morto|status:myros=morto|status:vala=morto|status:jhoren=morto|status:aldren=perduto)} C’è anche una pagina per chi non è tornato. Quella la scrivete senza turni.
+
+# C12_LETTERA_DOPO cam=lettera12
+La bacheca della dogana.
+
+# C12_CASA cam=casa12
+La casa verde. Vi hanno lasciato la stanza in fondo, quella con il tavolo.
+- entra: Entrare. È sera.
+  do quest:alba=chiusa;goto:stanza@porta
+  to C13_STANZA
+- via: Restare ancora fuori.
+  rep
+
+# C12_FOLLA cam=pietre
+{!flag:udienza_fatta} «Comincia presto?» «Quando arriva qualcuno che c’era.»
+{flag:udienza_fatta;!flag:versione_venduta} «Era un mercoledì», dice uno. «Un giovedì», dice un altro. Sembrano contenti.
+{flag:udienza_fatta;flag:versione_venduta} Nessuno risponde. Hanno imparato che le risposte si pagano.
