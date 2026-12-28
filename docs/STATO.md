@@ -15,6 +15,7 @@ La storia si gioca dal primo passo ai titoli. Il romanzo ha dodici capitoli: dop
 - Salvataggio automatico e sei slot, con copia di sicurezza, esportazione e importazione. Le partite delle versioni I–III e I–VI proseguono.
 - Tastiera, mouse, controller. Testo fino al 150%, contrasto elevato, movimento ridotto, lampi disattivabili.
 - Grafica rifatta nella 1.1: materiali PBR procedurali, luce indiretta, ombre, acqua, nebbia, personaggi scolpiti e animati, vegetazione, post-produzione, tre livelli di qualità. Dettagli in `GRAFICA.md`.
+- Interfaccia e animazioni rifatte nella 1.2: passo con piedi piantati, colpi diversi per arma, gesti, sguardo e labbra; barra d'azione con icone, ritratti, diario come libro, carta a inchiostro. Dettagli in `INTERFACCIA.md`.
 - Tutti i tredici brani originali; effetti e ambienti sintetizzati.
 
 ## Verificato
@@ -28,10 +29,10 @@ La storia si gioca dal primo passo ai titoli. Il romanzo ha dodici capitoli: dop
 
 ## Da fare
 
-- Misurare la 1.1 su PC con scheda grafica e regolare i preset di conseguenza. La Alta è molto più pesante della 1.0.
-- I volti non hanno mimica: la bocca non si muove nei dialoghi.
+- Misurare la 1.2 su PC con scheda grafica e regolare i preset di conseguenza. La Alta è molto più pesante della 1.0.
+- La bocca si muove nei dialoghi ma non segue le sillabe; nello scatto in combattimento i piedi scivolano ancora un poco.
 - Provarlo con persone vere: durata, difficoltà e ritmo sono stati controllati da partite automatiche, non da giocatori.
 - Voci registrate: il volume c'è, le registrazioni no.
 - Icona e firma dell'eseguibile Windows. Traduzioni.
-- I personaggi secondari non hanno ritratto (iniziale al suo posto): nei materiali originali non ci sono.
+- I ritratti dei personaggi secondari sono ripresi dai modelli 3D del gioco: nei materiali originali non ce ne sono di dipinti.
 - Revisione dell'autore sui dialoghi nuovi: sono scritti per il gioco, non tratti parola per parola dal libro.

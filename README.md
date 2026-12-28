@@ -2,7 +2,7 @@
 
 GDR a diramazioni dal romanzo di Dennis Bottari. La storia si gioca per intero: **dodici capitoli e un epilogo**, con più finali. Che cosa è stato verificato e che cosa no è scritto in `docs/STATO.md`.
 
-La versione 1.1 rifà la grafica: interventi, misure e limiti in `docs/GRAFICA.md`. Le partite della 1.0 proseguono.
+La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e animazioni dei personaggi (`docs/INTERFACCIA.md`). Le partite delle versioni precedenti proseguono.
 
 ## Giocare
 
@@ -33,6 +33,8 @@ Node 22 o successivo.
     python3 tools/arte/texture.py                 # rigenera le texture (numpy, scipy, Pillow)
     python3 tools/arte/personaggi.py              # rigenera i personaggi (anche scikit-image e bpy)
     python3 tools/arte/ambiente.py                # rigenera i modelli d'ambiente
+    python3 tools/arte/ui.py                      # rigenera pergamena e cuoio dell'interfaccia
+    node tools/busti.mjs                          # rigenera i 51 ritratti dai modelli 3D (dopo la build)
     npm run pc         # app Windows in release/ (scarica Electron da GitHub)
 
-Struttura, canone e macchina a stati: `docs/STRUTTURA.md`. Grafica: `docs/GRAFICA.md`. Stato e lavori rimanenti: `docs/STATO.md`. Gli originali del romanzo sono in `sources/`, intatti.
+Struttura, canone e macchina a stati: `docs/STRUTTURA.md`. Grafica: `docs/GRAFICA.md`. Interfaccia e animazioni: `docs/INTERFACCIA.md`. Stato e lavori rimanenti: `docs/STATO.md`. Gli originali del romanzo sono in `sources/`, intatti.
