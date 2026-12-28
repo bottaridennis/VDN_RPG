@@ -1,0 +1,4 @@
+{"id":"montacarichi","name":"In nome della reggente","map":"montacarichi","objective":"Raggiungi il fosso oltre la grata","objectiveText":"Non devi sconfiggerli: scendono altri. Chi resta a terra quando gli altri passano viene preso, non ucciso.",
+"enemies":[{"def":"soldato","x":5,"z":8},{"def":"soldato","x":4,"z":10,"min":2},{"def":"sergente","x":3,"z":8,"min":3}],"party":[{"x":14,"z":9},{"x":13,"z":11},{"x":12,"z":9},{"x":12,"z":12}],
+"goal":{"type":"fuga","cells":{"x":20,"z":7,"w":5,"h":7},"need":4},"reinforce":{"every":2,"def":"soldato","max":3,"spots":[{"x":4,"z":9},{"x":3,"z":10},{"x":5,"z":10}]},"nonLethal":true,"captive":true,
+"onWin":"C06_FUGA_OK","onLose":"C06_FUGA_KO","winText":"Oltre la grata"}

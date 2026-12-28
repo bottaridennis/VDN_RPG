@@ -1,0 +1,5 @@
+{"id":"fuga","name":"La porta aperta","map":"galleria","objective":"Raggiungi la fenditura a est","objectiveText":"Non è uno scontro da vincere. Chi resta a terra quando gli altri escono è perduto.",
+"enemies":[{"def":"braccio_pozzo","x":13,"z":14},{"def":"braccio_pozzo","x":21,"z":10},{"def":"braccio_pozzo","x":25,"z":12},{"def":"braccio_pozzo","x":33,"z":9},{"def":"braccio_pozzo","x":42,"z":13}],
+"party":[{"x":7,"z":17},{"x":6,"z":16},{"x":5,"z":17},{"x":6,"z":18}],"goal":{"type":"fuga","cells":{"x":47,"z":10,"w":5,"h":7},"need":4},
+"reinforce":{"every":3,"def":"braccio_pozzo","max":3,"spots":[{"x":10,"z":16},{"x":29,"z":7},{"x":37,"z":9}]},
+"onWin":"C03_FUGA_OK","onLose":"C03_FUGA_KO"}

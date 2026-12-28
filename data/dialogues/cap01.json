@@ -1,0 +1,1217 @@
+{
+ "id": "cap01",
+ "chapter": 1,
+ "nodes": [
+  {
+   "id": "C01_ALBA",
+   "cam": "gruppo",
+   "art": "01-gruppo",
+   "onEnter": [
+    "quest:anello=cerca"
+   ],
+   "lines": [
+    "Il sole filtra a fatica tra le nubi strappate dell’alba, su un crinale che nessuna mappa reclama più. Quattro figure avanzano. Il loro passo non lascia eco.",
+    "jhoren| Settimo giorno. Le carte finiscono qui. Ho lasciato il margine bianco.",
+    "myros| Le carte finiscono. La strada no.",
+    "vala| La strada finisce più avanti. Il bastone trema da un’ora.",
+    "jhoren| Quando mi chiederanno perché siamo venuti… che cosa scrivo?"
+   ],
+   "choices": [
+    {
+     "id": "capire",
+     "label": "«Che volevamo capire. Poi si torna.»",
+     "effects": [
+      "set:intento_capire",
+      "rel:aldren.vala+1"
+     ],
+     "next": "C01_ALBA2"
+    },
+    {
+     "id": "fermare",
+     "label": "«Che se c’è qualcosa da fermare, lo fermeremo.»",
+     "effects": [
+      "set:intento_fermare",
+      "rel:aldren.myros+1"
+     ],
+     "next": "C01_ALBA2"
+    },
+    {
+     "id": "bianco",
+     "label": "«Niente. Lascia bianco anche quello, finché non lo sappiamo.»",
+     "effects": [
+      "set:intento_bianco",
+      "rel:aldren.jhoren+1"
+     ],
+     "next": "C01_ALBA2"
+    }
+   ]
+  },
+  {
+   "id": "C01_ALBA2",
+   "cam": "gruppo",
+   "lines": [
+    [
+     "flag:intento_capire",
+     "vala| Capire, sì. È la parte del «si torna» che non dipende da noi."
+    ],
+    [
+     "flag:intento_fermare",
+     "myros| Così sia scritto."
+    ],
+    [
+     "flag:intento_bianco",
+     "jhoren| Una riga vuota. È la prima cosa onesta che scrivo da giorni."
+    ],
+    "Più in basso, sul sentiero, qualcuno sorveglia poche pecore. Verso oriente si vedono i resti di un campo."
+   ]
+  },
+  {
+   "id": "C01_PASTORE",
+   "cam": "pastore",
+   "route": [
+    {
+     "if": [
+      "flag:pastore_congedo"
+     ],
+     "next": "C01_PASTORE_FINE"
+    }
+   ],
+   "lines": [
+    "Un vecchio, appoggiato a un bastone storto. Le pecore non brucano: guardano tutte verso la montagna.",
+    "pastore| Se salite, salite in fretta. Se scendete, contatevi.",
+    "pastore| Vi direi di fermarvi al mio paese. È buona gente. È… è a mezza giornata, si chiama…",
+    "Si ferma. Aspetta che la parola arrivi. Non arriva."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_HUB",
+   "cam": "pastore",
+   "lines": [
+    [
+     "!done:C01_PASTORE_HUB/ascolta",
+     "pastore| Ce l’avevo ieri. Ci sono nato."
+    ],
+    [
+     "done:C01_PASTORE_HUB/ascolta",
+     "pastore| Dodici case. E un forno."
+    ]
+   ],
+   "choices": [
+    {
+     "id": "ascolta",
+     "actor": "aldren",
+     "label": "Guardarlo negli occhi: mente, è malato, o è vero?",
+     "check": {
+      "actor": "aldren",
+      "skill": "intuizione",
+      "dc": 12
+     },
+     "success": {
+      "effects": [
+       "clue:nome_svuotato"
+      ],
+      "next": "C01_PASTORE_VERO"
+     },
+     "failure": {
+      "effects": [
+       "time:5"
+      ],
+      "next": "C01_PASTORE_FORSE"
+     }
+    },
+    {
+     "id": "chi",
+     "label": "«È passato qualcun altro, da qui?»",
+     "effects": [
+      "clue:tre_registri",
+      "quest:contatori=tracce"
+     ],
+     "next": "C01_PASTORE_TRE"
+    },
+    {
+     "id": "consenso",
+     "actor": "jhoren",
+     "label": "Jhoren chiede il permesso di scrivere ciò che il pastore ricorda.",
+     "effects": [
+      "wit:pastore",
+      "fac:civili+1",
+      "time:15",
+      "rel:jhoren.aldren+1"
+     ],
+     "next": "C01_PASTORE_SCRITTO",
+     "showIf": [
+      "!flag:pastore_tradito"
+     ]
+    },
+    {
+     "id": "nascosto",
+     "actor": "jhoren",
+     "label": "Jhoren annota tutto di nascosto, senza dirglielo.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "rapidita",
+      "dc": 14
+     },
+     "success": {
+      "effects": [
+       "set:pastore_nascosto"
+      ],
+      "next": "C01_PASTORE_FURTO_OK"
+     },
+     "failure": {
+      "effects": [
+       "set:pastore_tradito",
+       "fac:civili-1",
+       "npc:pastore=offeso"
+      ],
+      "next": "C01_PASTORE_FURTO_KO"
+     },
+     "showIf": [
+      "!wit:pastore"
+     ]
+    },
+    {
+     "id": "promessa",
+     "label": "«Quando scenderemo a valle, chiederemo del tuo paese.»",
+     "showIf": [
+      "wit:pastore"
+     ],
+     "effects": [
+      "quest:paese=promessa",
+      "item+:fischietto",
+      "fac:civili+1",
+      "set:pastore_congedo"
+     ],
+     "next": "C01_PASTORE_PROMESSA"
+    },
+    {
+     "id": "via",
+     "label": "Riprendere il cammino.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_PASTORE_VERO",
+   "cam": "pastore",
+   "lines": [
+    "aldren| Non mente. E non è confuso: ricorda il pane, i tetti, chi abita dove. Manca solo la parola.",
+    "vala| Una parola non cade da sola. Qualcuno, o qualcosa, l’ha presa per intero."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_FORSE",
+   "cam": "pastore",
+   "lines": [
+    "Aldren cerca nel volto del vecchio il segno della menzogna, o della febbre. Trova soltanto stanchezza, e non sa dire di che cosa.",
+    "myros| È anziano. Capita."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_TRE",
+   "cam": "pastore",
+   "lines": [
+    "pastore| Tre. Due giorni fa. Una donna con un libro e due con le mazze. Contavano le pietre.",
+    "pastore| Le ho chiesto che cosa scrivesse. Ha detto: «Quello che manca».",
+    "myros| Portavano un’insegna?",
+    "pastore| Una corona. Ma rotta."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_SCRITTO",
+   "cam": "pastore",
+   "art": "02-jhoren-visione",
+   "lines": [
+    "jhoren| Posso scriverlo? Solo quello che vuoi tu. E dove dici «non lo so», scriverò che non lo sai.",
+    "Il vecchio ci pensa a lungo. Poi si siede.",
+    "pastore| Dodici case e un forno. Mia sorella vive nella terza. Ha una voglia qui, sul polso. Il sabato fa il pane con le noci.",
+    "Jhoren scrive. Dove dovrebbe esserci il nome del paese lascia uno spazio, e accanto annota: «mancante, non dimenticato»."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_FURTO_OK",
+   "cam": "pastore",
+   "lines": [
+    "La piuma si muove sotto il bordo dello zaino. Il vecchio non se ne accorge.",
+    "Quando Jhoren rilegge, le parole ci sono. Però sembrano dette da nessuno."
+   ],
+   "next": "C01_PASTORE_HUB"
+  },
+  {
+   "id": "C01_PASTORE_FURTO_KO",
+   "cam": "pastore",
+   "onEnter": [
+    "set:pastore_congedo"
+   ],
+   "lines": [
+    "pastore| Che fai? Scrivi?",
+    "pastore| Anche quella donna scriveva. E il giorno dopo mi mancava la parola.",
+    "Richiama le pecore con due fischi, e volta le spalle. Non risponderà più."
+   ]
+  },
+  {
+   "id": "C01_PASTORE_PROMESSA",
+   "cam": "pastore",
+   "lines": [
+    "Il vecchio si fruga in tasca e porge ad Aldren un fischietto d’osso.",
+    "pastore| Se una voce ti chiama e non sei sicuro, fischia. Le pecore riconoscono chi soffia, non il suono. Chi conosce il fischio risponde. Chi lo imita, no."
+   ]
+  },
+  {
+   "id": "C01_PASTORE_FINE",
+   "cam": "pastore",
+   "lines": [
+    [
+     "npc:pastore=offeso",
+     "Il pastore vi guarda passare senza una parola. Tiene una mano sulla tasca, come se poteste rubargliela."
+    ],
+    [
+     "!npc:pastore=offeso",
+     "pastore| Contatevi, quando uscite. Due volte."
+    ]
+   ]
+  },
+  {
+   "id": "C01_EDICOLA",
+   "cam": "edicola",
+   "lines": [
+    "Un’edicola di pietra. La nicchia è vuota. Il santo, o chi per lui, è stato portato via con cura: non c’è una scheggia."
+   ],
+   "choices": [
+    {
+     "id": "prega",
+     "actor": "myros",
+     "label": "Myros si inginocchia comunque.",
+     "effects": [
+      "set:myros_prega",
+      "temp:myros.5",
+      "time:5"
+     ],
+     "next": "C01_EDICOLA_PREGA"
+    },
+    {
+     "id": "leggi",
+     "actor": "jhoren",
+     "label": "Jhoren esamina i segni sul bordo.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "storia",
+      "dc": 14
+     },
+     "success": {
+      "effects": [
+       "clue:ritmo_edicola"
+      ],
+      "next": "C01_EDICOLA_SEGNI"
+     },
+     "failure": {
+      "effects": [
+       "time:10"
+      ],
+      "next": "C01_EDICOLA_NIENTE"
+     }
+    },
+    {
+     "id": "via",
+     "label": "Allontanarsi.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_EDICOLA_PREGA",
+   "cam": "edicola",
+   "lines": [
+    "myros| Non serve che ci sia qualcuno. Serve che ci sia io.",
+    "Si rialza più leggero. Myros ha 5 PF temporanei."
+   ],
+   "next": "C01_EDICOLA"
+  },
+  {
+   "id": "C01_EDICOLA_SEGNI",
+   "cam": "edicola",
+   "lines": [
+    "jhoren| Non è una preghiera. È sempre la stessa figura: tre tratti lunghi, uno breve, uno spazio. Centinaia di volte. Mani diverse, secoli diversi.",
+    "vala| Qualcuno voleva che chi passa la ricordasse."
+   ],
+   "next": "C01_EDICOLA"
+  },
+  {
+   "id": "C01_EDICOLA_NIENTE",
+   "cam": "edicola",
+   "lines": [
+    "jhoren| Tacche. Forse un conto di pecore. O di giorni.",
+    "Jhoren le copia ugualmente, e accanto scrive: «da verificare»."
+   ],
+   "next": "C01_EDICOLA"
+  },
+  {
+   "id": "C01_CAMPO",
+   "cam": "campo",
+   "lines": [
+    "Una tenda afflosciata, un fuoco spento da due giorni. Chi è stato qui ha lasciato in ordine tutto ciò che non ha portato con sé."
+   ],
+   "choices": [
+    {
+     "id": "cerca",
+     "label": "Frugare con metodo tra le cose abbandonate.",
+     "actor": "vala",
+     "check": {
+      "actor": "vala",
+      "skill": "indagare",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "clue:corona_rilievi",
+       "item+:registro_corona",
+       "quest:contatori=tracce",
+       "time:10"
+      ],
+      "next": "C01_CAMPO_REGISTRO"
+     },
+     "failure": {
+      "effects": [
+       "time:25"
+      ],
+      "next": "C01_CAMPO_NULLA"
+     }
+    },
+    {
+     "id": "tracce",
+     "label": "Aldren legge il terreno.",
+     "actor": "aldren",
+     "check": {
+      "actor": "aldren",
+      "skill": "sopravvivenza",
+      "dc": 12
+     },
+     "success": {
+      "effects": [
+       "clue:tre_registri",
+       "quest:contatori=tracce"
+      ],
+      "next": "C01_CAMPO_TRACCE"
+     },
+     "failure": {
+      "effects": [
+       "time:10"
+      ],
+      "next": "C01_CAMPO_VENTO"
+     }
+    },
+    {
+     "id": "via",
+     "label": "Lasciare il campo.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_CAMPO_REGISTRO",
+   "cam": "campo",
+   "lines": [
+    "Sotto la branda, cucito nella fodera: un registro. Colonne di misure. In fondo, una voce diversa dalle altre.",
+    "vala| «Contenuto: un organo. Vivo. Da trasferire a cura dell’ufficio.» Porta un sigillo: una corona spezzata, sopra un milite inginocchiato.",
+    "myros| Conosco tutti i sigilli del regno. Questo no.",
+    "Lo dice troppo in fretta."
+   ],
+   "next": "C01_CAMPO"
+  },
+  {
+   "id": "C01_CAMPO_NULLA",
+   "cam": "campo",
+   "lines": [
+    "Coperte. Un pettine. Pane indurito tagliato in tre parti uguali. Vala fruga a lungo, ma chiunque fossero, sapevano che cosa non lasciare."
+   ],
+   "next": "C01_CAMPO"
+  },
+  {
+   "id": "C01_CAMPO_TRACCE",
+   "cam": "campo",
+   "lines": [
+    "aldren| Tre persone. Due pesanti, una leggera che camminava avanti e indietro. Sono salite, poi ridiscese dal versante nord. Senza carico.",
+    "aldren| Torneranno. Questa roba l’hanno lasciata per ritrovarla."
+   ],
+   "next": "C01_CAMPO"
+  },
+  {
+   "id": "C01_CAMPO_VENTO",
+   "cam": "campo",
+   "lines": [
+    "Il vento ha lavorato per due giorni. Restano impronte, ma potrebbero essere di chiunque."
+   ],
+   "next": "C01_CAMPO"
+  },
+  {
+   "id": "C01_CARTELLO",
+   "cam": "cartello",
+   "lines": [
+    "Un palo con quattro frecce di legno. Le scritte sono state consumate, non dalla pioggia: il legno è liscio soltanto dove dovrebbero esserci i nomi."
+   ]
+  },
+  {
+   "id": "C01_ORLO",
+   "cam": "orlo",
+   "art": "01-anello",
+   "onEnter": [
+    "quest:anello=scendi"
+   ],
+   "lines": [
+    "La strada finisce. Nessuna soglia, nessun arco. Un mutamento nella roccia, come se qualcosa avesse curvato il mondo sotto un peso invisibile.",
+    "myros| Questo è l’Anello di Pietra.",
+    "Lo dice come chi riconosce un luogo visto in un sogno. O nel ricordo di qualcun altro.",
+    "Aldren guarda oltre l’orlo. L’abisso pare più largo dentro che fuori."
+   ],
+   "next": "C01_ORLO_HUB"
+  },
+  {
+   "id": "C01_ORLO_HUB",
+   "cam": "orlo",
+   "lines": [
+    "Dall’apertura sale un’aria densa, senza odore né moto."
+   ],
+   "choices": [
+    {
+     "id": "vala",
+     "actor": "vala",
+     "label": "Vala tende il bastone oltre l’orlo e ascolta.",
+     "check": {
+      "actor": "vala",
+      "skill": "arcano",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "clue:osserva"
+      ],
+      "next": "C01_ORLO_VALA"
+     },
+     "failure": {
+      "effects": [
+       "time:5"
+      ],
+      "next": "C01_ORLO_MUTO"
+     }
+    },
+    {
+     "id": "attendi",
+     "label": "Accamparsi un’ora sull’orlo, prima di scendere.",
+     "cost": "1 ora",
+     "effects": [
+      "rest:breve",
+      "set:attesa_orlo"
+     ],
+     "next": "C01_ORLO_ATTESA"
+    },
+    {
+     "id": "scendi",
+     "label": "Scendere la spirale.",
+     "effects": [
+      "goto:discesa@inizio"
+     ]
+    },
+    {
+     "id": "resta",
+     "label": "Non ancora.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_ORLO_VALA",
+   "cam": "orlo",
+   "lines": [
+    "Una luce sottile, come linfa, percorre le venature del legno.",
+    "vala| La pietra è fredda… ma non vuota. Sotto, qualcosa osserva.",
+    "vala| Non è curiosità. È come quando qualcuno ti riconosce per strada, e tu no."
+   ],
+   "next": "C01_ORLO_HUB"
+  },
+  {
+   "id": "C01_ORLO_MUTO",
+   "cam": "orlo",
+   "lines": [
+    "Il bastone trema, e basta. Vala lo ritira come si ritira una mano da una porta calda."
+   ],
+   "next": "C01_ORLO_HUB"
+  },
+  {
+   "id": "C01_ORLO_ATTESA",
+   "cam": "orlo",
+   "lines": [
+    "Dividete l’acqua. Nessuno accende un fuoco.",
+    "Dopo un’ora Jhoren si accorge che le ombre non si sono mosse. Lo scrive, poi lo cancella."
+   ],
+   "next": "C01_ORLO_HUB"
+  },
+  {
+   "id": "C01_NICCHIA",
+   "cam": "nicchia",
+   "lines": [
+    "Una nicchia scavata nella parete, all’altezza degli occhi. Dentro, un solo segno, inciso due volte: dritto e a specchio."
+   ],
+   "choices": [
+    {
+     "id": "studia",
+     "actor": "jhoren",
+     "label": "Jhoren confronta il segno con i ritagli nel diario.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "storia",
+      "dc": 15
+     },
+     "success": {
+      "effects": [
+       "clue:segno_prestito",
+       "time:10"
+      ],
+      "next": "C01_NICCHIA_SI"
+     },
+     "failure": {
+      "effects": [
+       "time:20"
+      ],
+      "next": "C01_NICCHIA_NO"
+     }
+    },
+    {
+     "id": "via",
+     "label": "Proseguire.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_NICCHIA_SI",
+   "cam": "nicchia",
+   "lines": [
+    "jhoren| L’ho visto a Mythern, sui contratti. Vuol dire «prestito». Una cosa resta qui al posto di un’altra, con il suo nome, finché il patto non è compiuto.",
+    "aldren| Un pegno.",
+    "jhoren| Sì. Solo che qui non dice di che cosa."
+   ],
+   "next": "C01_NICCHIA"
+  },
+  {
+   "id": "C01_NICCHIA_NO",
+   "cam": "nicchia",
+   "lines": [
+    "Jhoren sfoglia, torna indietro, sfoglia ancora. Il segno assomiglia a troppe cose.",
+    "jhoren| Non voglio inventare una somiglianza. Andiamo."
+   ],
+   "next": "C01_NICCHIA"
+  },
+  {
+   "id": "C01_FRANA",
+   "cam": "frana",
+   "route": [
+    {
+     "if": [
+      "flag:frana_superata"
+     ],
+     "next": "C01_FRANA_DOPO"
+    }
+   ],
+   "lines": [
+    "Tre gradini mancano, e sopra il vuoto si è incastrato un lastrone. Dall’altra parte la spirale continua."
+   ],
+   "choices": [
+    {
+     "id": "forza_a",
+     "actor": "aldren",
+     "label": "Aldren fa leva sul lastrone per farne una passerella.",
+     "check": {
+      "actor": "aldren",
+      "skill": "atletica",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "set:frana_superata",
+       "time:5"
+      ],
+      "next": "C01_FRANA_PASSERELLA"
+     },
+     "failure": {
+      "effects": [
+       "set:frana_superata",
+       "dmg:aldren.1d6.contundenti",
+       "time:15"
+      ],
+      "next": "C01_FRANA_CADUTA"
+     }
+    },
+    {
+     "id": "forza_m",
+     "actor": "myros",
+     "label": "Myros si offre di reggere il peso mentre gli altri passano.",
+     "check": {
+      "actor": "myros",
+      "skill": "atletica",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "set:frana_superata",
+       "rel:myros.aldren+1"
+      ],
+      "next": "C01_FRANA_MYROS"
+     },
+     "failure": {
+      "effects": [
+       "set:frana_superata",
+       "dmg:myros.1d6.contundenti",
+       "time:15",
+       "rel:myros.aldren+1"
+      ],
+      "next": "C01_FRANA_CADUTA"
+     }
+    },
+    {
+     "id": "corda",
+     "actor": "jhoren",
+     "label": "Tendere la corda e passare uno alla volta. Resterà qui.",
+     "requires": [
+      "item:corda"
+     ],
+     "locked": "Serve una corda.",
+     "cost": "Corda",
+     "effects": [
+      "item-:corda",
+      "set:frana_superata",
+      "set:corda_frana",
+      "time:20"
+     ],
+     "next": "C01_FRANA_CORDA"
+    },
+    {
+     "id": "via",
+     "label": "Tornare a guardare più tardi.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_FRANA_PASSERELLA",
+   "cam": "frana",
+   "lines": [
+    "La pietra cede, ruota e si posa esattamente dove serviva. Troppo esattamente.",
+    "vala| Preferivo quando i posti non collaboravano."
+   ]
+  },
+  {
+   "id": "C01_FRANA_MYROS",
+   "cam": "frana",
+   "lines": [
+    "Myros regge finché l’ultimo non è passato. Quando lascia la presa, il lastrone è ormai saldo. Le mani gli tremano, e le nasconde.",
+    "aldren| Grazie.",
+    "Myros annuisce, come se il ringraziamento fosse un altro peso."
+   ]
+  },
+  {
+   "id": "C01_FRANA_CADUTA",
+   "cam": "frana",
+   "lines": [
+    "Il lastrone scivola, morde, si ferma. Qualcuno ci ha lasciato pelle e fiato, ma adesso si passa.",
+    "Non si sente la scheggia toccare il fondo."
+   ]
+  },
+  {
+   "id": "C01_FRANA_CORDA",
+   "cam": "frana",
+   "lines": [
+    "Uno alla volta. La corda tiene. Nessuno ha voglia di tornare indietro a scioglierla.",
+    "jhoren| Così sappiamo da dove siamo venuti."
+   ]
+  },
+  {
+   "id": "C01_FRANA_DOPO",
+   "cam": "frana",
+   "lines": [
+    [
+     "flag:corda_frana",
+     "La corda è ancora tesa sul vuoto. Vibra appena, come se qualcuno la stesse usando."
+    ],
+    [
+     "!flag:corda_frana",
+     "Il lastrone tiene."
+    ]
+   ]
+  },
+  {
+   "id": "C01_ECO",
+   "cam": "gruppo",
+   "lines": [
+    "I passi risuonano appena. Le armature tintinnano come chiglie nel vento.",
+    "jhoren| Fermatevi un momento."
+   ],
+   "choices": [
+    {
+     "id": "conta",
+     "actor": "jhoren",
+     "label": "Jhoren conta i passi.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "percezione",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "clue:quinti_passi"
+      ],
+      "next": "C01_ECO_CINQUE"
+     },
+     "failure": {
+      "next": "C01_ECO_NIENTE"
+     }
+    },
+    {
+     "id": "avanti",
+     "label": "«Non fermiamoci qui.»",
+     "next": "C01_ECO_AVANTI"
+    }
+   ]
+  },
+  {
+   "id": "C01_ECO_CINQUE",
+   "cam": "gruppo",
+   "lines": [
+    "jhoren| Quando vi siete fermati ne ho contati quattro. Poi uno.",
+    "Nessuno si volta. Dietro di voi la scala è vuota, come dev’essere."
+   ]
+  },
+  {
+   "id": "C01_ECO_NIENTE",
+   "cam": "gruppo",
+   "lines": [
+    "jhoren| Niente. L’eco è in ritardo, tutto qui.",
+    "Ma poi, scendendo, tiene la mano sulla gabbietta perché non suoni."
+   ]
+  },
+  {
+   "id": "C01_ECO_AVANTI",
+   "cam": "gruppo",
+   "lines": [
+    "Jhoren obbedisce. Per tutto il resto della discesa resta un passo più vicino a chi lo precede."
+   ]
+  },
+  {
+   "id": "C01_SALA",
+   "cam": "cuore",
+   "art": "01-cuore",
+   "onEnter": [
+    "quest:anello=cuore"
+   ],
+   "lines": [
+    "La spirale si apre in una sala cava, rotonda, silenziosa. La pietra è lucida e porosa: assorbe la luce invece di rifletterla.",
+    "Al centro, qualcosa galleggia. Un cuore. Piccolo, non più grande di due pugni stretti, eppure chiaramente non umano.",
+    "Pulsa. Come se il mondo non avesse il coraggio di farlo cadere.",
+    "vala| Non dovrebbe essere qui.",
+    "vala| Non dovrebbe… essere."
+   ]
+  },
+  {
+   "id": "C01_CUORE",
+   "cam": "cuore",
+   "route": [
+    {
+     "if": [
+      "!heart:sala_cuore"
+     ],
+     "next": "C01_CUORE_VUOTO"
+    },
+    {
+     "if": [
+      "flag:ritorno_sala"
+     ],
+     "next": "C03_CUORE_RITORNO"
+    }
+   ],
+   "lines": [
+    [
+     "!flag:cuore_lasciato",
+     "Tre impulsi lunghi, uno breve. Una pausa. Sembra in attesa."
+    ],
+    [
+     "flag:cuore_lasciato",
+     "È ancora lì. Ha ripreso il suo ritmo, come se non foste mai entrati."
+    ]
+   ],
+   "choices": [
+    {
+     "id": "ascolta",
+     "actor": "aldren",
+     "label": "Aldren chiude gli occhi e ascolta il ritmo.",
+     "check": {
+      "actor": "aldren",
+      "skill": "percezione",
+      "dc": 13,
+      "adv": "clue:ritmo_edicola",
+      "advWhy": "conoscete già la figura dell’edicola"
+     },
+     "success": {
+      "effects": [
+       "clue:cuore_ritmo",
+       "time:5"
+      ],
+      "next": "C01_CUORE_RITMO"
+     },
+     "failure": {
+      "effects": [
+       "time:15",
+       "set:mimesi"
+      ],
+      "next": "C01_CUORE_MIMESI"
+     }
+    },
+    {
+     "id": "magia",
+     "actor": "vala",
+     "label": "Vala lancia Individuazione del Magico.",
+     "requires": [
+      "slot:vala.1"
+     ],
+     "locked": "Vala non ha più slot incantesimo.",
+     "cost": "Slot di 1°",
+     "effects": [
+      "slot:vala.1",
+      "clue:filo_nord"
+     ],
+     "next": "C01_CUORE_FILO"
+    },
+    {
+     "id": "testi",
+     "actor": "jhoren",
+     "label": "Jhoren cerca nella memoria i testi senza autore.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "storia",
+      "dc": 15
+     },
+     "success": {
+      "effects": [
+       "clue:reliquie_vive"
+      ],
+      "next": "C01_CUORE_TESTI"
+     },
+     "failure": {
+      "effects": [
+       "time:10"
+      ],
+      "next": "C01_CUORE_TESTI_NO"
+     }
+    },
+    {
+     "id": "divino",
+     "actor": "myros",
+     "label": "Myros usa la Percezione del Divino.",
+     "requires": [
+      "use:myros.percezione_divina"
+     ],
+     "locked": "Myros è esausto.",
+     "cost": "1 uso",
+     "effects": [
+      "spend:myros.percezione_divina",
+      "clue:ne_sacro"
+     ],
+     "next": "C01_CUORE_DIVINO"
+    },
+    {
+     "id": "prendi",
+     "actor": "aldren",
+     "label": "Aldren tende le mani e lo prende.",
+     "effects": [
+      "set:cuore_deciso",
+      "unset:cuore_lasciato",
+      "heart:aldren",
+      "res:+1",
+      "rel:aldren.vala-1"
+     ],
+     "next": "C01_PRESA"
+    },
+    {
+     "id": "gabbia",
+     "actor": "jhoren",
+     "label": "Chiuderlo nella gabbia di Jhoren, nell’istante della pausa.",
+     "requires": [
+      "clue:cuore_ritmo",
+      "item:gabbia_vuota"
+     ],
+     "locked": "Bisognerebbe sapere quando il cuore non ascolta.",
+     "check": {
+      "actor": "jhoren",
+      "skill": "rapidita",
+      "dc": 12,
+      "adv": "clue:filo_nord",
+      "advWhy": "Vala indica dove passa il legame"
+     },
+     "success": {
+      "effects": [
+       "set:cuore_deciso",
+       "unset:cuore_lasciato",
+       "heart:gabbia_jhoren",
+       "item-:gabbia_vuota",
+       "rel:jhoren.vala+1"
+      ],
+      "next": "C01_GABBIA_SI"
+     },
+     "failure": {
+      "effects": [
+       "set:cuore_deciso",
+       "unset:cuore_lasciato",
+       "heart:gabbia_jhoren",
+       "item-:gabbia_vuota",
+       "dmg:jhoren.2d6.psichici",
+       "res:+1"
+      ],
+      "next": "C01_GABBIA_KO"
+     }
+    },
+    {
+     "id": "lascia",
+     "label": "Lasciarlo dov’è.",
+     "showIf": [
+      "!flag:cuore_lasciato"
+     ],
+     "effects": [
+      "set:cuore_deciso",
+      "set:cuore_lasciato",
+      "rel:aldren.vala+1"
+     ],
+     "next": "C01_LASCIA"
+    },
+    {
+     "id": "via",
+     "label": "Allontanarsi.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_CUORE_RITMO",
+   "cam": "cuore",
+   "lines": [
+    "Tre lunghi, uno breve. Poi Aldren si accorge che il ritmo è cambiato: è il suo.",
+    "aldren| Non risponde. Copia.",
+    "aldren| Però nella pausa si ferma. In quell’istante non ascolta nessuno."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_CUORE_MIMESI",
+   "cam": "cuore",
+   "lines": [
+    "Un rintocco profondo nel petto, come se il cuore di Aldren avesse risposto con una nota leggermente fuori tono.",
+    "Quando riapre gli occhi non sa dire quanto tempo sia passato. Myros gli tiene una spalla."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_CUORE_FILO",
+   "cam": "cuore",
+   "lines": [
+    "Vala guarda, e per un momento smette di respirare.",
+    "vala| La magia non viene da lui. Gli passa attraverso. C’è un filo: scende, oltre quel corridoio. E in fondo qualcosa tira.",
+    "myros| Tira il cuore?",
+    "vala| Tira chi lo tiene."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_CUORE_TESTI",
+   "cam": "cuore",
+   "lines": [
+    "jhoren| Nei testi più antichi si parla di reliquie vive. Organi sopravvissuti ai loro corpi. Continuano a pensare, a ricordare, a sognare.",
+    "vala| O un pensiero che ha imparato a costruirsi da solo.",
+    "myros| Volontà di cosa? Di chi?",
+    "Il cuore batte due volte. Forte. Lento."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_CUORE_TESTI_NO",
+   "cam": "cuore",
+   "lines": [
+    "jhoren| So di aver letto qualcosa. So in che stanza ero seduto. Il resto…",
+    "Si preme due dita sugli occhi. Il resto non viene."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_CUORE_DIVINO",
+   "cam": "cuore",
+   "lines": [
+    "Myros cerca ciò che gli hanno insegnato a cercare: la luce, o il suo contrario.",
+    "myros| Non è sacro. Non è immondo. È come se avessi fatto la domanda sbagliata, e lui lo sapesse."
+   ],
+   "next": "C01_CUORE"
+  },
+  {
+   "id": "C01_PRESA",
+   "cam": "cuore",
+   "art": "01-cuore",
+   "lines": [
+    "Le dita si chiudono attorno all’organo. È più leggero di quanto si aspettasse, tiepido, quasi docile. Non accade nulla.",
+    "Poi il mondo si ritira. Acqua. Pietra. Ali nere. Un cielo rovesciato. E occhi: enormi, antichi, dispersi nella vastità del cielo.",
+    "vala| Aldren… sei ancora con noi?",
+    "aldren| Sì. Sono io.",
+    "Per un istante nessuno lo crede davvero. Lui ripone il cuore in un sacchetto di lino, che sembra adattarsi alla sua forma.",
+    "myros| Allora muoviamoci. Se questo posto vuole qualcosa da noi, ce lo farà capire."
+   ]
+  },
+  {
+   "id": "C01_GABBIA_SI",
+   "cam": "cuore",
+   "lines": [
+    "Tre lunghi. Uno breve. Nella pausa, Jhoren chiude lo sportellino.",
+    "Il battito riprende, contro le sbarre. Non assomiglia a quello di nessuno di voi.",
+    "aldren| A cosa serviva, quella gabbia?",
+    "jhoren| A essere vuota.",
+    "Nessuno tocca il cuore. Nessuno vede niente. Vala, però, tira un respiro che tratteneva da un pezzo."
+   ]
+  },
+  {
+   "id": "C01_GABBIA_KO",
+   "cam": "cuore",
+   "lines": [
+    "Tre lunghi. Uno breve. Jhoren chiude, ma un dito sfiora la carne.",
+    "Occhi. Un cielo rovesciato. La sensazione precisa di essere una riga nel diario di qualcun altro.",
+    "Quando torna in sé, la gabbia è chiusa e la porta lui. Il sangue gli macchia il colletto.",
+    "jhoren| Sto bene. Sto… scrivetelo voi, che sto bene."
+   ]
+  },
+  {
+   "id": "C01_LASCIA",
+   "cam": "cuore",
+   "lines": [
+    "aldren| No. Resta qui.",
+    [
+     "flag:intento_fermare",
+     "myros| Siamo venuti per fermare qualcosa, e adesso gli voltiamo le spalle?"
+    ],
+    [
+     "!flag:intento_fermare",
+     "jhoren| Potremmo pentircene."
+    ],
+    "vala| Non sappiamo che cosa tiene fermo, finché resta fermo. È già una risposta.",
+    "Alle vostre spalle il cuore riprende il suo ritmo. Chiunque scenda dopo di voi lo troverà."
+   ]
+  },
+  {
+   "id": "C01_CUORE_VUOTO",
+   "cam": "cuore",
+   "lines": [
+    "Dove galleggiava il cuore l’aria è ancora leggermente curva."
+   ]
+  },
+  {
+   "id": "C01_RIPOSO",
+   "cam": "gruppo",
+   "lines": [
+    "Una rientranza asciutta nella parete. Si potrebbe sedere con le spalle coperte."
+   ],
+   "choices": [
+    {
+     "id": "riposa",
+     "label": "Riposare un’ora.",
+     "cost": "1 ora",
+     "effects": [
+      "rest:breve"
+     ],
+     "next": "C01_RIPOSO_FATTO"
+    },
+    {
+     "id": "via",
+     "label": "Proseguire.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_RIPOSO_FATTO",
+   "cam": "gruppo",
+   "lines": [
+    "Un’ora, secondo Jhoren. Secondo Vala, molto meno. Le torce danno ragione a nessuno dei due."
+   ]
+  },
+  {
+   "id": "C01_SOGLIA",
+   "cam": "gruppo",
+   "route": [
+    {
+     "if": [
+      "flag:cuore_deciso"
+     ],
+     "next": "C01_SOGLIA_VIA"
+    }
+   ],
+   "lines": [
+    "Il corridoio a nord si apre come una ferita nella parete.",
+    "jhoren| E quello? Lo lasciamo lì senza nemmeno averlo guardato bene?",
+    "Il cuore, al centro della sala, ha rallentato. Come se ascoltasse."
+   ],
+   "choices": [
+    {
+     "id": "torna",
+     "label": "Tornare verso il cuore.",
+     "repeat": true
+    },
+    {
+     "id": "lascia",
+     "label": "Lasciarlo, e proseguire.",
+     "effects": [
+      "set:cuore_deciso",
+      "set:cuore_lasciato",
+      "goto:ponte@inizio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C01_SOGLIA_VIA",
+   "lines": [
+    "Oltre la sala cava il sentiero si stringe e scende, in una gola che sembra digerita da qualcosa di troppo antico per morire davvero."
+   ],
+   "choices": [
+    {
+     "id": "vai",
+     "label": "Imboccare il corridoio.",
+     "effects": [
+      "goto:ponte@inizio"
+     ],
+     "repeat": true
+    },
+    {
+     "id": "resta",
+     "label": "Restare ancora un momento.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C01_ENTRA_SALA",
+   "lines": [
+    "Gli ultimi gradini si allargano. Oltre l’arco, una luce verdastra respira."
+   ],
+   "choices": [
+    {
+     "id": "entra",
+     "label": "Entrare.",
+     "effects": [
+      "goto:sala_cuore@sud"
+     ]
+    },
+    {
+     "id": "resta",
+     "label": "Non ancora.",
+     "repeat": true
+    }
+   ]
+  }
+ ]
+}

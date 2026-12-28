@@ -1,0 +1,3 @@
+{"id":"pattuglia","name":"Sette sulla strada","map":"strada_fossa","objective":"Supera la pattuglia","objectiveText":"Sono soldati, non mostri. In mischia i colpi sono non letali, se non scegli altrimenti. Se ne cadono abbastanza, gli altri si arrendono. Chi perde viene catturato.",
+"enemies":[{"def":"sergente","x":19,"z":16},{"def":"soldato","x":18,"z":14},{"def":"soldato","x":21,"z":18},{"def":"soldato","x":22,"z":15,"min":2},{"def":"soldato","x":24,"z":17,"min":3},{"def":"soldato","x":21,"z":13,"min":4}],"party":[{"x":13,"z":18},{"x":12,"z":20},{"x":11,"z":18},{"x":11,"z":21}],"goal":{"type":"sconfiggi"},"nonLethal":true,
+"onWin":"C06_PATTUGLIA_VINTA","onLose":"C06_PATTUGLIA_PERSA","onSurrender":"C06_PATTUGLIA_RESA"}

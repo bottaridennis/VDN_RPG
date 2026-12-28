@@ -1,0 +1,3 @@
+{"id":"mano","name":"Non lasciarmi","map":"campane","objective":"Recidi la mano dal nastro","objectiveText":"La mano si ritira nel pozzo alla fine del terzo round. Le altre braccia cercano di trattenerti.",
+"enemies":[{"def":"mano_ladra","x":14,"z":16,"id":"mano"},{"def":"braccio_pozzo","x":11,"z":15},{"def":"braccio_pozzo","x":17,"z":15,"delay":1}],"party":[{"x":14,"z":18}],
+"goal":{"type":"libera","enemy":"mano","rounds":3},"nonLethal":true,"onWin":"C02_MANO_VINTA","onLose":"C02_MANO_PERSA"}

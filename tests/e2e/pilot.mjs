@@ -1,0 +1,31 @@
+/** Pilota: gioca nel browser usando solo interfaccia reale (clic, tasti, camminata), con le scelte indicate da un copione. */
+export async function pilot(page, { script = {}, seed = 'E2E', style = 'normale', limit = 300000, stopAt, onNode } = {}) {
+  const log = { nodes: [], ends: null, combats: [], checks: 0 }; const t0 = Date.now(); const count = {}; let last = '', idle = 0;
+  const st = () => page.evaluate(() => { const g = gioco, s = g.ses?.s; if (!s) return { mode: g.mode }; const v = g.ses.node; const vis = q => { const e = document.querySelector(q); return !!e && !e.hidden && e.offsetParent !== null; }; return { mode: g.mode, map: s.map, node: v?.node.id, opts: [...document.querySelectorAll('.opt')].filter(e => e.offsetParent).map((e, i) => ({ i, off: e.classList.contains('off') })), ids: v?.choices.map(c => ({ id: c.def.id, on: c.enabled })), dice: vis('.dice .go'), go: vis('.dlg .opts .go'), react: vis('.react'), busy: g.busy, mine: g.c?.cur?.side === 'party', veil: vis('.veil'), auto: !!g.auto, ending: s.ending, c: g.c?.enc.id, res: g.c?.result }; });
+  while (Date.now() - t0 < limit) {
+    const s = await st(); if (s.node && s.node !== last && s.mode === 'dialogo') { last = s.node; log.nodes.push(s.node); await onNode?.(s, page); } if (stopAt && s.node === stopAt) return log;
+    if (s.mode === 'fine') { log.ends = s.ending; return log; }
+    if (s.react) { await page.evaluate(() => document.querySelector('.react button').click()); continue; }
+    if (s.dice) { log.checks++; await page.evaluate(() => document.querySelector('.dice .go').click()); continue; }
+    if (s.veil) { await page.waitForTimeout(30); continue; }
+    if (s.mode === 'dialogo') {
+      if (s.opts.length) { const want = script[s.node]; const list = Array.isArray(want) ? want : [want]; const k = count[s.node] = (count[s.node] ?? 0) + 1; let id = list[Math.min(k, list.length) - 1]; let i = s.ids.findIndex(c => c.id === id && c.on); if (i < 0) { const on = s.ids.map((c, j) => ({ ...c, j })).filter(c => c.on); i = on[(k - 1) % on.length].j; } await page.keyboard.press(String(i + 1)); }
+      else if (s.go) await page.keyboard.press('Enter'); else await page.waitForTimeout(20); continue;
+    }
+    if (s.mode === 'scontro') {
+      if (s.busy || !s.mine || s.res) { await page.waitForTimeout(25); continue; }
+      const r = await page.evaluate(style => { const g = gioco, c = g.c, u = c.cur, L = g.cui.list; const btn = id => { const e = document.querySelector(`.act[data-id="${id}"]`); if (e && !e.classList.contains('off')) { e.click(); return true; } }; if (g.armed) { const t = g.tgt[0]; if (t) { const p = g.stage.screen(t.x, g.stage.y(t.x, t.z) + 0.7, t.z); return { click: [p.x, p.y], cell: [t.x, t.z] }; } g.disarm(); }
+        if (style === 'speciale') { const sp = L.find(a => a.id.startsWith('speciale_') && a.enabled); if (sp && btn(sp.id)) return { act: sp.id }; } if (L.find(a => a.id === 'alzati' && a.enabled) && btn('alzati')) return { act: 'alzati' }; if (u.conds.afferrato && L.find(a => a.id === 'divincola' && a.enabled) && btn('divincola')) return { act: 'divincola' };
+        const goal = c.enc.goal, far = goal.type === 'fuga'; if (!far) for (const id of ['attacca', 'lancia', 'dardo_fuoco', 'beffa']) if (L.find(a => a.id === id && a.enabled) && c.targets(id).length && btn(id)) return { act: id };
+        if (u.move > 0) { let best; const foe = c.foes(u).sort((a, b) => Math.max(Math.abs(a.x - u.x), Math.abs(a.z - u.z)) - Math.max(Math.abs(b.x - u.x), Math.abs(b.z - u.z)))[0]; for (const k of g.reach) { const [x, z] = k.split(',').map(Number); let d; if (far) { const p = c.level.path({ x, z }, { x: goal.cells.x + 1, z: goal.cells.z + Math.floor(goal.cells.h / 2) }); d = p ? p.length : 999; } else d = foe ? Math.hypot(x - foe.x, z - foe.z) : 0; if (!best || d < best[0]) best = [d, x, z]; } if (best) { const cur = far ? (c.level.path(u, { x: goal.cells.x + 1, z: goal.cells.z + Math.floor(goal.cells.h / 2) })?.length ?? 999) : foe ? Math.hypot(u.x - foe.x, u.z - foe.z) : 0; if (best[0] < cur) { g.confirmAt({ x: best[1], z: best[2] }); return { move: best }; } } }
+        if (far && L.find(a => a.id === 'scatta' && a.enabled) && btn('scatta')) return { act: 'scatta' }; return { end: true }; }, style);
+      if (r.end) await page.keyboard.press('t'); else if (r.click) { /* la camera può essere ancora in moto: si clicca solo se lì c'è la scena, non un pulsante */ if (await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName === 'CANVAS', r.click)) await page.mouse.click(...r.click); await page.waitForTimeout(20); if (await page.evaluate(() => !!gioco.armed && !gioco.busy)) await page.evaluate(([x, z]) => gioco.confirmAt({ x, z }), r.cell); } if (log.combats.at(-1) !== s.c) log.combats.push(s.c); await page.waitForTimeout(15); continue;
+    }
+    if (s.mode === 'esplora') {
+      if (s.auto) { await page.waitForTimeout(20); continue; }
+      const next = await page.evaluate(([count, order]) => { const g = gioco, S = g.ses, es = S.entities().filter(e => e.node); const sc = e => { const k = S.s.map + '/' + e.id, i = order.indexOf(k); return i >= 0 && !count[k] ? -100 + i : (count[k] ?? 0) * 3 + (e.kind === 'uscita' ? 1.5 : 0) + (e.kind === 'innesco' ? -0.5 : 0); }; es.sort((a, b) => sc(a) - sc(b)); const from = g.cell(); for (const e of es) { const r = e.r ?? 1.9; let best; for (let z = Math.floor(e.z - r); z <= e.z + r; z++) for (let x = Math.floor(e.x - r); x <= e.x + r; x++) if (Math.hypot(x - e.x, z - e.z) <= r * 0.95 && !S.level.blocked(x, z)) { const p = S.level.path(from, { x, z }); if (p && (!best || p.length < best.length)) best = p; } if (best) { const p = g.stage.screen(e.x, g.stage.y(e.x, e.z) + (e.model ? 2.1 : 1.6), e.z); g.auto = { path: best.slice(1), then: e.kind === 'innesco' ? undefined : e }; return { k: S.s.map + '/' + e.id, p, kind: e.kind }; } } return { none: S.s.map + JSON.stringify([S.s.pos, es.map(e => e.id), S.s.quests, S.s.party]) }; }, [count, script.ordine ?? []]);
+      if (next.none) throw new Error('Nessuna meta in ' + next.none); count[next.k] = (count[next.k] ?? 0) + 1; if (++idle > 400) throw new Error('Giri a vuoto: ' + next.k + ' ' + JSON.stringify(count).slice(-300) + log.nodes.slice(-6)); await page.waitForTimeout(30);
+    }
+  }
+  log.timeout = true; log.last = await st(); return log;
+}

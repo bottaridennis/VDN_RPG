@@ -1,0 +1,1268 @@
+{
+ "id": "cap02",
+ "chapter": 2,
+ "nodes": [
+  {
+   "id": "C02_ARRIVO",
+   "cam": "ponte_vista",
+   "art": "02-ponte",
+   "onEnter": [
+    "chapter:2",
+    "quest:anello=ponte"
+   ],
+   "lines": [
+    "Non c’è tetto: solo una volta di pietra nera che sembra riflettere un cielo morto. Davanti, un ponte stretto di giada consumata. Sotto, l’abisso: non buio, ma vuoto.",
+    "Sull’altro lato, in piedi e immobile, un cavaliere in armatura completa.",
+    "Non ci sono occhi nel suo elmo. Eppure siete osservati."
+   ]
+  },
+  {
+   "id": "C02_PRIMO",
+   "cam": "gruppo",
+   "route": [
+    {
+     "if": [
+      "flag:ponte_fase2"
+     ],
+     "next": "C02_PRIMO_DOPO"
+    }
+   ],
+   "lines": [
+    "Un passo ancora, e sarete sulla giada. L’aria trema, come se la sala trattenesse il respiro.",
+    "aldren| Vado avanti io."
+   ],
+   "choices": [
+    {
+     "id": "lega",
+     "actor": "jhoren",
+     "label": "Legare Aldren con la corda, prima.",
+     "requires": [
+      "item:corda"
+     ],
+     "locked": "La corda è rimasta nella spirale.",
+     "effects": [
+      "set:legati",
+      "time:5"
+     ],
+     "next": "C02_LEGA"
+    },
+    {
+     "id": "insieme",
+     "label": "«Insieme, o niente.» Prendersi per mano.",
+     "effects": [
+      "set:mano_tesa",
+      "rel:aldren.myros+1",
+      "rel:aldren.jhoren+1"
+     ],
+     "next": "C02_VARCO"
+    },
+    {
+     "id": "solo",
+     "label": "Lasciare che Aldren faccia il primo passo.",
+     "next": "C02_VARCO"
+    },
+    {
+     "id": "resta",
+     "label": "Non ancora.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C02_PRIMO_DOPO",
+   "lines": [
+    "La giada è fredda sotto gli stivali."
+   ]
+  },
+  {
+   "id": "C02_LEGA",
+   "cam": "gruppo",
+   "lines": [
+    "Myros si avvolge il capo della corda attorno al braccio.",
+    "myros| Se tiri due volte, ti riporto indietro.",
+    "aldren| E se tiro una volta sola?",
+    "myros| Ti riporto indietro lo stesso."
+   ],
+   "next": "C02_VARCO"
+  },
+  {
+   "id": "C02_VARCO",
+   "cam": "gruppo",
+   "lines": [
+    "Aldren posa il piede sulla prima lastra.",
+    [
+     "heart:aldren",
+     "Il cuore, legato al suo fianco, pulsa forte. Una scossa. Un sussurro nella carne."
+    ],
+    [
+     "heart:gabbia_jhoren",
+     "Nella gabbia di Jhoren il cuore si ferma. Poi riparte con il passo di qualcun altro."
+    ],
+    [
+     "heart:sala_cuore",
+     "Lontano, dietro di voi, qualcosa batte una volta sola. Abbastanza forte da farsi sentire."
+    ],
+    "E il mondo cambia."
+   ],
+   "choices": [
+    {
+     "id": "apri",
+     "label": "Aprire gli occhi.",
+     "effects": [
+      "party:aldren",
+      "goto:eco_laendor@inizio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_LAENDOR",
+   "cam": "panorama",
+   "art": "02b-laendor",
+   "lines": [
+    "Non c’è più la sala. Non ci sono più Vala, né Jhoren, né Myros. Solo il vento. E le campane.",
+    "Colline basse, il cielo tinto d’arancio. La torre ancora intatta, il mulino. E la casa con la porta azzurra.",
+    "aldren| No.",
+    "Laen’dor. Diciassette anni."
+   ]
+  },
+  {
+   "id": "C02_LENZUOLO",
+   "cam": "lenzuolo",
+   "onEnter": [
+    "set:ricordo_risata"
+   ],
+   "lines": [
+    "Un lenzuolo teso fra due pali. Il vento lo gonfia, lo lascia, lo gonfia ancora.",
+    "Era una mattina d’estate. Il vento le aveva strappato un lembo di mano, lui si era avvicinato per aiutarla, e il tessuto gli aveva coperto la testa. Lei aveva riso.",
+    "Aldren resta ad ascoltare. Qui il lenzuolo non fa alcun rumore. Quel suono, il posto non ce l’ha."
+   ]
+  },
+  {
+   "id": "C02_PIETRA",
+   "cam": "pietra",
+   "onEnter": [
+    "set:ricordo_pietra"
+   ],
+   "lines": [
+    "Il banco di suo padre, contro il muro. La pietra da affilare è ancora umida.",
+    "Suo padre gli teneva la lama con una mano e copriva la pietra con l’altra. Sospirava ogni volta che qualcosa cadeva a terra.",
+    "Aldren non la tocca."
+   ]
+  },
+  {
+   "id": "C02_TORRE",
+   "cam": "torre",
+   "lines": [
+    "La torre campanaria. Suonava per radunare i pastori. Ora le campane suonano, ma la corda è ferma."
+   ],
+   "choices": [
+    {
+     "id": "guarda",
+     "label": "Guardare il villaggio, e non la casa.",
+     "check": {
+      "actor": "aldren",
+      "skill": "percezione",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "set:via_torre"
+      ],
+      "next": "C02_TORRE_SI"
+     },
+     "failure": {
+      "effects": [
+       "time:10"
+      ],
+      "next": "C02_TORRE_NO"
+     }
+    },
+    {
+     "id": "via",
+     "label": "Allontanarsi.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C02_TORRE_SI",
+   "cam": "torre",
+   "lines": [
+    "Dodici tetti, il mulino, la strada. Nessuna finestra ha un interno. L’acqua del mulino scorre senza arrivare.",
+    "E alla base della torre c’è una porticina che Aldren non ricorda. Perché non c’era.",
+    "aldren| Questo non l’hai preso da me."
+   ],
+   "next": "C02_TORRE_PORTA"
+  },
+  {
+   "id": "C02_TORRE_NO",
+   "cam": "torre",
+   "lines": [
+    "Per quanto ci provi, lo sguardo torna alla casa. Alla porta. Alla figura che aspetta."
+   ]
+  },
+  {
+   "id": "C02_TORRE_PORTA",
+   "cam": "torre",
+   "lines": [
+    "Una scala stretta scende nel buio. Da lì non viene la voce di nessuno."
+   ],
+   "choices": [
+    {
+     "id": "scendi",
+     "label": "Scendere di qui. Senza voltarsi verso la casa.",
+     "effects": [
+      "set:rifiuto",
+      "rel:aldren.vala+0"
+     ],
+     "next": "C02_RIFIUTO"
+    },
+    {
+     "id": "no",
+     "label": "Non senza aver visto lei.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C02_RIFIUTO",
+   "cam": "torre",
+   "lines": [
+    "Alle sue spalle, una voce che conosce pronuncia il suo nome con la stessa esitazione di un tempo.",
+    "Aldren mette il piede sul primo gradino. Poi sul secondo.",
+    "Nel cielo, un occhio, o forse un sole che non brilla, comincia ad aprirsi. Ma lui non sta guardando in alto."
+   ],
+   "next": "C02_STACCO_MYROS"
+  },
+  {
+   "id": "C02_DONNA",
+   "cam": "donna",
+   "art": "02-porta-azzurra",
+   "lines": [
+    "Lei è lì, davanti alla porta azzurra, esattamente come l’ha lasciata in una sera piovosa. Né invecchiata, né segnata. Solo viva. Troppo viva.",
+    "donna| Hai impiegato molto tempo."
+   ],
+   "choices": [
+    {
+     "id": "avanza",
+     "label": "Avvicinarsi.",
+     "check": {
+      "actor": "aldren",
+      "save": "sag",
+      "dc": 13,
+      "adv": "flag:legati",
+      "advWhy": "la corda al polso è reale",
+      "dis": "flag:mimesi",
+      "disWhy": "il cuore ha già imparato il tuo battito"
+     },
+     "success": {
+      "effects": [
+       "set:lucido"
+      ],
+      "next": "C02_DONNA_LUCIDO"
+     },
+     "failure": {
+      "effects": [
+       "set:incantato",
+       "time:20"
+      ],
+      "next": "C02_DONNA_INCANTO"
+     }
+    }
+   ],
+   "route": [
+    {
+     "if": [
+      "done:C02_DONNA/avanza"
+     ],
+     "next": "C02_DONNA_HUB"
+    }
+   ]
+  },
+  {
+   "id": "C02_DONNA_LUCIDO",
+   "cam": "donna",
+   "lines": [
+    "Ogni passo è un ricordo. Ma i piedi sono i suoi, e il peso della spada è quello giusto.",
+    "aldren| Io… non sapevo che…",
+    "donna| No. Non volevi sapere."
+   ],
+   "next": "C02_DONNA_HUB"
+  },
+  {
+   "id": "C02_DONNA_INCANTO",
+   "cam": "donna",
+   "lines": [
+    "La ragione gli suggerisce che non può essere lei. Il pensiero appare fragile, lontano, quasi ridicolo.",
+    "La luce non è cambiata, eppure è passato del tempo.",
+    "aldren| Io… non sapevo che…",
+    "donna| No. Non volevi sapere."
+   ],
+   "next": "C02_DONNA_HUB"
+  },
+  {
+   "id": "C02_DONNA_HUB",
+   "cam": "donna",
+   "lines": [
+    "La porta alle sue spalle si apre da sola. Dentro, una scala che scende.",
+    "donna| Puoi restare. O scendere. Ma se scendi, dovrai lasciarmi. Per sempre."
+   ],
+   "choices": [
+    {
+     "id": "domanda",
+     "label": "«Di’ qualcosa che io non so.»",
+     "check": {
+      "actor": "aldren",
+      "skill": "intuizione",
+      "dc": 14,
+      "dis": "flag:incantato",
+      "disWhy": "vuoi crederle"
+     },
+     "success": {
+      "effects": [
+       "clue:non_lei"
+      ],
+      "next": "C02_DONNA_VERITA"
+     },
+     "failure": {
+      "effects": [
+       "time:10"
+      ],
+      "next": "C02_DONNA_ELUDE"
+     }
+    },
+    {
+     "id": "addio",
+     "label": "Sfiorarle il viso, e varcare la soglia.",
+     "effects": [
+      "set:addio",
+      "clue:porta_pozzo"
+     ],
+     "next": "C02_ADDIO"
+    },
+    {
+     "id": "resta",
+     "label": "Restare.",
+     "effects": [
+      "set:aldren_resta",
+      "time:60"
+     ],
+     "next": "C02_RESTA"
+    },
+    {
+     "id": "voltati",
+     "label": "Voltarle le spalle.",
+     "repeat": true,
+     "next": "C02_DONNA_VOLTATI"
+    }
+   ]
+  },
+  {
+   "id": "C02_DONNA_VERITA",
+   "cam": "donna",
+   "lines": [
+    "donna| So come tenevi la tazza. So che contavi i gradini, scendendo.",
+    "aldren| Questo lo so anch’io.",
+    "Lei lo guarda. Aspetta che sia lui a ricordare la risposta, per poterla dire."
+   ],
+   "next": "C02_DONNA_HUB"
+  },
+  {
+   "id": "C02_DONNA_ELUDE",
+   "cam": "donna",
+   "lines": [
+    "donna| Pioveva. Hai lasciato la porta aperta.",
+    "È vero. È talmente vero che Aldren dimentica quale fosse la domanda."
+   ],
+   "next": "C02_DONNA_HUB"
+  },
+  {
+   "id": "C02_DONNA_VOLTATI",
+   "cam": "donna",
+   "lines": [
+    "Il villaggio è lì, sotto la torre. Lei non lo chiama. Aspetta, come tutte le cose che vogliono essere abbandonate con grazia."
+   ]
+  },
+  {
+   "id": "C02_ADDIO",
+   "cam": "donna",
+   "lines": [
+    "Il passato è una prigione, mormora qualcosa che non è lui. Scegli chi sei, o resterai chi eri.",
+    "Aldren allunga la mano, sfiora il viso di lei, o ciò che crede di ricordare.",
+    "Un solo passo. E scompare."
+   ],
+   "next": "C02_STACCO_MYROS"
+  },
+  {
+   "id": "C02_RESTA",
+   "cam": "donna",
+   "lines": [
+    "Aldren si siede sul gradino. Lei gli si siede accanto.",
+    "Il sole non finisce di tramontare. È una cosa così piccola, da chiedere.",
+    [
+     "flag:legati",
+     "Qualcosa gli tira il polso. Due volte. Lui abbassa gli occhi e non capisce che cosa sia quella corda."
+    ],
+    [
+     "!flag:legati",
+     "Nel cielo, senza fretta, comincia ad aprirsi un occhio."
+    ]
+   ],
+   "next": "C02_STACCO_MYROS"
+  },
+  {
+   "id": "C02_STACCO_MYROS",
+   "lines": [
+    "myros| Aldren!",
+    "Il ponte è vuoto. Poi qualcosa afferra Myros per il petto, e il pavimento non c’è più."
+   ],
+   "choices": [
+    {
+     "id": "cadi",
+     "label": "Rialzarsi.",
+     "effects": [
+      "party:myros",
+      "goto:eco_fossa@inizio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_FOSSA",
+   "cam": "panorama",
+   "art": "02c-fossa",
+   "lines": [
+    "Fango e fiamme. Piove forte. La terra è coperta di cadaveri, e le insegne sono quelle del suo Ordine.",
+    "La Fossa di Tel-Eran. Quella che nessuno ha mai raccontato. Quella che non doveva esistere.",
+    "Sull’altura, un uomo in piedi. Con la sua stessa armatura."
+   ]
+  },
+  {
+   "id": "C02_STENDARDO",
+   "cam": "stendardo",
+   "onEnter": [
+    "clue:ordine_teleran"
+   ],
+   "lines": [
+    "Uno stendardo spezzato. Attorno all’asta, ancora legato, l’ordine del giorno.",
+    "«Chiudere i varchi. Nessuna eccezione. Eseguito da:» e la sua firma. Ha la grafia di un ragazzo.",
+    "In fondo, accanto al sigillo dell’Ordine, ce n’è un secondo che allora non notò. Una corona spezzata.",
+    "myros| Sapevo che c’era qualcuno, dentro. L’ho sempre saputo."
+   ]
+  },
+  {
+   "id": "C02_ELMO",
+   "cam": "elmo",
+   "onEnter": [
+    "set:elmo_visto"
+   ],
+   "lines": [
+    "Un elmo mezzo affondato nel fango. Myros lo solleva: sotto non c’è un soldato. C’è una scarpa da bambino, asciutta."
+   ]
+  },
+  {
+   "id": "C02_DOPPIO",
+   "cam": "doppio",
+   "art": "02-myros-doppio",
+   "lines": [
+    "Lo stesso volto. Lo stesso passo. Gli occhi neri, vuoti, come specchi rivolti all’abisso.",
+    "doppio| Tu non hai giurato per la fede. Hai giurato per essere perdonato.",
+    "Attorno, le spade cominciano a vibrare nel terreno.",
+    "doppio| Quante volte hai scelto l’obbedienza invece della verità?"
+   ],
+   "choices": [
+    {
+     "id": "riconosci",
+     "label": "«Sapevo che dentro c’erano i civili. Ho chiuso il varco lo stesso.»",
+     "requires": [
+      "clue:ordine_teleran"
+     ],
+     "locked": "C’è qualcosa, in questo campo, che Myros non ha ancora avuto il coraggio di guardare.",
+     "effects": [
+      "set:myros_confessa",
+      "wit:myros_teleran"
+     ],
+     "next": "C02_DOPPIO_CONFESSA"
+    },
+    {
+     "id": "peso",
+     "label": "«Se sono colpevole, sono qui per portarne il peso.»",
+     "check": {
+      "actor": "myros",
+      "save": "car",
+      "dc": 14,
+      "adv": "flag:elmo_visto",
+      "advWhy": "sa di chi sta parlando"
+     },
+     "success": {
+      "effects": [
+       "set:myros_regge"
+      ],
+      "next": "C02_DOPPIO_REGGE"
+     },
+     "failure": {
+      "effects": [
+       "dmg:myros.2d6.psichici"
+      ],
+      "next": "C02_DOPPIO_LAME"
+     }
+    },
+    {
+     "id": "fede",
+     "label": "«La mia fede non è l’Ordine.» Pregare, sotto le lame.",
+     "check": {
+      "actor": "myros",
+      "skill": "religione",
+      "dc": 15,
+      "adv": "flag:myros_prega",
+      "advWhy": "ha già pregato oggi, davanti a una nicchia vuota"
+     },
+     "success": {
+      "effects": [
+       "set:myros_fede",
+       "fac:ordine-1"
+      ],
+      "next": "C02_DOPPIO_FEDE"
+     },
+     "failure": {
+      "effects": [
+       "dmg:myros.1d6.psichici"
+      ],
+      "next": "C02_DOPPIO_LAME"
+     }
+    },
+    {
+     "id": "attacca",
+     "label": "Afferrare una spada dal fango e colpirlo.",
+     "next": "C02_DOPPIO_LAME"
+    }
+   ]
+  },
+  {
+   "id": "C02_DOPPIO_CONFESSA",
+   "cam": "doppio",
+   "lines": [
+    "myros| Ho sentito bussare. Ho detto agli altri che era il vento.",
+    "Le spade restano sospese. La pioggia rallenta, goccia per goccia.",
+    "doppio| E adesso?",
+    "myros| Adesso qualcuno, oltre a te, lo saprà.",
+    "Il doppio abbassa il capo. È la prima volta che i loro gesti non coincidono."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_DOPPIO_REGGE",
+   "cam": "doppio",
+   "lines": [
+    "Le lame scattano, e si fermano a un dito dalla corazza.",
+    "doppio| Il peso, dici. Non dici di che cosa.",
+    "myros| No. Non ancora.",
+    "È una risposta. Non è tutta la risposta, e lo sanno entrambi."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_DOPPIO_FEDE",
+   "cam": "doppio",
+   "lines": [
+    "Myros prega. Non nomina l’Ordine, e si accorge di averlo fatto solo alla fine.",
+    "Le spade ricadono nel fango, una dopo l’altra.",
+    "doppio| Allora di chi erano, gli ordini?",
+    "Myros non risponde. Ma la domanda gli resta addosso, più a lungo della preghiera."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_DOPPIO_LAME",
+   "cam": "doppio",
+   "lines": [
+    "Le lame si sollevano dal terreno, una dopo l’altra. Ciascuna puntata verso di lui.",
+    "doppio| Non combatti per vincere. Combatti per convincerti che non hai perso."
+   ],
+   "choices": [
+    {
+     "id": "combatti",
+     "label": "Affrontarlo.",
+     "effects": [
+      "combat:fossa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_FOSSA_VINTO",
+   "cam": "doppio",
+   "onEnter": [
+    "set:myros_vince",
+    "fac:ordine+1"
+   ],
+   "lines": [
+    "La spada attraversa il doppio, e Myros sente il colpo nel proprio fianco.",
+    "doppio| Bravo. Obbedisci sempre così bene.",
+    "Il volto che si dissolve è il suo. L’espressione, no."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_FOSSA_PERSO",
+   "cam": "doppio",
+   "onEnter": [
+    "set:myros_spezzato",
+    "time:20"
+   ],
+   "lines": [
+    "Myros è in ginocchio. Le lame gli stanno attorno come una grata.",
+    "doppio| Ora sai che rumore fa, da dentro.",
+    "Bussa due volte, con le nocche, sulla corazza di Myros. Poi tutto si spegne."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_FOSSA_TREGUA",
+   "cam": "doppio",
+   "onEnter": [
+    "set:myros_regge",
+    "clue:ordine_teleran"
+   ],
+   "lines": [
+    "Myros apre le mani. La spada cade.",
+    "myros| Basta. Hai ragione tu.",
+    "Le lame esitano, come cani che non riconoscono più l’ordine. Il doppio lo fissa a lungo, e per un momento sembra soltanto stanco."
+   ],
+   "next": "C02_STACCO_VALA"
+  },
+  {
+   "id": "C02_STACCO_VALA",
+   "lines": [
+    "Il terreno si inclina. Il cielo si accartoccia come pergamena bruciata.",
+    "Sul ponte, il bastone di Vala le scivola di mano e rotola sulla pietra con un suono secco, fuori luogo."
+   ],
+   "choices": [
+    {
+     "id": "vai",
+     "label": "Raccoglierlo.",
+     "effects": [
+      "party:vala",
+      "goto:eco_precettori@inizio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_PRECETTORI",
+   "cam": "panorama",
+   "art": "02d-precettori",
+   "lines": [
+    "Un’aula circolare, illuminata da centinaia di candele. La cera cola verso l’alto, risalendo i candelabri come sangue che rientra in una ferita.",
+    "La Sala dei Precettori. Il luogo dove le domande non erano permesse. Dove aveva imparato a tacere."
+   ]
+  },
+  {
+   "id": "C02_CANDELA",
+   "cam": "candela",
+   "onEnter": [
+    "set:candela"
+   ],
+   "lines": [
+    "Le candele non bruciano: consumano. Vala avvicina una mano. È fredda, e la cera risale lungo il suo dito, verso il polso, come se cercasse da dove è venuta.",
+    "vala| Qui le cose tornano indietro. Anche le risposte."
+   ]
+  },
+  {
+   "id": "C02_PRECETTORE",
+   "cam": "precettore",
+   "lines": [
+    "Figure incappucciate, sedute in cerchio. Al posto del volto, superfici lisce, come maschere non ancora scolpite. Una è china verso di lei."
+   ],
+   "choices": [
+    {
+     "id": "chiedi",
+     "label": "Fare la domanda per cui fu punita.",
+     "effects": [
+      "clue:domande"
+     ],
+     "next": "C02_PRECETTORE_D"
+    },
+    {
+     "id": "via",
+     "label": "Non dargli niente.",
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "id": "C02_PRECETTORE_D",
+   "cam": "precettore",
+   "lines": [
+    "vala| A chi giova, che io lo sappia?",
+    "Allora le avevano risposto con tre giorni di silenzio. Adesso la maschera si volta verso il libro. Tutte le maschere si voltano verso il libro.",
+    "vala| Ah."
+   ]
+  },
+  {
+   "id": "C02_LIBRO",
+   "cam": "libro",
+   "lines": [
+    "Su un leggio di pietra nera, un tomo aperto. Le pagine si voltano da sole.",
+    "libro| La conoscenza non è innocente.",
+    "vala| La conoscenza è necessaria. È l’ignoranza che uccide.",
+    "Il libro si ferma. Le pagine si irrigidiscono.",
+    "libro| Ogni verità ha un prezzo. Chi lo paga, guida."
+   ],
+   "choices": [
+    {
+     "id": "leggi",
+     "label": "Leggere fino in fondo, qualunque sia il prezzo.",
+     "check": {
+      "actor": "vala",
+      "skill": "arcano",
+      "dc": 15,
+      "adv": "flag:candela",
+      "advWhy": "ha capito in che direzione scorrono le cose"
+     },
+     "success": {
+      "effects": [
+       "clue:vincolo_due",
+       "res:+1"
+      ],
+      "next": "C02_LIBRO_TUTTO"
+     },
+     "failure": {
+      "effects": [
+       "dmg:vala.2d6.psichici",
+       "res:+1",
+       "set:vala_ferita"
+      ],
+      "next": "C02_LIBRO_TROPPO"
+     }
+    },
+    {
+     "id": "meta",
+     "label": "Leggere una sola riga, e alzare gli occhi.",
+     "requires": [
+      "clue:domande"
+     ],
+     "locked": "Vala non saprebbe a quale riga fermarsi.",
+     "effects": [
+      "clue:vincolo_due"
+     ],
+     "next": "C02_LIBRO_RIGA"
+    },
+    {
+     "id": "strappa",
+     "label": "Strappare la pagina.",
+     "effects": [
+      "item+:pagina",
+      "set:vala_pagina",
+      "susp:accademia+1"
+     ],
+     "next": "C02_LIBRO_STRAPPA"
+    },
+    {
+     "id": "chiudi",
+     "label": "Chiudere il libro.",
+     "effects": [
+      "set:vala_chiude",
+      "clue:domande",
+      "rel:vala.jhoren+1"
+     ],
+     "next": "C02_LIBRO_CHIUSO"
+    }
+   ]
+  },
+  {
+   "id": "C02_LIBRO_TUTTO",
+   "cam": "libro",
+   "lines": [
+    "Due figure, un solo ferro. Una in basso, che ha fame. Una in alto, che la sorveglia. Chi spezza il ferro le libera entrambe.",
+    "Le candele si spengono insieme. Nel buio resta una fessura verticale, e un battito lento.",
+    "E una certezza, chiara come una formula risolta: qualcosa l’ha scelta molto prima che lei credesse di scegliere."
+   ],
+   "next": "C02_STACCO_JHOREN"
+  },
+  {
+   "id": "C02_LIBRO_TROPPO",
+   "cam": "libro",
+   "lines": [
+    "Le righe entrano tutte insieme. Vala apre la bocca, e per un momento la voce che ne esce è quella del libro.",
+    "libro| Guida.",
+    "Quando torna a vedere, le lenti sono incrinate e il naso le sanguina. Di ciò che ha letto resta solo la forma: qualcosa in basso, qualcosa in alto, un filo teso."
+   ],
+   "next": "C02_STACCO_JHOREN"
+  },
+  {
+   "id": "C02_LIBRO_RIGA",
+   "cam": "libro",
+   "lines": [
+    "Una riga sola. «Il ferro è uno. I prigionieri sono due.»",
+    "Vala alza gli occhi. È la cosa più difficile che abbia mai fatto in quella stanza.",
+    "libro| C’è dell’altro.",
+    "vala| Lo so. È per questo che me lo dici."
+   ],
+   "next": "C02_STACCO_JHOREN"
+  },
+  {
+   "id": "C02_LIBRO_STRAPPA",
+   "cam": "libro",
+   "lines": [
+    "La carta cede con un rumore di stoffa. Le maschere, tutte insieme, si voltano verso di lei. Su ognuna comincia a formarsi il suo volto.",
+    "Vala corre. In tasca, la pagina è tiepida."
+   ],
+   "next": "C02_STACCO_JHOREN"
+  },
+  {
+   "id": "C02_LIBRO_CHIUSO",
+   "cam": "libro",
+   "lines": [
+    "Vala posa entrambe le mani sulla copertina e la chiude. Pesa come una porta.",
+    "vala| Non perché non voglio sapere. Perché vuoi che lo sappia.",
+    "Le candele, per la prima volta, colano verso il basso."
+   ],
+   "next": "C02_STACCO_JHOREN"
+  },
+  {
+   "id": "C02_STACCO_JHOREN",
+   "lines": [
+    "Sul ponte, Vala si aggrappa al braccio di Jhoren.",
+    "vala| Non siamo qui per trovare qualcosa. Siamo qui per ricordarlo.",
+    "Jhoren vorrebbe chiederle che cosa. Ma lo zaino, all’improvviso, è leggero. Poi assente."
+   ],
+   "choices": [
+    {
+     "id": "siedi",
+     "label": "Sedersi.",
+     "effects": [
+      "party:jhoren",
+      "goto:eco_foglio@inizio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_STANZA",
+   "cam": "tavolo",
+   "art": "02-jhoren-visione",
+   "lines": [
+    "Un tavolo di legno grezzo, una luce ferma, senza fonte. Fogli ordinati con cura. Troppa cura.",
+    "Una penna è già nella sua mano. Il silenzio non è vuoto. È in attesa."
+   ]
+  },
+  {
+   "id": "C02_FOGLIO",
+   "cam": "tavolo",
+   "route": [
+    {
+     "if": [
+      "flag:foglio_scelto"
+     ],
+     "next": "C02_PIENO"
+    }
+   ],
+   "lines": [
+    "Il foglio è bianco, perfetto."
+   ],
+   "choices": [
+    {
+     "id": "mio",
+     "label": "Scrivere il proprio nome.",
+     "effects": [
+      "clue:nome_rifiutato"
+     ],
+     "next": "C02_FOGLIO_MIO"
+    },
+    {
+     "id": "altri",
+     "label": "Scrivere i nomi degli altri.",
+     "effects": [
+      "clue:nomi_altrui",
+      "set:nomi_scritti",
+      "set:foglio_scelto"
+     ],
+     "next": "C02_FOGLIO_ALTRI"
+    },
+    {
+     "id": "pastore",
+     "label": "Scrivere del pastore, e delle sue dodici case.",
+     "showIf": [
+      "wit:pastore"
+     ],
+     "effects": [
+      "clue:nomi_altrui",
+      "set:nomi_scritti",
+      "set:pastore_scritto",
+      "copy:pastore",
+      "set:foglio_scelto"
+     ],
+     "next": "C02_FOGLIO_PASTORE"
+    },
+    {
+     "id": "bianco",
+     "label": "Posare la penna. Lasciare bianco.",
+     "effects": [
+      "set:foglio_bianco",
+      "set:foglio_scelto"
+     ],
+     "next": "C02_FOGLIO_BIANCO"
+    }
+   ]
+  },
+  {
+   "id": "C02_FOGLIO_MIO",
+   "cam": "tavolo",
+   "lines": [
+    "La penna scivola. Nessun segno.",
+    "Riprova. Preme fino a piegare la punta. Il foglio resta bianco, e quasi gentile."
+   ],
+   "next": "C02_FOGLIO"
+  },
+  {
+   "id": "C02_FOGLIO_ALTRI",
+   "cam": "tavolo",
+   "lines": [
+    "Aldren. L’inchiostro compare, nero, vivo. Myros. Vala. Le lettere si assestano come se fossero sempre state lì.",
+    "jhoren| Voi restate. Bene. Almeno voi."
+   ],
+   "next": "C02_PIENO"
+  },
+  {
+   "id": "C02_FOGLIO_PASTORE",
+   "cam": "tavolo",
+   "lines": [
+    "Dodici case. Un forno. Una donna con una voglia sul polso. L’inchiostro le accetta tutte.",
+    "Poi, senza che la mano lo decida, scrive altri tre nomi: Aldren, Myros, Vala. Restano."
+   ],
+   "next": "C02_PIENO"
+  },
+  {
+   "id": "C02_FOGLIO_BIANCO",
+   "cam": "tavolo",
+   "lines": [
+    "jhoren| No. Non finché non so chi lo legge.",
+    "La luce ha un’esitazione. Qualcuno, da qualche parte, ha smesso di voltare pagina."
+   ],
+   "next": "C02_PIENO"
+  },
+  {
+   "id": "C02_PIENO",
+   "cam": "tavolo",
+   "lines": [
+    "Sul tavolo si è aggiunto un foglio. Non è bianco. Racconta il viaggio: l’Anello, il cuore, il ponte. E cose che non sono ancora accadute.",
+    "Una frase è interrotta. «E allora uno di loro rimase indietro, perché qualcuno doveva ricordare.»",
+    "voce| Chi osserva senza essere visto, chi ricorda quando gli altri dimenticano, è già rimasto."
+   ],
+   "choices": [
+    {
+     "id": "rifiuta",
+     "label": "«Io osservo. Io scrivo. Non resto.»",
+     "effects": [
+      "clue:profezia",
+      "set:jhoren_rifiuta"
+     ],
+     "next": "C02_RITORNO"
+    },
+    {
+     "id": "completa",
+     "label": "Finire la frase: «…e gli altri tornarono a prenderlo.»",
+     "requires": [
+      "flag:nomi_scritti"
+     ],
+     "locked": "La penna non scrive ancora per lui.",
+     "effects": [
+      "clue:profezia",
+      "set:jhoren_completa",
+      "rel:jhoren.aldren+1"
+     ],
+     "next": "C02_RITORNO_COMPLETA"
+    },
+    {
+     "id": "accetta",
+     "label": "«Se serve qualcuno, meglio chi sa farlo.»",
+     "effects": [
+      "clue:profezia",
+      "set:jhoren_accetta"
+     ],
+     "next": "C02_RITORNO"
+    }
+   ]
+  },
+  {
+   "id": "C02_RITORNO_COMPLETA",
+   "cam": "tavolo",
+   "lines": [
+    "L’inchiostro esita. Poi tiene, un poco più chiaro del resto.",
+    "voce| Questo non è stato vissuto.",
+    "jhoren| Non ancora."
+   ],
+   "next": "C02_RITORNO"
+  },
+  {
+   "id": "C02_RITORNO",
+   "cam": "tavolo",
+   "lines": [
+    "La luce si spegne."
+   ],
+   "choices": [
+    {
+     "id": "torna",
+     "label": "Riaprire gli occhi.",
+     "effects": [
+      "set:ponte_fase2",
+      "quest:anello=divisi",
+      "quest:patto=aperta",
+      "party:myros,vala,jhoren",
+      "goto:ponte@centro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_MANO_ARRIVO",
+   "cam": "pozzo",
+   "art": "03-campane",
+   "lines": [
+    "La scala termina in una stanza circolare. Campane di ogni dimensione, annerite e immobili. Alcune portano nomi cancellati dal tempo.",
+    "Al centro, un pozzo. Dal fondo sale una luce pallida, azzurra. Identica al colore della porta di casa.",
+    [
+     "flag:richiamato",
+     "Aldren ha ancora sulle labbra il gusto di un tramonto che non finiva. Qualcuno lo ha chiamato per nome, e lui è sceso."
+    ]
+   ]
+  },
+  {
+   "id": "C02_MANO",
+   "cam": "pozzo",
+   "lines": [
+    "Dal pozzo emerge una mano. Bianca, sottile, intatta. Al polso porta un nastro consunto. Era stato lui a legarlo.",
+    "donna| Non lasciarmi una seconda volta.",
+    [
+     "heart:aldren",
+     "La mano si tende verso il sacchetto alla sua cintura.\nHai trovato ciò che mi hanno strappato. Dammelo. E potrò tornare."
+    ],
+    [
+     "!heart:aldren",
+     "donna| Non ce l’hai. Dov’è? Dove l’avete lasciato?"
+    ],
+    [
+     "heart:aldren",
+     "Il cuore, per la prima volta, pronuncia una parola. Con la voce di lei.\n«Casa.»"
+    ]
+   ],
+   "choices": [
+    {
+     "id": "ombra",
+     "label": "Guardare l’ombra, non la mano.",
+     "check": {
+      "actor": "aldren",
+      "skill": "intuizione",
+      "dc": 14,
+      "adv": {
+       "any": [
+        "clue:non_lei",
+        "flag:rifiuto"
+       ]
+      },
+      "advWhy": "sa già che non era lei",
+      "dis": "flag:incantato",
+      "disWhy": "vuole crederle"
+     },
+     "success": {
+      "effects": [
+       "clue:non_lei",
+       "set:mano_respinta"
+      ],
+      "next": "C02_MANO_OMBRA"
+     },
+     "failure": {
+      "effects": [
+       "dmg:aldren.1d6.psichici"
+      ],
+      "next": "C02_MANO_LOTTA"
+     }
+    },
+    {
+     "id": "colpisci",
+     "label": "Sguainare la spada.",
+     "next": "C02_MANO_LOTTA"
+    },
+    {
+     "id": "dai",
+     "label": "Darle il cuore.",
+     "showIf": [
+      "heart:aldren"
+     ],
+     "effects": [
+      "heart:pozzo",
+      "res:+2",
+      "set:creatura_sazia"
+     ],
+     "next": "C02_MANO_DATO"
+    },
+    {
+     "id": "mente",
+     "label": "«È dall’altra parte del ponte. Vai a prenderlo.»",
+     "showIf": [
+      "!heart:aldren"
+     ],
+     "check": {
+      "actor": "aldren",
+      "skill": "inganno",
+      "dc": 13
+     },
+     "success": {
+      "effects": [
+       "set:creatura_ingannata"
+      ],
+      "next": "C02_MANO_INGANNO"
+     },
+     "failure": {
+      "effects": [
+       "dmg:aldren.1d6.psichici"
+      ],
+      "next": "C02_MANO_LOTTA"
+     }
+    },
+    {
+     "id": "dice",
+     "label": "Dirle la verità.",
+     "showIf": [
+      "!heart:aldren"
+     ],
+     "effects": [
+      "set:creatura_sa",
+      "res:+1"
+     ],
+     "next": "C02_MANO_DETTO"
+    }
+   ]
+  },
+  {
+   "id": "C02_MANO_OMBRA",
+   "cam": "pozzo",
+   "lines": [
+    "L’ombra della mano ha troppe dita.",
+    "aldren| Tu non mi hai mai chiesto di tornare. Neanche una volta.",
+    "La mano resta tesa ancora un momento. Poi, una alla volta, le dita sbagliate si ritirano oltre il bordo.",
+    "Dal fondo, un rumore di catene."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_MANO_LOTTA",
+   "cam": "pozzo",
+   "art": "02-aldren-scontro",
+   "lines": [
+    [
+     "heart:aldren",
+     "Le dita si chiudono sul sacchetto di lino e lo strappano dalla cintura. La mano comincia a ritirarsi verso il pozzo."
+    ],
+    [
+     "!heart:aldren",
+     "Le dita si chiudono sul polso di Aldren. Sono molto più di cinque."
+    ],
+    "Oltre il bordo si agitano altre braccia."
+   ],
+   "choices": [
+    {
+     "id": "lotta",
+     "label": "Colpire.",
+     "effects": [
+      "combat:mano"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02_MANO_VINTA",
+   "cam": "pozzo",
+   "onEnter": [
+    "set:mano_recisa",
+    "set:portatore_ferito",
+    "clue:non_lei"
+   ],
+   "lines": [
+    "La mano cade sul pavimento. Dal moncone non sgorga sangue, ma una moltitudine di filamenti neri.",
+    [
+     "heart:aldren",
+     "Le dita si aprono. Aldren raccoglie il sacchetto: il cuore è intatto. Pulsa rapido, furioso. Quasi impaurito."
+    ],
+    "Il nastro si decompone in una striscia di pelle annerita. Non era mai stata lei. La consapevolezza non porta sollievo.",
+    "Sopra di lui una campana si spacca. Per un istante, nel bronzo, appare il ponte: il cavaliere senza volto ha una fenditura sul braccio, nello stesso punto del colpo."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_MANO_PERSA",
+   "cam": "pozzo",
+   "onEnter": [
+    "if:heart:aldren?set:cuore_strappato",
+    "if:heart:aldren?heart:pozzo",
+    "if:flag:cuore_strappato?res:+2",
+    "if:!flag:cuore_strappato?res:+1",
+    "time:30"
+   ],
+   "lines": [
+    [
+     "flag:cuore_strappato",
+     "La mano scompare oltre il bordo, e con lei il sacchetto di lino. Dal fondo risale un battito. Adesso ha trovato casa."
+    ],
+    [
+     "!flag:cuore_strappato",
+     "Aldren si risveglia sul pavimento. Il pozzo tace. Sul polso ha il segno di troppe dita."
+    ],
+    "Una campana, sopra di lui, si è spaccata."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_MANO_DATO",
+   "cam": "pozzo",
+   "lines": [
+    "La mano accoglie il sacchetto con una delicatezza insopportabile.",
+    "donna| Grazie.",
+    "Non ha più bisogno della voce di lei. La seconda parola la pronuncia con quella di Aldren.",
+    "aldren| Grazie.",
+    "Dal fondo il battito ricomincia: tre lunghi, uno breve. E questa volta non c’è pausa."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_MANO_INGANNO",
+   "cam": "pozzo",
+   "lines": [
+    "Silenzio. Poi un suono di molte mani che si voltano.",
+    "La luce azzurra si sposta, come se qualcosa di enorme, là sotto, avesse cambiato fianco.",
+    "aldren| Una seconda volta, sì. Ma questa l’ho scelta io."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_MANO_DETTO",
+   "cam": "pozzo",
+   "lines": [
+    "aldren| È rimasto dov’era. Nella sala. Da solo.",
+    "donna| Da solo.",
+    "La mano gli sfiora la guancia, poi si ritira. Lontano, in alto, qualcosa comincia a battere più in fretta."
+   ],
+   "next": "C02_DOPO_MANO"
+  },
+  {
+   "id": "C02_DOPO_MANO",
+   "cam": "pozzo",
+   "onEnter": [
+    "set:campane_libere"
+   ],
+   "lines": [
+    "Le incisioni attorno al pozzo si illuminano. Una catena sale lungo la parete, attraversa la pietra e scompare verso il ponte.",
+    [
+     "heart:aldren",
+     "cuore| Spezzala."
+    ],
+    [
+     "!heart:aldren",
+     "pozzo| Spezzala."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,1 +1,38 @@
-# VDN_RPG
+# Le Valli di Nebbia · gioco di ruolo
+
+GDR a diramazioni dal romanzo di Dennis Bottari. La storia si gioca per intero: **dodici capitoli e un epilogo**, con più finali. Che cosa è stato verificato e che cosa no è scritto in `docs/STATO.md`.
+
+La versione 1.1 rifà la grafica: interventi, misure e limiti in `docs/GRAFICA.md`. Le partite della 1.0 proseguono.
+
+## Giocare
+
+- **Windows:** estrai lo ZIP e apri `Le Valli di Nebbia.exe`. L'eseguibile non è firmato: al primo avvio Windows può chiedere conferma (Ulteriori informazioni → Esegui comunque).
+- **Browser:** estrai lo ZIP web e apri `index.html` (Chrome, Edge o Firefox recenti, con WebGL 2). Non serve internet.
+- Se il gioco non è fluido: Impostazioni → Qualità → Media o Bassa.
+- F11 schermo intero (versione PC). I comandi completi sono in Impostazioni.
+
+Le partite delle versioni precedenti (fino al capitolo III o VI) proseguono con scelte, assenze e ricordi.
+
+Le partite restano nel profilo del browser o dell'app. Per spostarle: Carica → Esporta.
+
+## Sviluppare
+
+Node 22 o successivo.
+
+    npm install
+    npm run dev        # gioco in locale
+    npm test           # regole, salvataggi, partite automatiche
+    npm run build      # tipi + validatore dei contenuti + build in dist/
+    npm run e2e        # collaudo nel browser (richiede Playwright con Chromium)
+    npm run grafo      # rigenera docs/GRAFO.md
+    node tools/scrivi.mjs      # compila tools/racconto/*.txt in data/dialogues/
+    node tools/mappe-7-13.mjs  # rigenera data/maps/ (tutte)
+    npx vite-node tools/campione.ts 100   # statistica su partite casuali
+    node tools/confronto.mjs dist cartella alta   # immagini e misure sulle stesse 16 inquadrature
+    node tools/mappe-memoria.mjs alta             # cambi mappa: errori shader e memoria
+    python3 tools/arte/texture.py                 # rigenera le texture (numpy, scipy, Pillow)
+    python3 tools/arte/personaggi.py              # rigenera i personaggi (anche scikit-image e bpy)
+    python3 tools/arte/ambiente.py                # rigenera i modelli d'ambiente
+    npm run pc         # app Windows in release/ (scarica Electron da GitHub)
+
+Struttura, canone e macchina a stati: `docs/STRUTTURA.md`. Grafica: `docs/GRAFICA.md`. Stato e lavori rimanenti: `docs/STATO.md`. Gli originali del romanzo sono in `sources/`, intatti.

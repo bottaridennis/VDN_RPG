@@ -1,0 +1,146 @@
+{
+ "01-crinale": {
+  "draw_call": 196,
+  "triangoli": 153645,
+  "ms_frame_software": 292,
+  "ms_cpu_js": 2.4,
+  "geometrie": 108,
+  "texture": 16,
+  "ms_caricamento": 177
+ },
+ "02-ponte": {
+  "draw_call": 145,
+  "triangoli": 164289,
+  "ms_frame_software": 403.1,
+  "ms_cpu_js": 2.4,
+  "geometrie": 105,
+  "texture": 16,
+  "ms_caricamento": 146
+ },
+ "03-cuore": {
+  "draw_call": 172,
+  "triangoli": 164385,
+  "ms_frame_software": 302.3,
+  "ms_cpu_js": 1.8,
+  "geometrie": 83,
+  "texture": 16,
+  "ms_caricamento": 118
+ },
+ "04-laendor": {
+  "draw_call": 171,
+  "triangoli": 257275,
+  "ms_frame_software": 274.5,
+  "ms_cpu_js": 1.7,
+  "geometrie": 81,
+  "texture": 16,
+  "ms_caricamento": 205
+ },
+ "05-mythern": {
+  "draw_call": 173,
+  "triangoli": 312823,
+  "ms_frame_software": 337.6,
+  "ms_cpu_js": 2.7,
+  "geometrie": 83,
+  "texture": 16,
+  "ms_caricamento": 248
+ },
+ "06-biblioteca": {
+  "draw_call": 174,
+  "triangoli": 262775,
+  "ms_frame_software": 452.1,
+  "ms_cpu_js": 1.8,
+  "geometrie": 84,
+  "texture": 16,
+  "ms_caricamento": 206
+ },
+ "07-ponte-nomi": {
+  "draw_call": 213,
+  "triangoli": 173673,
+  "ms_frame_software": 279.2,
+  "ms_cpu_js": 2.3,
+  "geometrie": 124,
+  "texture": 16,
+  "ms_caricamento": 121
+ },
+ "08-mulino": {
+  "draw_call": 172,
+  "triangoli": 113137,
+  "ms_frame_software": 316.6,
+  "ms_cpu_js": 1.7,
+  "geometrie": 84,
+  "texture": 16,
+  "ms_caricamento": 126
+ },
+ "09-valli": {
+  "draw_call": 183,
+  "triangoli": 190597,
+  "ms_frame_software": 340,
+  "ms_cpu_js": 1.6,
+  "geometrie": 95,
+  "texture": 16,
+  "ms_caricamento": 140
+ },
+ "10-fortezza": {
+  "draw_call": 271,
+  "triangoli": 226479,
+  "ms_frame_software": 403.4,
+  "ms_cpu_js": 2.6,
+  "geometrie": 161,
+  "texture": 16,
+  "ms_caricamento": 240
+ },
+ "11-gruppo": {
+  "draw_call": 183,
+  "triangoli": 151911,
+  "ms_frame_software": 300.3,
+  "ms_cpu_js": 1.8,
+  "geometrie": 106,
+  "texture": 16,
+  "ms_caricamento": 125
+ },
+ "12-fossa-ritorno": {
+  "draw_call": 186,
+  "triangoli": 165307,
+  "ms_frame_software": 352,
+  "ms_cpu_js": 2,
+  "geometrie": 97,
+  "texture": 16,
+  "ms_caricamento": 146
+ },
+ "13-dialogo-dera": {
+  "draw_call": 216,
+  "triangoli": 191473,
+  "ms_frame_software": 391.7,
+  "ms_cpu_js": 2.9,
+  "geometrie": 175,
+  "texture": 16,
+  "ms_caricamento": 259
+ },
+ "14-dialogo-ilenne": {
+  "draw_call": 171,
+  "triangoli": 254479,
+  "ms_frame_software": 317.8,
+  "ms_cpu_js": 1.5,
+  "geometrie": 119,
+  "texture": 16,
+  "ms_caricamento": 247
+ },
+ "15-dialogo-vaeron": {
+  "draw_call": 141,
+  "triangoli": 164789,
+  "ms_frame_software": 298,
+  "ms_cpu_js": 1.7,
+  "geometrie": 123,
+  "texture": 16,
+  "ms_caricamento": 114
+ },
+ "16-guado": {
+  "draw_call": 189,
+  "triangoli": 248605,
+  "ms_frame_software": 227.8,
+  "ms_cpu_js": 1.9,
+  "geometrie": 100,
+  "texture": 16,
+  "ms_caricamento": 139
+ }
+}

@@ -1,0 +1,343 @@
+// Capitolo IX · La marcia delle due corone
+# C09_ARRIVO cam=panorama art=09-guerra
++chapter:9;quest:marcia=aperta
+La pianura è piena di gente che cammina. Non è un corteo: ognuno tiene la distanza che si tiene da un vicino con cui si è litigato.
+A est tende con la corona a punte. A ovest tende con la corona piena. In mezzo, i campi, che non sono di nessuno dei due e portano le impronte di entrambi.
+{flag:divulgazione} Qualcuno, passando, recita sottovoce una riga che avete letto a Mythern. Non sa di averla sentita da voi.
+
+# C09_RICEVUTA cam=ricevuta9
+Un fienile vuoto. Sul palo, inchiodata, una ricevuta di requisizione: *grano, da conteggiare in deposito.* Sotto, con un’altra mano: *anche il gatto.*
+- prendi: Staccarla e portarla con voi.
+  do item+:ricevuta_requisizione;clue:requisizioni
+  to C09_RICEVUTA_SI
+- via: Lasciarla al suo palo.
+  rep
+
+# C09_RICEVUTA_SI cam=ricevuta9
+Lo stesso funzionario ha firmato, lo stesso giorno, per entrambe le corone. Con la stessa penna. Non si è nemmeno preso la briga di intingerla di nuovo.
+
+# C09_SEGNO cam=segno9
+Su un albero, all’altezza degli occhi, una croce nera dentro un semicerchio.
+- guarda: Chiedersi per chi sia.
+  chk leader natura 12
+  adv present:myros :: Myros conosce i segni che si lasciano ai reparti
+  ok clue:segno_mulino > C09_SEGNO_SI
+  ko time:20 > C09_SEGNO_NO
+- via: Proseguire.
+  rep
+
+# C09_SEGNO_SI cam=segno9
+Non è un segno militare. È di chi scappa: la croce è una pala di mulino, il semicerchio è la ruota. *Qui a ovest si può dormire.*
+
+# C09_SEGNO_NO cam=segno9
+Potrebbe essere un avvertimento, o un invito. Chi lo sapeva è già passato.
+
+# C09_VECCHIO cam=vecchio9
+~done:C09_VECCHIO/acqua>C09_VECCHIO_DOPO
+Un vecchio siede su un sacco pieno di terra. È la terra del suo campo, spiega: il campo non ha potuto portarlo.
+{!done:C09_VECCHIO} Ha le labbra bianche. Guarda la vostra borraccia, poi si vergogna e guarda i monti.
+- acqua: Dargli da bere.
+  do wit:vecchio;fac:civili+1;time:20
+  to C09_VECCHIO_SI
+- via: Passare.
+  rep
+
+# C09_VECCHIO_SI cam=vecchio9
+Beve metà. L’altra metà la versa sul sacco.
+vecchio| Cece, lupino, orzo, e l’anno buono niente, che la terra si riposi. Se lo scrivete, qualcuno saprà che cosa seminarci.
+Lo scrivete.
+
+# C09_VECCHIO_DOPO cam=vecchio9
+Nel sacco, da una cucitura, è spuntato qualcosa di verde.
+
+# C09_DERA cam=dera
+~flag:bivio_scelto>C09_DERA_DOPO
+{!done:C09_DERA} Una donna tira un carretto con una ruota sola buona. Dietro, una bambina con una penna di corvo fa il verso a tutti gli uccelli che ricorda.
+{!done:C09_DERA} dera| Se siete della reggente ho già dato. Se siete del principe ho già dato.
+{done:C09_DERA} Dera controlla la ruota. Non migliora.
+- paura: «Da che cosa scappate?»
+  do clue:bambini_iscritti
+  to C09_DERA_PAURA
+- ruota: Riparare la ruota.
+  chk leader atletica 11
+  ok set:ruota;fac:civili+1;time:40 > C09_DERA_RUOTA
+  ko time:90;fac:civili+1;set:ruota > C09_DERA_RUOTA_LENTA
+- figlia: Parlare con la bambina.
+  to C09_SENTI
+- via: Lasciarla riposare.
+  rep
+
+# C09_DERA_PAURA cam=dera
+dera| Al ponte i bambini senza un genitore li iscrivono. Scelgono loro a quale corona. Danno anche una minestra.
+dera| Lei non è mia. L’ho trovata vicino a un pozzo. Se me lo chiedono, che cosa rispondo?
+>C09_DERA
+
+# C09_DERA_RUOTA cam=dera
+La ruota gira. Dera la guarda girare come se si aspettasse un conto.
+>C09_DERA
+
+# C09_DERA_RUOTA_LENTA cam=dera
+Al terzo tentativo il mozzo entra. Dera non ha mai smesso di tenere il carretto con la spalla, e non ve l’ha fatto notare.
+>C09_DERA
+
+# C09_SENTI cam=senti
+~done:C09_SENTI/scrivi>C09_SENTI_DOPO
+senti| Questo è il merlo. Questo è il merlo quando ha paura. Questo sono io che faccio il merlo.
+- come: «Come ti chiami?»
+  to C09_SENTI_NOME
+- scrivi: Scrivere quello che sa fare, invece del nome che non ha.
+  do wit:senti;time:20
+  to C09_SENTI_SI
+- via: Lasciarla cantare.
+  rep
+
+# C09_SENTI_NOME cam=senti
+senti| Lei dice «senti». Allora io mi giro.
+Dera, dal carretto, diventa rossa.
+dera| È che lo dico sempre. «Senti, aspetta. Senti, mangia.»
+>C09_SENTI
+
+# C09_SENTI_SI cam=senti
+Nella pagina c’è scritto: le piace il miele; sa undici uccelli; tiene la penna di corvo dalla parte sbagliata, e scrive meglio di chi la tiene da quella giusta.
+senti| Uguale.
+Lo dice guardando la penna, poi la gabbia, poi di nuovo la penna.
+{present:jhoren} jhoren| Uguale a che cosa?
+{present:jhoren} senti| Lasciala aperta.
+
+# C09_SENTI_DOPO cam=senti
+senti| Questo invece non lo so chi è. L’ho sentito stanotte.
+Sono tre note lunghe, e una breve.
+
+# C09_DERA_DOPO cam=dera
+Dera ha già la mano sulla stanga.
+
+# C09_BIVIO cam=bivio9
+~flag:bivio_scelto>C09_BIVIO_DOPO
+La strada si divide. A nord c’è il ponte basso: una lama di pietra scura, soldati sopra, una coda sotto. A ovest una strada di mulini, più lunga.
+{status:aldren=prigioniero} Fra i carri fermi al ponte ce n’è uno chiuso, con il segno della fortezza. Qualcuno, da dentro, conta i passi ad alta voce. È Aldren.
+{status:myros=prigioniero} Fra i carri fermi al ponte ce n’è uno chiuso, con il segno della fortezza. Qualcuno, da dentro, batte tre colpi. È Myros.
+{status:vala=prigioniero} Fra i carri fermi al ponte ce n’è uno chiuso, con il segno della fortezza. Qualcuno, da dentro, corregge la grammatica di una guardia. È Vala.
+{status:jhoren=prigioniero} Fra i carri fermi al ponte ce n’è uno chiuso, con il segno della fortezza. Qualcuno, da dentro, chiede un’altra penna. È Jhoren.
+- insieme: Andare al ponte con la gente.
+  do set:bivio_scelto;set:con_profughi;fac:civili+1;goto:ponte_basso@sud
+  to C09_PONTE
+- mulini: Portare il carretto e chi vuole per la strada dei mulini.
+  need clue:segno_mulino ! Non sapete dove porti. Non potete chiedere a dei bambini di fidarsi di una strada.
+  do set:bivio_scelto;set:con_profughi;set:strada_mulini;fac:civili+2;time:900;goto:mulino_vecchio@strada
+  to C09_MULINO_LUNGO
+- soli: Tagliare per i campi da soli. Con la folla arrivereste tardi.
+  do set:bivio_scelto;set:civili_abbandonati;fac:civili-2;time:120;goto:mulino_vecchio@strada
+  to C09_SOLI
+- fascia: Accettare una fascia, una qualunque, e passare con chi la porta.
+  do set:bivio_scelto;set:fascia;susp:corona-1;fac:reggente+2;fac:principe-2;goto:ponte_basso@sud
+  to C09_PONTE_FASCIA
+- via: Aspettare ancora.
+  rep
+
+# C09_BIVIO_DOPO cam=bivio9
+Da qui non si torna indietro: la strada è piena di gente che ha avuto la vostra stessa idea.
+
+# C09_SOLI cam=panorama
++quest:marcia=mulino
+Passate per i campi. Dietro, per un po’, un merlo. Poi un merlo che ha paura.
+Poi più niente. È una pianura larga, e il suono si perde. Ve lo ripetete.
+>C09_MULINO
+
+# C09_PONTE_FASCIA cam=ruel
++set:ponte9_risolto;quest:marcia=mulino
+Vi legano una fascia rossa al braccio e nessuno vi guarda più. È sorprendente quanto poco pesi.
+ruel| La reggente ringrazia. Passate. Loro no.
+Dietro di voi, uno alla volta, iscrivono i bambini. A uno di loro chiedono il nome, e lui si volta verso qualcuno che non c’è.
+{(status:aldren=prigioniero|status:myros=prigioniero|status:vala=prigioniero|status:jhoren=prigioniero)} Davanti al carro chiuso la fascia vale come una chiave. Chi scende guarda il vostro braccio, e non chiede.
+>C09_FASCIA_OLTRE
+
+# C09_FASCIA_OLTRE cam=ruel
+Nessuno vi ha fermato. Nessuno vi ha guardato in faccia.
++set:civili_persi;if:status:aldren=prigioniero?libera:aldren;if:status:myros=prigioniero?libera:myros;if:status:vala=prigioniero?libera:vala;if:status:jhoren=prigioniero?libera:jhoren;goto:mulino_vecchio@strada
+>C09_MULINO
+
+# C09_PONTE cam=ruel art=09-scontro-ponte
+~flag:ponte9_risolto>C09_PONTE_DOPO
+{!done:C09_PONTE} Il capitano ha una lista in mano e il sole negli occhi. Accanto a lui un ragazzo in armatura regge la penna come se scottasse.
+{!done:C09_PONTE} ruel| Capitano Ruel. Chi porta il segno della corona spezzata può passare. Gli altri si iscrivono. I minori non accompagnati li prendiamo in carico noi.
+{!done:C09_PONTE} teren| Capitano, sono trenta. Abbiamo minestra per nove.
+{done:C09_PONTE} Ruel aspetta. La coda dietro di voi si è allungata.
+- prove: Mostrargli che gli ordini si contraddicono.
+  chk leader persuasione 15
+  adv (item:ricevuta_requisizione|item:ordine_originale|item:ordine_copia) :: avete due fogli con la stessa firma e due padroni
+  dis flag:soldati_uccisi :: ha riconosciuto una matita, dietro un orecchio che non è il suo
+  ok set:ponte9_risolto;set:ruel_parla;fac:reggente+1;fac:civili+2 > C09_PONTE_SI
+  ko set:ruel_irritato > C09_PONTE_NO
+- teren: Parlare al ragazzo con la penna.
+  if !flag:teren_parla
+  chk leader intuizione 13
+  ok set:teren_parla;clue:trenta_nomi > C09_TEREN_SI
+  ko set:teren_parla > C09_TEREN_NO
+- madre: Dichiarare Dera madre di trenta bambini.
+  need clue:bambini_iscritti ! Non sapete ancora di che cosa abbia paura questa gente.
+  chk leader inganno 16
+  adv clue:trenta_nomi :: il ragazzo scrive molto lentamente, e molto male
+  ok set:ponte9_risolto;set:trenta_figli;fac:civili+2 > C09_PONTE_MADRE
+  ko set:ruel_irritato > C09_PONTE_NO
+- permesso: Mostrare il permesso di Serev.
+  if item:permesso_serev
+  do set:ponte9_risolto;item-:permesso_serev;fac:accademia-1;fac:civili+1
+  to C09_PONTE_PERMESSO
+- forza: Mettersi fra lui e la coda.
+  do combat:ponte_basso
+- indietro: Tornare indietro e tagliare per i campi, da soli.
+  do set:ponte9_risolto;set:civili_abbandonati;set:civili_persi;fac:civili-2;goto:mulino_vecchio@strada
+  to C09_SOLI
+
+# C09_TEREN_SI cam=teren
+teren| Devo scrivere «orfano» anche se la zia è lì. La casella «zia» non c’è.
+teren| Se scrivo piano, ne passano di più prima di sera. Non ditelo al capitano. Credo che lo sappia.
+>C09_PONTE
+
+# C09_TEREN_NO cam=teren
+teren| Non posso parlare con la coda.
+Lo dice guardando la coda. Scrive un nome, lo cancella, lo riscrive uguale.
+>C09_PONTE
+
+# C09_PONTE_NO cam=ruel
+ruel| Ho capito. Avete ragione su qualcosa. Capita a tutti quelli che passano di qui. Poi però si iscrivono.
+>C09_PONTE
+
+# C09_PONTE_SI cam=ruel
++quest:marcia=mulino
+Ruel legge il primo foglio, il secondo, di nuovo il primo. Piega la lista in quattro.
+ruel| Teren. Scrivi che oggi la penna non funzionava.
+teren| Capitano, funziona.
+ruel| Rompila.
+{status:aldren=prigioniero} Il carro chiuso si apre. Nessuno ricorda chi avesse la chiave.
+{status:myros=prigioniero} Il carro chiuso si apre. Nessuno ricorda chi avesse la chiave.
+{status:vala=prigioniero} Il carro chiuso si apre. Nessuno ricorda chi avesse la chiave.
+{status:jhoren=prigioniero} Il carro chiuso si apre. Nessuno ricorda chi avesse la chiave.
+>C09_PASSAGGIO
+
+# C09_PONTE_MADRE cam=dera
++quest:marcia=mulino
+dera| Trenta. Sì. Non mi guardate così, è stato un inverno lungo.
+Uno alla volta passano, e ognuno dice «mamma». Il diciassettesimo ha la barba.
+teren| Ne mancherebbe uno.
+ruel| Teren. Lasciala andare.
+>C09_PASSAGGIO
+
+# C09_PONTE_PERMESSO cam=ruel
++quest:marcia=mulino
+Il visto di Serev vale per quattro persone e «materiali al seguito». Ruel conta i materiali. Uno dei materiali starnutisce.
+ruel| Materiali fragili. Muovetevi.
+Trattiene il permesso. Non ne avrete un altro.
+>C09_PASSAGGIO
+
+# C09_PASSAGGIO cam=gruppo
++set:profughi_salvi;if:status:aldren=prigioniero?libera:aldren;if:status:myros=prigioniero?libera:myros;if:status:vala=prigioniero?libera:vala;if:status:jhoren=prigioniero?libera:jhoren
+La gente passa. Il ponte, sotto tutti quei piedi, fa un rumore basso, come una gola che si schiarisce.
+{flag:ucciso_ruel} Teren è rimasto in piedi accanto a un mantello steso. Nessuno gli ha detto che cosa si fa adesso.
+Al di là, la strada dei mulini. È quasi buio.
++goto:mulino_vecchio@strada
+>C09_MULINO
+
+# C09_PONTE_VINTO cam=teren
++set:ponte9_risolto;set:ruel_battuto;quest:marcia=mulino;susp:reggente+2
+{!flag:ucciso_ruel;present:myros} myros| Il tuo capitano respira. Portalo via.
+{!flag:ucciso_ruel;!present:myros} «Il tuo capitano respira. Portalo via.»
+{!flag:ucciso_ruel;!flag:ucciso_teren} Teren guarda la penna, la spada, il capitano. Posa la spada.
+{!flag:ucciso_ruel;!flag:ucciso_teren} teren| Passate. Scriverò che eravate di più.
+{flag:ucciso_ruel;!flag:ucciso_teren} teren| Aveva detto che domani avremmo chiesto altra minestra.
+{flag:ucciso_teren} La penna è rotolata fino al bordo del ponte. Una bambina la raccoglie e la pulisce.
+>C09_PASSAGGIO
+
+# C09_PONTE_EVACUATO cam=gruppo
++set:ponte9_risolto;set:evacuati;quest:marcia=mulino;fac:civili+2;susp:reggente+1
+L’ultimo carretto è di là. Ruel, in mezzo al ponte, abbassa la spada: non ha più nessuno da fermare.
+ruel| Dovrei inseguirvi.
+Si siede sul parapetto.
+>C09_PASSAGGIO
+
+# C09_PONTE_PERSO cam=ruel
++set:ponte9_risolto;set:civili_persi;set:presi9;quest:marcia=mulino;time:700;bagna:1
+Quando riaprite gli occhi siete in una tenda, e la coda non c’è più. Trenta righe in un registro, tutte con la stessa grafia incerta.
+{!flag:ucciso_teren} Teren solleva un lembo della tela, sul retro. Non dice niente. Tiene il lembo sollevato molto a lungo.
+{flag:ucciso_teren} Una guardia si addormenta. O fa in modo che lo sembri.
+{status:aldren=prigioniero} Nella tenda accanto c’è il carro chiuso. Anche quello, adesso, è aperto.
+{status:myros=prigioniero} Nella tenda accanto c’è il carro chiuso. Anche quello, adesso, è aperto.
+{status:vala=prigioniero} Nella tenda accanto c’è il carro chiuso. Anche quello, adesso, è aperto.
+{status:jhoren=prigioniero} Nella tenda accanto c’è il carro chiuso. Anche quello, adesso, è aperto.
+>C09_TELA
+
+# C09_TELA cam=teren
+Uscite carponi. Dietro di voi la tela si riabbassa piano, senza un suono.
++if:status:aldren=prigioniero?libera:aldren;if:status:myros=prigioniero?libera:myros;if:status:vala=prigioniero?libera:vala;if:status:jhoren=prigioniero?libera:jhoren;goto:mulino_vecchio@strada
+>C09_MULINO
+
+# C09_PONTE_DOPO cam=gruppo
+Il ponte è vuoto. Sul parapetto qualcuno ha dimenticato una scodella.
+
+// --- il mulino ---
+# C09_MULINO_LUNGO cam=panorama
++set:profughi_salvi;quest:marcia=mulino
+Quattro ore in più, a passo di carretto. Nessuno vi ferma, perché nessuno ha mai pensato che da qui passasse qualcuno.
+{status:aldren=prigioniero} Il carro chiuso, al ponte, resta indietro. Aldren è ancora là dentro, e conta.
+{status:myros=prigioniero} Il carro chiuso, al ponte, resta indietro. Myros è ancora là dentro.
+{status:vala=prigioniero} Il carro chiuso, al ponte, resta indietro. Vala è ancora là dentro.
+{status:jhoren=prigioniero} Il carro chiuso, al ponte, resta indietro. Jhoren è ancora là dentro, e scrive.
+>C09_MULINO
+
+# C09_MULINO cam=mulino9
+{!flag:civili_abbandonati;flag:profughi_salvi} Un mulino vecchio, con una stanza asciutta. Una lanterna alla finestra: la croce e il semicerchio dicevano la verità.
+{!flag:profughi_salvi} Un mulino vecchio. La stanza è asciutta e nessuno la occupa. Ci sono dieci pagliericci, e voi siete pochi.
+La ruota è ferma. Nel canale, il suo riflesso gira.
+
+# C09_RUOTA cam=ruota9
+La ruota ha perso metà delle pale. Il riflesso le ha tutte, e gira al contrario.
+- guarda: Guardare nel riflesso, dove dovrebbero esserci le vostre facce.
+  do clue:ruota_riflessa;res:+1
+  to C09_RUOTA_SI
+- via: Voltarsi.
+  rep
+
+# C09_RUOTA_SI cam=ruota9
+Ci siete. Un poco in ritardo. Quando alzate una mano, il riflesso aspetta, ci pensa, poi la alza.
+Dietro di voi, nell’acqua, c’è una quinta persona. Sulla riva no.
+
+# C09_NOTTE cam=dera9
+~wit:dera>C09_NOTTE_DOPO
+~!flag:profughi_salvi>C09_NOTTE_VUOTA
+dera| Non riesco a dormire. Se mi addormento, poi non so se è la stessa strada.
+- scrivi: Chiederle che cosa vuole che resti scritto.
+  do wit:dera;time:60
+  to C09_NOTTE_SI
+- via: Lasciarla vegliare.
+  rep
+
+# C09_NOTTE_SI cam=dera9
+dera| Che al ponte li ho contati, e c’erano tutti.
+dera| Che sapevo fare il formaggio. Che non era buono. Che lo mangiavano lo stesso.
+{present:jhoren} Jhoren traccia una S sulla polvere. Senti la copia, poi le mette un becco.
+{present:jhoren} jhoren| Va bene anche così. Si legge.
+{!present:jhoren} Sulla polvere del pavimento Senti disegna un merlo e gli scrive sotto una S.
+
+# C09_NOTTE_DOPO cam=dera9
+Dera dorme seduta. Tiene in mano la propria pagina, piegata in due.
+
+# C09_NOTTE_VUOTA cam=gruppo
+Dieci pagliericci. Qualcuno, prima della guerra, ne aveva fatto uno piccolo.
+
+# C09_FINE cam=orlo9
+Dalla collina del mulino si vedono i due accampamenti. Fra l’uno e l’altro c’è una nebbia che non era prevista. I fuochi, uno dopo l’altro, ci entrano.
+{flag:vaeron_primo} Una fila di carri coperti l’ha già attraversata. I solchi sono di ieri.
+La strada dell’Anello passa di là.
+- vai: Entrare nella nebbia.
+  do rest:lungo;quest:marcia=chiusa;goto:valli_rovesciate@strada
+  to C10_ARRIVO
+- via: Restare fino all’alba.
+  rep
+
+# C09_GENTE cam=gruppo
+Chi cammina guarda i piedi di chi ha davanti. Se si alzano gli occhi, si vede quanto manca.
+{flag:divulgazione} «Voi siete quelli di Mythern?» chiede uno. «Allora diteci anche il resto.»
+
+# C09_STANZA cam=mulino9
+{flag:profughi_salvi} La stanza odora di farina vecchia e di gente viva. Qualcuno ha steso i calzini in ordine di grandezza.
+{!flag:profughi_salvi} La stanza odora di farina vecchia. Qualcuno ha inciso sulla porta dei nomi, e accanto, a ognuno, un trattino. Un trattino per notte.

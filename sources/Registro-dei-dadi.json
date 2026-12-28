@@ -1,0 +1,2266 @@
+[
+  {
+    "chapter": 2,
+    "id": "storico-01",
+    "actor": "Aldren",
+    "mechanic": "Tiro salvezza Saggezza",
+    "dice": [
+      1
+    ],
+    "sides": 20,
+    "bonus": 2,
+    "total": 3,
+    "success": false,
+    "reason": "Tiro già registrato nella chat originale: il richiamo confonde memoria e realtà.",
+    "source": "storico"
+  },
+  {
+    "chapter": 2,
+    "id": "storico-02",
+    "actor": "Aldren",
+    "mechanic": "Spada lunga · attacco critico",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "bonus": null,
+    "total": 20,
+    "success": true,
+    "reason": "Scelta dell'autore: colpisce la creatura; 12 danni registrati nella chat originale.",
+    "source": "storico"
+  },
+  {
+    "chapter": 2,
+    "id": "storico-03",
+    "actor": "Aldren",
+    "mechanic": "Spada lunga · secondo attacco",
+    "dice": [
+      13
+    ],
+    "sides": 20,
+    "bonus": 6,
+    "total": 19,
+    "success": true,
+    "reason": "6 danni; reazione della creatura 4 danni psichici. Aldren 45/49 PF.",
+    "source": "storico"
+  },
+  {
+    "chapter": 3,
+    "id": "03-aldren-chain",
+    "actor": "Aldren",
+    "mechanic": "Insight",
+    "dice": [
+      5
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 10,
+    "target": 14,
+    "success": false,
+    "reason": "Distinguere invito del cuore e funzione della catena; fallimento: comprende solo dopo il tentativo e perde tempo."
+  },
+  {
+    "chapter": 3,
+    "id": "03-vala-refraction",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 21,
+    "target": 15,
+    "success": true,
+    "reason": "Individuare il principio di collegamento fra pozzo e ponte; fallimento: non distingue il vincolo custodiale e quello della creatura."
+  },
+  {
+    "chapter": 3,
+    "id": "03-jhoren-engraving",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 17,
+    "target": 15,
+    "success": true,
+    "reason": "Leggere il controsegno sulle rune del ponte; fallimento: occorre pagare il prezzo del passaggio prima che sia interpretabile."
+  },
+  {
+    "chapter": 3,
+    "id": "03-chain-save",
+    "actor": "Aldren",
+    "mechanic": "Wisdom save",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 14,
+    "target": 13,
+    "success": true,
+    "reason": "Contatto col vincolo durante il tentativo; fallimento: 2d6 psichici e disorientamento momentaneo; successo: metà danni."
+  },
+  {
+    "chapter": 3,
+    "id": "03-chain-damage",
+    "actor": "Aldren",
+    "mechanic": "Psychic damage",
+    "dice": [
+      6,
+      2
+    ],
+    "sides": 6,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 8,
+    "target": null,
+    "success": null,
+    "reason": "Risonanza del vincolo, dimezzata con successo."
+  },
+  {
+    "chapter": 4,
+    "id": "04-aldren-route",
+    "actor": "Aldren",
+    "mechanic": "Survival",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 22,
+    "target": 14,
+    "success": true,
+    "reason": "Orientarsi usando i segni naturali nel cunicolo; fallimento: una deviazione prolunga il tragitto e costringe a dormire all’aperto."
+  },
+  {
+    "chapter": 4,
+    "id": "04-jhoren-hear",
+    "actor": "Jhoren",
+    "mechanic": "Perception",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 14,
+    "target": 13,
+    "success": true,
+    "reason": "Percepire crollo presso uscita; fallimento: lancio salvezza per Jhoren."
+  },
+  {
+    "chapter": 4,
+    "id": "04-myros-rescue",
+    "actor": "Myros",
+    "mechanic": "Athletics",
+    "dice": [
+      7
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 13,
+    "target": 14,
+    "success": false,
+    "reason": "Trattenere una corda e aiutare un viandante trascinato dal torrente; fallimento: il viandante perde il carro, si salva sulla riva, i compagni perdono viveri nel soccorso."
+  },
+  {
+    "chapter": 4,
+    "id": "04-myros-trust",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 16,
+    "target": 15,
+    "success": true,
+    "reason": "Convincere la guardia del borgo a farli riposare senza consegnare simboli e armi; fallimento: sosta nel granaio esterno senza accesso al villaggio."
+  },
+  {
+    "chapter": 5,
+    "id": "05-portent-a",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 9,
+    "target": null,
+    "success": null,
+    "reason": "Primo valore del giorno, utilizzabile prima di un tiro"
+  },
+  {
+    "chapter": 5,
+    "id": "05-portent-b",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 17,
+    "target": null,
+    "success": null,
+    "reason": "Secondo valore del giorno, utilizzabile prima di un tiro"
+  },
+  {
+    "chapter": 5,
+    "id": "05-aldren-land",
+    "actor": "Aldren",
+    "mechanic": "Survival",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 9,
+    "target": 14,
+    "success": false,
+    "reason": "Orientarsi per la vecchia strada di Laen’dor; fallimento: sentiero deviato e ingresso dalla piana allagata."
+  },
+  {
+    "chapter": 5,
+    "id": "05-jhoren-census",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 18,
+    "target": 16,
+    "success": true,
+    "reason": "Confrontare registro civile, morte e data di consegna; fallimento: conserva indizio ma non scopre ancora legame con la Fossa."
+  },
+  {
+    "chapter": 5,
+    "id": "05-vala-bell",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 16,
+    "target": 16,
+    "success": true,
+    "reason": "Capire sigillo su campana reale, che il suono proviene da un legame mnemonico; fallimento: la campana risveglia 1 custode in più."
+  },
+  {
+    "chapter": 5,
+    "id": "05-myros-witness",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      1
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 7,
+    "target": 15,
+    "success": false,
+    "reason": "Convincere la testimone Neria a parlare apertamente; fallimento: consegnerà solo un biglietto da leggere altrove."
+  },
+  {
+    "chapter": 5,
+    "id": "05-init-a",
+    "actor": "Aldren",
+    "mechanic": "Initiative",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 9,
+    "target": null,
+    "success": null,
+    "reason": "Inizio scontro, CA 18, PF 49."
+  },
+  {
+    "chapter": 5,
+    "id": "05-init-m",
+    "actor": "Myros",
+    "mechanic": "Initiative",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 8,
+    "target": null,
+    "success": null,
+    "reason": "Inizio scontro, CA 18, PF 44."
+  },
+  {
+    "chapter": 5,
+    "id": "05-init-v",
+    "actor": "Vala",
+    "mechanic": "Initiative",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 6,
+    "target": null,
+    "success": null,
+    "reason": "Inizio scontro, CA 12, PF 27."
+  },
+  {
+    "chapter": 5,
+    "id": "05-init-j",
+    "actor": "Jhoren",
+    "mechanic": "Initiative",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 20,
+    "target": null,
+    "success": null,
+    "reason": "Inizio scontro, CA 14, PF 33."
+  },
+  {
+    "chapter": 5,
+    "id": "05-init-e",
+    "actor": "Servo di bronzo",
+    "mechanic": "Initiative",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 18,
+    "target": null,
+    "success": null,
+    "reason": "CA 15, PF 32."
+  },
+  {
+    "chapter": 5,
+    "id": "05-portent-use-a",
+    "actor": "Vala",
+    "mechanic": "Portent sostituisce TS Saggezza del servo prima del tiro",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "portent",
+    "bonus": 0,
+    "total": 9,
+    "target": 13,
+    "success": false,
+    "reason": "Vala aveva visto in anticipo il servo vacillare; usa primo Portent già registrato. Fallimento contro CD di Dissonant Whispers; il servo usa la reazione per allontanarsi. Nessun nuovo d20."
+  },
+  {
+    "chapter": 5,
+    "id": "05-dissonant",
+    "actor": "Jhoren",
+    "mechanic": "Dissonant Whispers (1° slot), psychic damage",
+    "dice": [
+      6,
+      6,
+      2
+    ],
+    "sides": 6,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 14,
+    "target": null,
+    "success": null,
+    "reason": "TS fallito mediante Portent; 1 slot di primo speso."
+  },
+  {
+    "chapter": 5,
+    "id": "05-e-hit1",
+    "actor": "Servo di bronzo",
+    "mechanic": "Attacco contro Jhoren",
+    "dice": [
+      16
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 20,
+    "target": 14,
+    "success": true,
+    "reason": "Il servo torna a portata, attacca il più vicino alla campana."
+  },
+  {
+    "chapter": 5,
+    "id": "05-e-dmg1",
+    "actor": "Servo di bronzo",
+    "mechanic": "Bludgeoning damage",
+    "dice": [
+      6
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 8,
+    "target": null,
+    "success": null,
+    "reason": "Danno a Jhoren."
+  },
+  {
+    "chapter": 5,
+    "id": "05-a-hit1",
+    "actor": "Aldren",
+    "mechanic": "Longsword attack",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 10,
+    "target": 15,
+    "success": false,
+    "reason": "Primo attacco con spada ad una mano."
+  },
+  {
+    "chapter": 5,
+    "id": "05-a-hit2",
+    "actor": "Aldren",
+    "mechanic": "Longsword extra attack",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 23,
+    "target": 15,
+    "success": true,
+    "reason": "Secondo attacco se il bersaglio è ancora attivo."
+  },
+  {
+    "chapter": 5,
+    "id": "05-a-dmg2",
+    "actor": "Aldren",
+    "mechanic": "Slashing damage",
+    "dice": [
+      5
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 8,
+    "target": null,
+    "success": null,
+    "reason": "Danno al servo."
+  },
+  {
+    "chapter": 5,
+    "id": "05-m-hit1",
+    "actor": "Myros",
+    "mechanic": "Longsword attack",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 26,
+    "target": 15,
+    "success": true,
+    "reason": "Primo attacco con spada ad una mano, Divine Smite di livello 1 su colpo se nemico attivo."
+  },
+  {
+    "chapter": 5,
+    "id": "05-m-dmgcrit",
+    "actor": "Myros",
+    "mechanic": "Slashing critical damage",
+    "dice": [
+      7,
+      3
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 13,
+    "target": null,
+    "success": null,
+    "reason": "Critico naturale; 2d8+3."
+  },
+  {
+    "chapter": 5,
+    "id": "05-m-smitecrit",
+    "actor": "Myros",
+    "mechanic": "Divine Smite 1° critical radiant damage",
+    "dice": [
+      5,
+      5,
+      6,
+      8
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 24,
+    "target": null,
+    "success": null,
+    "reason": "Speso 1 slot 1°, smite 2d8 raddoppiato; costrutto non è immondo/non morto."
+  },
+  {
+    "chapter": 6,
+    "id": "06-portent-a",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 20,
+    "target": null,
+    "success": null,
+    "reason": "Primo valore del giorno."
+  },
+  {
+    "chapter": 6,
+    "id": "06-portent-b",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 19,
+    "target": null,
+    "success": null,
+    "reason": "Secondo valore del giorno."
+  },
+  {
+    "chapter": 6,
+    "id": "06-myros-odran",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      1
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 7,
+    "target": 16,
+    "success": false,
+    "reason": "Chiedere al comandante Odran di vedere archivio militare senza consegnare reliquia; fallimento: sotto custodia, con accesso concesso solo in presenza del guardiano."
+  },
+  {
+    "chapter": 6,
+    "id": "06-aldren-sincerity",
+    "actor": "Aldren",
+    "mechanic": "Insight",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 7,
+    "target": 14,
+    "success": false,
+    "reason": "Distinguere colpa reale di Odran e calcolo politico del delegato; fallimento: non distingue la menzogna nella promessa di protezione."
+  },
+  {
+    "chapter": 6,
+    "id": "06-jhoren-orders",
+    "actor": "Jhoren",
+    "mechanic": "History (Expertise)",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 13,
+    "target": 16,
+    "success": false,
+    "reason": "Identificare l’ordine autentico e il falso aggiunto in seguito; fallimento: occorre raggiungere Mythern per tradurre il documento."
+  },
+  {
+    "chapter": 6,
+    "id": "06-vala-trace",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 23,
+    "target": 15,
+    "success": true,
+    "reason": "Controllare l’archivio per un sigillo attivo, senza toccarlo; fallimento: il sigillo marca la sua presenza nel registro del delegato."
+  },
+  {
+    "chapter": 6,
+    "id": "06-jhoren-delay-portent",
+    "actor": "Jhoren (aiutato da Vala)",
+    "mechanic": "Deception, Jack of All Trades; Portent sostituisce il tiro prima dell'esecuzione",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "portent",
+    "bonus": 3,
+    "total": 22,
+    "target": 15,
+    "success": true,
+    "reason": "Vala usa il proprio secondo Portent già tirato; Jhoren fa credere alla guardia che l'ordine di trasferimento richieda verifica all'archivio. Ottiene pochi minuti, non una confessione."
+  },
+  {
+    "chapter": 6,
+    "id": "06-myros-gate",
+    "actor": "Myros",
+    "mechanic": "Athletics",
+    "dice": [
+      13
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 19,
+    "target": 15,
+    "success": true,
+    "reason": "Trattenere saracinesca arrugginita durante fuga dall’archivio; fallimento: la saracinesca cade, la comitiva sfugge ma scatta allarme e Myros subisce 1d6 contundenti."
+  },
+  {
+    "chapter": 7,
+    "id": "07-portent-a",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 2,
+    "target": null,
+    "success": null,
+    "reason": "Primo valore del giorno."
+  },
+  {
+    "chapter": 7,
+    "id": "07-portent-b",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      7
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 7,
+    "target": null,
+    "success": null,
+    "reason": "Secondo valore del giorno."
+  },
+  {
+    "chapter": 7,
+    "id": "07-vala-entry",
+    "actor": "Vala",
+    "mechanic": "History",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 18,
+    "target": 14,
+    "success": true,
+    "reason": "Ricordare la chiusa di servizio della Biblioteca Sommersa; fallimento: ingresso pubblico e riconoscimento da parte dei Precettori."
+  },
+  {
+    "chapter": 7,
+    "id": "07-jhoren-decipher",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 19,
+    "target": 16,
+    "success": true,
+    "reason": "Decifrare il frammento con i due ordini autentico/falso; fallimento: copia del diagramma senza traduzione completa, da tradurre con tempo."
+  },
+  {
+    "chapter": 7,
+    "id": "07-vala-recognition",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 26,
+    "target": 16,
+    "success": true,
+    "reason": "Comprendere funzione della corona-spezzata e del cuore; fallimento: non distingue il metodo di chiusura dell’Anello, conserva soltanto una mappa."
+  },
+  {
+    "chapter": 7,
+    "id": "07-myros-seal",
+    "actor": "Myros",
+    "mechanic": "Religion",
+    "dice": [
+      14
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 17,
+    "target": 14,
+    "success": true,
+    "reason": "Distinguere rituale dei quattro testimoni dalla preghiera ufficiale dell’Ordine; fallimento: riconosce le formule ma non il contributo di ciascuno."
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-a",
+    "actor": "Aldren",
+    "mechanic": "Initiative",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 19,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-m",
+    "actor": "Myros",
+    "mechanic": "Initiative",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 12,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-v",
+    "actor": "Vala",
+    "mechanic": "Initiative",
+    "dice": [
+      7
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 9,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-j",
+    "actor": "Jhoren",
+    "mechanic": "Initiative",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 23,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-g",
+    "actor": "Aster",
+    "mechanic": "Initiative",
+    "dice": [
+      11
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 11,
+    "target": null,
+    "success": null,
+    "reason": "Guardia"
+  },
+  {
+    "chapter": 7,
+    "id": "07-init-s",
+    "actor": "Serev",
+    "mechanic": "Initiative",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 12,
+    "target": null,
+    "success": null,
+    "reason": "Precettore"
+  },
+  {
+    "chapter": 7,
+    "id": "07-suggest-portent",
+    "actor": "Vala",
+    "mechanic": "Portent sostituisce TS Saggezza di Aster contro Suggestion",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "portent",
+    "bonus": 1,
+    "total": 3,
+    "target": 13,
+    "success": false,
+    "reason": "Vala usa primo Portent già tirato; Jhoren ha lanciato Suggestion (slot 2°) e mantiene concentrazione; la guardia va a chiamare il responsabile al proprio turno."
+  },
+  {
+    "chapter": 7,
+    "id": "07-a-grapple1",
+    "actor": "Aldren",
+    "mechanic": "Athletics, grapple",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 14,
+    "target": null,
+    "success": null,
+    "reason": "Tentativo di immobilizzare il Precettore, prova contrapposta con sua Acrobazia."
+  },
+  {
+    "chapter": 7,
+    "id": "07-s-escape1",
+    "actor": "Serev",
+    "mechanic": "Acrobatics, resistere alla presa",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 4,
+    "target": null,
+    "success": null,
+    "reason": "Oppone Acrobazia; a parità resiste."
+  },
+  {
+    "chapter": 8,
+    "id": "08-jhoren-cipher",
+    "actor": "Jhoren",
+    "mechanic": "History (Expertise)",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 11,
+    "target": 16,
+    "success": false,
+    "reason": "Decifrare il rapporto fra testimonianze e custodia nella mappa; fallimento: scopre il prezzo solo al ritorno all’Anello."
+  },
+  {
+    "chapter": 8,
+    "id": "08-vala-copy",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 15,
+    "target": 15,
+    "success": true,
+    "reason": "Seguire formula di chiusura senza attivarla; fallimento: diagramma perde un dettaglio, servirà ricostruirlo sul ponte."
+  },
+  {
+    "chapter": 8,
+    "id": "08-myros-rally",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      6
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 12,
+    "target": 15,
+    "success": false,
+    "reason": "Convincere rilegatrice e scrivani a distribuire testimonianze; fallimento: soltanto la rilegatrice accetta, diffusione lenta."
+  },
+  {
+    "chapter": 9,
+    "id": "09-portent-a",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      13
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 13,
+    "target": null,
+    "success": null,
+    "reason": "Primo valore del giorno."
+  },
+  {
+    "chapter": 9,
+    "id": "09-portent-b",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 15,
+    "target": null,
+    "success": null,
+    "reason": "Secondo valore del giorno."
+  },
+  {
+    "chapter": 9,
+    "id": "09-aldren-scout",
+    "actor": "Aldren",
+    "mechanic": "Perception",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 14,
+    "target": 15,
+    "success": false,
+    "reason": "Individuare pattuglia prima di raggiungere rifugiati; fallimento: sorpresa della pattuglia, nessun tempo di preparazione."
+  },
+  {
+    "chapter": 9,
+    "id": "09-myros-guard",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 10,
+    "target": 16,
+    "success": false,
+    "reason": "Chiedere pattuglia di far passare civili; fallimento: capitano insiste sul censimento e si arriva allo scontro."
+  },
+  {
+    "chapter": 9,
+    "id": "09-jhoren-refugees",
+    "actor": "Jhoren",
+    "mechanic": "Persuasion (Jack of All Trades)",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 15,
+    "target": 14,
+    "success": true,
+    "reason": "Guidare famiglie verso una via sicura senza folle; fallimento: metà dei civili resta presso il ponte durante scontro."
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-a",
+    "actor": "Aldren",
+    "mechanic": "Initiative",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 18,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-m",
+    "actor": "Myros",
+    "mechanic": "Initiative",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 17,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-v",
+    "actor": "Vala",
+    "mechanic": "Initiative",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 22,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-j",
+    "actor": "Jhoren",
+    "mechanic": "Initiative",
+    "dice": [
+      16
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 19,
+    "target": null,
+    "success": null,
+    "reason": "PG"
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-r",
+    "actor": "Ruel",
+    "mechanic": "Initiative",
+    "dice": [
+      14
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 15,
+    "target": null,
+    "success": null,
+    "reason": "Capitano"
+  },
+  {
+    "chapter": 9,
+    "id": "09-init-t",
+    "actor": "Teren",
+    "mechanic": "Initiative",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 2,
+    "target": null,
+    "success": null,
+    "reason": "Scudiero"
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-hit1",
+    "actor": "Aldren",
+    "mechanic": "Longsword 1",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 17,
+    "target": 17,
+    "success": true,
+    "reason": "Attacco non letale al capitano Ruel; Bless separato."
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-bless1",
+    "actor": "Aldren",
+    "mechanic": "Bless bonus attacco 1",
+    "dice": [
+      1
+    ],
+    "sides": 4,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 1,
+    "target": null,
+    "success": null,
+    "reason": "Aggiungere al tiro precedente."
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-hit2",
+    "actor": "Aldren",
+    "mechanic": "Longsword 2",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 22,
+    "target": 17,
+    "success": true,
+    "reason": "Attacco Extra al capitano, Bless separato."
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-bless2",
+    "actor": "Aldren",
+    "mechanic": "Bless bonus attacco 2",
+    "dice": [
+      1
+    ],
+    "sides": 4,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 1,
+    "target": null,
+    "success": null,
+    "reason": "Aggiungere al tiro precedente."
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-dmg1",
+    "actor": "Aldren",
+    "mechanic": "Slashing damage",
+    "dice": [
+      2
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 6,
+    "target": null,
+    "success": null,
+    "reason": "Danno attacco 1"
+  },
+  {
+    "chapter": 9,
+    "id": "09-a-dmg2",
+    "actor": "Aldren",
+    "mechanic": "Slashing damage",
+    "dice": [
+      1
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 5,
+    "target": null,
+    "success": null,
+    "reason": "Danno attacco 2"
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-hit1",
+    "actor": "Myros",
+    "mechanic": "Longsword 1",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 21,
+    "target": 17,
+    "success": true,
+    "reason": "Attacco al capitano con Bless separato."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-bless1",
+    "actor": "Myros",
+    "mechanic": "Bless bonus attacco 1",
+    "dice": [
+      4
+    ],
+    "sides": 4,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 4,
+    "target": null,
+    "success": null,
+    "reason": "Aggiungere al tiro precedente."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-dmg1",
+    "actor": "Myros",
+    "mechanic": "Slashing damage",
+    "dice": [
+      3
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 6,
+    "target": null,
+    "success": null,
+    "reason": "Danno attacco 1 non letale."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-smite1",
+    "actor": "Myros",
+    "mechanic": "Divine Smite 1°",
+    "dice": [
+      6,
+      4
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 10,
+    "target": null,
+    "success": null,
+    "reason": "Danno radiante del colpo; slot 1° speso."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-hit2",
+    "actor": "Myros",
+    "mechanic": "Longsword 2",
+    "dice": [
+      11
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 17,
+    "target": 17,
+    "success": true,
+    "reason": "Attacco Extra al capitano non letale, Bless separato."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-bless2",
+    "actor": "Myros",
+    "mechanic": "Bless bonus attacco 2",
+    "dice": [
+      2
+    ],
+    "sides": 4,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 2,
+    "target": null,
+    "success": null,
+    "reason": "Aggiungere al tiro precedente."
+  },
+  {
+    "chapter": 9,
+    "id": "09-m-dmg2",
+    "actor": "Myros",
+    "mechanic": "Slashing damage",
+    "dice": [
+      6
+    ],
+    "sides": 8,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 9,
+    "target": null,
+    "success": null,
+    "reason": "Danno attacco 2 non letale."
+  },
+  {
+    "chapter": 9,
+    "id": "09-t-hit1",
+    "actor": "Teren",
+    "mechanic": "Longsword attack",
+    "dice": [
+      13
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 17,
+    "target": 18,
+    "success": false,
+    "reason": "Attacco su Myros mentre difende la ritirata."
+  },
+  {
+    "chapter": 10,
+    "id": "10-portent-a",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 15,
+    "target": null,
+    "success": null,
+    "reason": "Primo valore del giorno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-portent-b",
+    "actor": "Vala",
+    "mechanic": "Portent dopo riposo lungo",
+    "dice": [
+      11
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 11,
+    "target": null,
+    "success": null,
+    "reason": "Secondo valore del giorno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-aldren-path",
+    "actor": "Aldren",
+    "mechanic": "Survival",
+    "dice": [
+      6
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 11,
+    "target": 15,
+    "success": false,
+    "reason": "Ricostruire il percorso dal primo crinale; fallimento: ritardo e Vaeron raggiunge l’Anello prima del gruppo."
+  },
+  {
+    "chapter": 10,
+    "id": "10-echo-myros",
+    "actor": "Myros",
+    "mechanic": "Wisdom save + Aura of Protection",
+    "dice": [
+      3
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 10,
+    "target": 15,
+    "success": false,
+    "reason": "Onda mnemonica; fallimento danno pieno e temporanea confusione; successo metà danno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-echo-aldren",
+    "actor": "Aldren",
+    "mechanic": "Wisdom save + Aura",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 25,
+    "target": 15,
+    "success": true,
+    "reason": "Onda mnemonica; fallimento danno pieno e temporanea confusione; successo metà danno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-echo-vala",
+    "actor": "Vala",
+    "mechanic": "Wisdom save + Aura",
+    "dice": [
+      6
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 13,
+    "target": 15,
+    "success": false,
+    "reason": "Onda mnemonica; fallimento danno pieno e temporanea confusione; successo metà danno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-echo-jhoren",
+    "actor": "Jhoren",
+    "mechanic": "Wisdom save + Aura",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 23,
+    "target": 15,
+    "success": true,
+    "reason": "Onda mnemonica; fallimento danno pieno e temporanea confusione; successo metà danno."
+  },
+  {
+    "chapter": 10,
+    "id": "10-echo-damage",
+    "actor": "Onda mnemonica",
+    "mechanic": "Psychic damage",
+    "dice": [
+      4,
+      2
+    ],
+    "sides": 6,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 6,
+    "target": null,
+    "success": null,
+    "reason": "Danno unico per la stessa onda, dimezzato su salvezza riuscita."
+  },
+  {
+    "chapter": 10,
+    "id": "10-jhoren-path",
+    "actor": "Jhoren",
+    "mechanic": "History (Expertise)",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 21,
+    "target": 15,
+    "success": true,
+    "reason": "Riconoscere il principio del ritorno a due testimoni indipendenti; fallimento: deve scegliere tra separarsi e tentare la via con guida fisica."
+  },
+  {
+    "chapter": 11,
+    "id": "11-myros-talk",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      14
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 20,
+    "target": 18,
+    "success": true,
+    "reason": "Convincere Vaeron a sospendere il rito; fallimento: scontro."
+  },
+  {
+    "chapter": 11,
+    "id": "11-jhoren-testimony",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      3
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 12,
+    "target": 17,
+    "success": false,
+    "reason": "Ricostruire il quarto testimone; fallimento: una risonanza aggiuntiva."
+  },
+  {
+    "chapter": 11,
+    "id": "11-aldren-chain",
+    "actor": "Aldren",
+    "mechanic": "Athletics",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 26,
+    "target": 16,
+    "success": true,
+    "reason": "Trattenere il vincolo mentre il cuore viene collocato; fallimento: danno e intervento custode."
+  },
+  {
+    "chapter": 11,
+    "id": "11-myros-ritual",
+    "actor": "Myros",
+    "mechanic": "Religion",
+    "dice": [
+      16
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 19,
+    "target": 15,
+    "success": true,
+    "reason": "Ricostruire benedizione del giuramento, senza dominio; fallimento: rilettura guidata e onda."
+  },
+  {
+    "chapter": 11,
+    "id": "11-jhoren-save-portent",
+    "actor": "Jhoren (Vala)",
+    "mechanic": "Wisdom save + aura, Portent",
+    "dice": [
+      11
+    ],
+    "sides": 20,
+    "mode": "portent",
+    "bonus": 4,
+    "total": 15,
+    "target": 15,
+    "success": true,
+    "reason": "Vala usa secondo Portent già tirato 11, prima di TS Saggezza di Jhoren contro onda causata dal suo errore. Dimezza danno."
+  },
+  {
+    "chapter": 11,
+    "id": "11-echo-a",
+    "actor": "Aldren",
+    "mechanic": "Wisdom save + aura",
+    "dice": [
+      3
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 8,
+    "target": 15,
+    "success": false,
+    "reason": "Onda extra; fallimento danno pieno e disorientamento momentaneo, successo metà."
+  },
+  {
+    "chapter": 11,
+    "id": "11-echo-m",
+    "actor": "Myros",
+    "mechanic": "Wisdom save + aura",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 24,
+    "target": 15,
+    "success": true,
+    "reason": "Onda extra; fallimento danno pieno e disorientamento momentaneo, successo metà."
+  },
+  {
+    "chapter": 11,
+    "id": "11-echo-v",
+    "actor": "Vala",
+    "mechanic": "Wisdom save + aura",
+    "dice": [
+      4
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 7,
+    "total": 11,
+    "target": 15,
+    "success": false,
+    "reason": "Onda extra; fallimento danno pieno e disorientamento momentaneo, successo metà."
+  },
+  {
+    "chapter": 11,
+    "id": "11-echo-c",
+    "actor": "Vaeron",
+    "mechanic": "Wisdom save",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 14,
+    "target": 15,
+    "success": false,
+    "reason": "Onda extra; cancelliere fuori aura."
+  },
+  {
+    "chapter": 11,
+    "id": "11-echo-damage",
+    "actor": "Onda",
+    "mechanic": "Psychic damage",
+    "dice": [
+      6,
+      5,
+      1
+    ],
+    "sides": 6,
+    "mode": "normal",
+    "bonus": 0,
+    "total": 12,
+    "target": null,
+    "success": null,
+    "reason": "Danno unico onda aggiuntiva causata da fallimento Investigazione, dimezzato su successo."
+  },
+  {
+    "chapter": 11,
+    "id": "11-vala-arcana-portent",
+    "actor": "Vala",
+    "mechanic": "Arcana, Portent",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "portent",
+    "bonus": 6,
+    "total": 21,
+    "target": 17,
+    "success": true,
+    "reason": "Vala usa primo Portent già tirato e sostituisce la propria prova prima del tiro, dopo onda. Chiude il sigillo."
+  },
+  {
+    "chapter": 12,
+    "id": "12-myros-testify",
+    "actor": "Myros",
+    "mechanic": "Persuasion",
+    "dice": [
+      16
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 22,
+    "target": 16,
+    "success": true,
+    "reason": "Chiedere udienza pubblica a rappresentanti delle due corone senza nascondere la propria responsabilità; fallimento: udienza ristretta e processo più lento, testimonianza resta distribuita."
+  },
+  {
+    "chapter": 8,
+    "id": "08-rev-jhoren-practice",
+    "actor": "Jhoren",
+    "mechanic": "Investigazione (Maestria), esercitazione",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 29,
+    "target": 15,
+    "success": true,
+    "reason": "Ricostruire la sequenza di una formula in un esercizio senza incanto e senza slot, prima della competenza di livello 6; successo: riconosce dove interrompere la cadenza, non apprende ancora Counterspell. Fallimento: interrompe sul segno sbagliato, Vala riprende la lezione e si rinvia la prova al giorno successivo."
+  },
+  {
+    "chapter": 8,
+    "id": "08-rev-aldren-practice",
+    "actor": "Aldren",
+    "mechanic": "Atletica, esercitazione",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 16,
+    "target": 14,
+    "success": true,
+    "reason": "Prova di equilibrio sotto il peso di un sacco di scarti di carta, prima del livello 6; successo: controlla il peso senza rovesciare nulla. Fallimento: il sacco cade, deve adottare una tecnica diversa; nessun danno o risorsa spesa."
+  },
+  {
+    "chapter": 9,
+    "id": "09-rev-jhoren-dera",
+    "actor": "Jhoren",
+    "mechanic": "Intuizione (Jack of All Trades)",
+    "dice": [
+      3
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 5,
+    "target": 12,
+    "success": false,
+    "reason": "Comprendere se Dera teme di tradire il bambino durante una verifica dei registri; successo: lo riconosce e la invita a parlare. Fallimento: lo interpreta come timore dei soldati, lei non rivela il dettaglio fino al mulino. Nessuna risorsa."
+  },
+  {
+    "chapter": 9,
+    "id": "09-rev-vala-mark",
+    "actor": "Vala",
+    "mechanic": "Arcano",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 21,
+    "target": 15,
+    "success": true,
+    "reason": "Esaminare un segno su un confine già alterato: successo: riconosce analogia con i simboli di Mythern, senza sapere chi li abbia tracciati. Fallimento: non distingue la funzione, lascia il segno intatto per prudenza. Nessuno slot o danno."
+  },
+  {
+    "chapter": 3,
+    "id": "rev2-03-aldren-bell",
+    "actor": "Aldren",
+    "mechanic": "Perception",
+    "dice": [
+      12
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 17,
+    "target": 14,
+    "success": true,
+    "reason": "Prima di toccare la catena, cercare il frammento di bronzo che riflette il ponte. Successo: riconosce che il riflesso è persistente; fallimento: perde tempo tra le campane e non ritrova il frammento fino alla voce di Vala. Nessun danno."
+  },
+  {
+    "chapter": 3,
+    "id": "rev2-03-myros-brace",
+    "actor": "Myros",
+    "mechanic": "Athletics",
+    "dice": [
+      14
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 20,
+    "target": 14,
+    "success": true,
+    "reason": "Mantenere la fune mentre Jhoren studia il parapetto; fallimento: scivola la fune e si perde una boccetta di inchiostro nel vuoto, non cade nessuno."
+  },
+  {
+    "chapter": 4,
+    "id": "rev2-04-jhoren-mark",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      6
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 15,
+    "target": 16,
+    "success": false,
+    "reason": "Esaminare incisioni di passaggi precedenti nel cunicolo, prima dell’uscita. Successo: riconosce quattro mani di differenti epoche; fallimento: riesce a copiarle senza interpretare nulla. Nessun costo."
+  },
+  {
+    "chapter": 4,
+    "id": "rev2-04-vala-map",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 24,
+    "target": 16,
+    "success": true,
+    "reason": "Indagare la pergamena senza lanciare incantesimi, confrontare scomparsa dell’inchiostro e del toponimo. Successo: esclude abrasione o semplice alterazione materiale, non comprende ancora il fenomeno; fallimento: il confronto non risolve il dubbio."
+  },
+  {
+    "chapter": 4,
+    "id": "rev2-04-aldren-mule",
+    "actor": "Aldren",
+    "mechanic": "Animal Handling",
+    "dice": [
+      1
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 3,
+    "target": 13,
+    "success": false,
+    "reason": "Avvicinare il mulo liberatosi dal finimento dopo il soccorso. Successo: lo conduce dal proprietario, fallimento: animale scappa fra i campi e il proprietario dovrà cercarlo; il carro rimane perduto."
+  },
+  {
+    "chapter": 5,
+    "id": "rev2-05-jhoren-index",
+    "actor": "Jhoren",
+    "mechanic": "History (Expertise)",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 29,
+    "target": 16,
+    "success": true,
+    "reason": "Decifrare l’ordinamento dei registri bruciati e ricostruire indice originario, prima del confronto già stabilito. Successo: identifica un rimando alla consegna del censimento; fallimento: Berrin deve fargli trovare il volume, ritardo e perdita d’accesso ad altri fascicoli prima del confronto."
+  },
+  {
+    "chapter": 5,
+    "id": "rev2-05-aldren-neria",
+    "actor": "Aldren",
+    "mechanic": "Insight",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 22,
+    "target": 14,
+    "success": true,
+    "reason": "Comprendere il disagio di Neria prima di Myros. Successo: si accorge che non vuole rivivere la notte e chiede solo cosa cercare; fallimento: insiste su Liria e riceve rifiuto. Il biglietto consegnato resta invariato."
+  },
+  {
+    "chapter": 6,
+    "id": "rev2-06-myros-camp",
+    "actor": "Myros",
+    "mechanic": "Insight",
+    "dice": [
+      15
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 16,
+    "target": 14,
+    "success": true,
+    "reason": "Cogliere nell’Odran della prima udienza un conflitto fra timore del cancelliere e fedeltà all’Ordine. Successo: riconosce paura senza capire i dettagli; fallimento: crede che il comandante sia ancora convinto dell’ordine e ciò aggrava la tensione, senza cambiare la sua successiva scelta."
+  },
+  {
+    "chapter": 6,
+    "id": "rev2-06-jhoren-receipts",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      10
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 19,
+    "target": 16,
+    "success": true,
+    "reason": "Durante custodia, leggere il piccolo indice delle consegne e copiare date secondarie senza identificare quale ordine sia autentico. Successo: copia riscontri parziali; fallimento: deve lasciare una delle carte secondarie perché la guardia lo interrompe. Le due copie principali restano ottenute."
+  },
+  {
+    "chapter": 6,
+    "id": "rev2-06-aldren-cover",
+    "actor": "Aldren",
+    "mechanic": "Survival",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 14,
+    "target": 14,
+    "success": true,
+    "reason": "Dopo la fuga, raggiungere una via riparata lungo i fossi fino al campo di tende abbandonato. Successo: non incontrano pattuglie, trovano riparo; fallimento: deviazione lungo il fosso allagato, ritardo e vesti bagnate, nessun altro combattimento o PF/slot."
+  },
+  {
+    "chapter": 7,
+    "id": "rev2-07-vala-insight",
+    "actor": "Vala",
+    "mechanic": "Insight",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 4,
+    "total": 6,
+    "target": 14,
+    "success": false,
+    "reason": "Comprendere l’esitazione di una copista incontrata nel quartiere universitario. Successo: coglie timore di essere segnalata e non le chiede nomi; fallimento: prova a chiedere del vecchio archivio, copista si ritira, nessun accesso o scontro aggiuntivo."
+  },
+  {
+    "chapter": 7,
+    "id": "rev2-07-jhoren-glass",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 18,
+    "target": 16,
+    "success": true,
+    "reason": "Esaminare le incisioni sul vetro, senza toccare né alterare sigilli. Successo: nota ricostruzioni eseguite da mani differenti, non comprende cosa vi sia oltre il vetro; fallimento: osservazione indecidibile e copia imperfetta."
+  },
+  {
+    "chapter": 7,
+    "id": "rev2-07-myros-listen",
+    "actor": "Myros",
+    "mechanic": "Perception",
+    "dice": [
+      7
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 8,
+    "target": 13,
+    "success": false,
+    "reason": "Durante guardia alla scala distinguere passi in avvicinamento. Successo: avverte i compagni senza poter identificare l’uomo; fallimento: il rumore del lago li nasconde, sorpresa narrativa senza condizione sorpreso perché Serev apre il dialogo."
+  },
+  {
+    "chapter": 7,
+    "id": "rev2-07-jhoren-retreat",
+    "actor": "Jhoren",
+    "mechanic": "Deception (Jack of All Trades)",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 23,
+    "target": 14,
+    "success": true,
+    "reason": "Far credere al portinaio nel quartiere delle vasche che siano rilegatori con casse di documenti. Successo: lascia passare senza controllare; fallimento: portinaio li osserva e chiama le guardie, devono usare vicolo adiacente e arrivano da Ilenne più tardi senza altro scontro."
+  },
+  {
+    "chapter": 8,
+    "id": "rev2-08-jhoren-witness",
+    "actor": "Jhoren",
+    "mechanic": "Insight (Jack of All Trades)",
+    "dice": [
+      13
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 15,
+    "target": 14,
+    "success": true,
+    "reason": "Distinguere due testimoni che ricordano lo stesso barcaiolo e potrebbero confondere voci altrui. Successo: separa subito conoscenza diretta e riferita; fallimento: fonde due descrizioni e Ilenne nota che appartengono a giorni differenti, Jhoren corregge pubblicamente. Nessun effetto sulla diffusione già stabilita."
+  },
+  {
+    "chapter": 8,
+    "id": "rev2-08-vala-pages",
+    "actor": "Vala",
+    "mechanic": "Investigation",
+    "dice": [
+      7
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 13,
+    "target": 16,
+    "success": false,
+    "reason": "Verificare la copia della formula confrontando fori di legatura e ordine materiale dei fogli; successo: individua un foglio capovolto prima della cucitura; fallimento: scopre errore durante confronto con Ilenne, rifà la cucitura manualmente. Nessuna risorsa né cambia esito Arcana."
+  },
+  {
+    "chapter": 8,
+    "id": "rev2-08-aldren-watch",
+    "actor": "Aldren",
+    "mechanic": "Perception",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 23,
+    "target": 14,
+    "success": true,
+    "reason": "Notare un messo sul molo prima che raggiunga la bottega; successo: avverte gli altri e ripongono documenti senza essere notati; fallimento: Ilenne lo vede dalla porta e allontana i visitatori, il messo lascia una notifica e non ispeziona. Nessuno scontro."
+  },
+  {
+    "chapter": 9,
+    "id": "rev2-09-jhoren-fatigue",
+    "actor": "Jhoren",
+    "mechanic": "Medicine (Jack of All Trades)",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 2,
+    "total": 20,
+    "target": 13,
+    "success": true,
+    "reason": "Durante viaggio riconoscere stanchezza e disidratazione in anziano sfollato. Successo: consiglia acqua e sosta prima di un malore; fallimento: crede basti riposo, anziano ha un capogiro e i familiari lo aiutano a bere. Nessun PF o slot cambiato."
+  },
+  {
+    "chapter": 9,
+    "id": "rev2-09-myros-ruel",
+    "actor": "Myros",
+    "mechanic": "Insight",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 21,
+    "target": 14,
+    "success": true,
+    "reason": "Prima della Persuasione già stabilita, cogliere se Ruel tema la responsabilità del suo ordine. Successo: prova a offrirgli testimoni per autorizzazione, Persuasione fallita comunque; fallimento: interpreta fermezza come convinzione assoluta. Nessuna modifica all’esito del colloquio."
+  },
+  {
+    "chapter": 9,
+    "id": "rev2-09-vala-mill",
+    "actor": "Vala",
+    "mechanic": "Investigation",
+    "dice": [
+      18
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 24,
+    "target": 14,
+    "success": true,
+    "reason": "Dopo lo scontro verificare stabilità e asciutto delle stanze del mulino. Successo: individua una stanza asciutta per bambini e anziani prima della notte; fallimento: deve usare la sola stanza comune fino a quando un mugnaio sfollato apre un ripostiglio. Nessun danno e riposo lungo conservato."
+  },
+  {
+    "chapter": 10,
+    "id": "rev2-10-aldren-repeat",
+    "actor": "Aldren",
+    "mechanic": "Perception",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 7,
+    "target": 14,
+    "success": false,
+    "reason": "Dopo la deviazione fallita già canonica, distinguere proprio segno su albero da uno simile e riconoscere anello topografico. Successo: riconosce la ripetizione, ma è già in ritardo; fallimento: Jhoren confronta due annotazioni e lo dimostra, ritardo aggiuntivo senza cambiare iniziativa o arrivo."
+  },
+  {
+    "chapter": 10,
+    "id": "rev2-10-jhoren-camp",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 17,
+    "target": 16,
+    "success": true,
+    "reason": "Esaminare ordini abbandonati nel campo senza poter dedurre posizione precisa di Vaeron. Successo: ricava che le pattuglie inseguivano confini non più coerenti; fallimento: lascia a margine appunti incerti, non ottiene nuove indicazioni."
+  },
+  {
+    "chapter": 10,
+    "id": "rev2-10-vala-afterecho",
+    "actor": "Vala",
+    "mechanic": "Arcana",
+    "dice": [
+      1
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 7,
+    "target": 16,
+    "success": false,
+    "reason": "Dopo onda e TS fallita già stabilita, distinguere i segni della visione da una formula appresa. Successo: riconosce che la forma non appartiene alla scuola, resta incapace di ricordare il lato del ponte; fallimento: non distingue i segni e abbandona la ricostruzione. Nessuna risorsa."
+  },
+  {
+    "chapter": 10,
+    "id": "rev2-10-myros-sentry",
+    "actor": "Myros",
+    "mechanic": "Insight",
+    "dice": [
+      2
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 3,
+    "target": 14,
+    "success": false,
+    "reason": "Comprendere la paura di una sentinella disorientata prima di consigliarle di tornare indietro. Successo: la riconosce come persona smarrita, non disertrice; fallimento: inizialmente impone di stare ferma e capisce dopo una risposta. Nessuno scontro, nessuna nuova risorsa."
+  },
+  {
+    "chapter": 11,
+    "id": "rev2-11-jhoren-tablets",
+    "actor": "Jhoren",
+    "mechanic": "History (Expertise)",
+    "dice": [
+      14
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 23,
+    "target": 16,
+    "success": true,
+    "reason": "Prima del confronto, riconoscere ordine materiale di alcune tavolette e il rapporto con i registri di Mythern. Successo: vede che le hanno numerate a posteriori; fallimento: non distingue il segno e può soltanto confrontarle parlando con Vaeron. Non identifica origine del cuore."
+  },
+  {
+    "chapter": 11,
+    "id": "rev2-11-myros-eraine",
+    "actor": "Myros",
+    "mechanic": "Insight",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 20,
+    "target": 14,
+    "success": true,
+    "reason": "Dopo la confessione di Vaeron, cogliere il dolore senza confonderlo con innocenza. Successo: riconosce sincerità e responsabilità; fallimento: resta incerto sulla sincerità e ribadisce che potrà testimoniarla fuori. La Persuasione già riuscita non cambia."
+  },
+  {
+    "chapter": 11,
+    "id": "rev2-11-vala-chain",
+    "actor": "Vala",
+    "mechanic": "Investigation",
+    "dice": [
+      8
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 14,
+    "target": 16,
+    "success": false,
+    "reason": "Prima della prova di Atletica di Aldren e formula già stabilita, esaminare la posizione fisica delle maglie sul bordo. Successo: indica un punto di presa stabile; fallimento: non trova una presa sicura, Aldren sceglie in base alla propria esperienza e alla prova già riuscita. Non altera tiro Atletica."
+  },
+  {
+    "chapter": 11,
+    "id": "rev2-11-jhoren-pages",
+    "actor": "Jhoren",
+    "mechanic": "Investigation (Expertise)",
+    "dice": [
+      9
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 9,
+    "total": 18,
+    "target": 14,
+    "success": true,
+    "reason": "Dopo il fallimento della formula e la decisione di condividere il diario, distinguere e separare le copie da conservare dentro e fuori. Successo: seleziona subito i fogli destinati ai compagni; fallimento: la nebbia confonde i margini, i compagni gli indicano le rispettive grafie e recuperano tutto con ritardo. Nessun costo meccanico, non è ripetizione del tiro precedente sul quarto segno."
+  },
+  {
+    "chapter": 12,
+    "id": "rev2-12-vala-medicine",
+    "actor": "Vala",
+    "mechanic": "Medicine",
+    "dice": [
+      20
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 1,
+    "total": 21,
+    "target": 13,
+    "success": true,
+    "reason": "Durante discesa riconoscere stanchezza di una donna disorientata, ossia necessità di acqua e riposo senza magie. Successo: indica riparo e sorsi; fallimento: non distingue il problema, chiama aiuto a una famiglia che la conosce. Nessun PF aggiuntivo o risorsa."
+  },
+  {
+    "chapter": 12,
+    "id": "rev2-12-myros-hearing",
+    "actor": "Myros",
+    "mechanic": "Religion",
+    "dice": [
+      17
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 3,
+    "total": 20,
+    "target": 14,
+    "success": true,
+    "reason": "Durante udienza riconoscere antico giuramento invocato come difesa da un superiore. Successo: distingue formula di protezione da ordine militare; fallimento: non sa interpretarla e chiede che venga trascritta per verifica. Non cambia Persuasione già riuscita né accordo."
+  },
+  {
+    "chapter": 12,
+    "id": "rev2-12-vala-archive",
+    "actor": "Vala",
+    "mechanic": "Investigation",
+    "dice": [
+      19
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 6,
+    "total": 25,
+    "target": 16,
+    "success": true,
+    "reason": "Durante apertura provvisoria archivio pubblico, verificare incongruenza fra ricevute e registri. Successo: individua registro misto, distingue fonte e copia; fallimento: mantiene la voce controversa in sospeso e richiede riscontro di scrivano. Non cambia accesso pubblico e nessuna magia."
+  },
+  {
+    "chapter": 12,
+    "id": "rev2-12-aldren-path",
+    "actor": "Aldren",
+    "mechanic": "Survival",
+    "dice": [
+      3
+    ],
+    "sides": 20,
+    "mode": "normal",
+    "bonus": 5,
+    "total": 8,
+    "target": 14,
+    "success": false,
+    "reason": "Tornare a Laen’dor in primavera utilizzando testimonianze e riferimenti fisici, non presunta memoria. Successo: riconosce percorso attuale, nessuna memoria perduta torna; fallimento: domanda indicazione a un contadino, ritardo senza altri effetti."
+  }
+]

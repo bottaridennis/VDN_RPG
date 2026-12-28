@@ -1,0 +1,86 @@
+// Epilogo · La stanza
+# C13_STANZA cam=tavolo13 art=12-diario
++chapter:13;quest:epilogo=aperta
+Una stanza piccola. Un tavolo, una sedia, una finestra. Sul tavolo c’è il diario, aperto.
+{flag:archivio_unico;!flag:volume_bagnato} Accanto, il volume di Ilenne. È pesante, e ha una macchia nuova.
+{flag:volume_bagnato} Accanto, il volume di Ilenne. Le pagine si sono asciugate in onde. Quasi tutte sono bianche.
+{flag:copie_distribuite} Le altre copie sono dove sono. Non sapete più dove. Funziona.
+Attorno, sulle mensole, le cose che la gente vi ha lasciato, o che voi non siete riusciti a restituire.
+
+# C13_SCARPE cam=scarpe13
+Un pezzo di carta piegato a forma di punta di scarpa.
+{wit:fornaia} Ve l’ha mandato la fornaia. Dentro c’è scritto: *arrivo sempre un poco prima.*
+
+# C13_PENNA cam=penna13
+Una penna di corvo. Se la si tiene dalla parte sbagliata, scrive meglio.
+
+# C13_TERRA cam=terra13
+Un vaso, con la terra di un campo. Quest’anno, orzo.
+
+# C13_SPIGOLO cam=spigolo13
+{!flag:fine_cielo} Uno spigolo di legno, segato da un tavolo di cucina. La casa è tornata. Lo spigolo, ha deciso la donna, non serviva più.
+{flag:fine_cielo} Uno spigolo di legno. La casa non è tornata. Lo spigolo l’ha trovato la donna nel prato, una mattina, urtandolo.
+
+# C13_NOMI cam=nomi13
+Un foglio con quarantuno nomi, e una riga vuota tenuta con cura.
+
+# C13_TAVOLETTA cam=tavoletta13
+Una tavoletta di pietra. *Eraine.* Sul retro, graffiato con un chiodo da qualcuno che non aveva mai scritto fuori da una colonna: *menta.*
+
+# C13_AGO cam=ago13
+Un ago, e un pezzo di orlo. Sono arrivati quasi alla vita.
+
+# C13_GABBIA cam=gabbia13
+{flag:resta_jhoren} C’è un cerchio pulito, sulla mensola, dove dovrebbe stare una gabbietta.
+{!flag:resta_jhoren} La gabbietta. Lo sportello è aperto. Dentro, qualcuno ha lasciato delle briciole.
+- briciole: Lasciarne anche voi.
+  do set:briciole
+  to C13_GABBIA_SI
+- via: Tornare al tavolo.
+  rep
+
+# C13_GABBIA_SI cam=gabbia13
+Fuori dalla finestra, sul palo del bucato, qualcosa con la coda lunga vi guarda di lato.
+
+# C13_FINESTRA cam=finestra13
+{!flag:fine_cielo} Dalla finestra si vedono le valli. La nebbia c’è ancora, la sera. È soltanto nebbia.
+{flag:fine_cielo} Dalla finestra si vedono le valli, e sopra le valli quello che le guarda. Stasera ha la palpebra pesante. Qualcuno, in paese, sta leggendo bene.
+{flag:fine_corone} In fondo, sulla strada dell’Anello, c’è un posto di guardia con un lume sempre acceso, e un registro per chi passa.
+
+# C13_DIARIO cam=diario13
+L’ultima pagina. In fondo c’è spazio per una riga.
+- nome: Scrivere un nome.
+  do set:riga_nome
+  to C13_RIGA
+- cosa: Scrivere una cosa piccola, vera.
+  do set:riga_cosa
+  to C13_RIGA
+- bianco: Lasciarla bianca. Qualcuno verrà.
+  do set:riga_bianca
+  to C13_RIGA
+- domanda: Scrivere una domanda.
+  do set:riga_domanda
+  to C13_RIGA
+- via: Non ancora.
+  rep
+
+# C13_RIGA cam=diario13
+{flag:riga_nome} Scrivete il nome. Poi vi accorgete che, da solo, non basta, e accanto aggiungete come camminava.
+{flag:riga_cosa} Scrivete che oggi il pane era buono, e chi lo ha fatto, e che lo avete pagato in ritardo.
+{flag:riga_bianca} Posate la penna. La riga resta lì, larga quanto una persona.
+{flag:riga_domanda} Scrivete: *chi eravate, voi due, prima della catena?* Non è una domanda da cui si aspetti una risposta.
+Spegnete la lampada. Non chiudete il diario.
+>C13_ULTIMA
+
+# C13_ULTIMA cam=diario13
+La stanza è vuota.
+{flag:resta_jhoren} La penna si muove. Ha la grafia inclinata di qualcuno che scrive camminando.
+{flag:resta_vala} La penna si muove. Corregge una virgola.
+{flag:resta_aldren} La penna si muove. Le lettere sono larghe, come se lasciassero posto.
+{flag:resta_myros} La penna si muove. Preme più forte del necessario.
+{flag:resta_vaeron} La penna si muove. Comincia una colonna, si ferma, e continua fuori dal margine.
+{flag:fine_molti} La penna si muove. Poi cambia grafia. Poi cambia ancora.
+{flag:fine_corone} La penna non si muove. È il registro, lontano, che si scrive da solo.
+{flag:fine_cielo} La penna si muove. Scrive in fretta, come chi sa che il giorno viene letto una volta sola.
+Molto sotto, dove c’era una montagna e adesso c’è del muschio, qualcosa ascolta. E poi, senza rumore, apre gli occhi.
++if:flag:fine_testimone?ending:testimone;if:flag:fine_molti?ending:molti_nomi;if:flag:fine_corone?ending:due_corone;if:flag:fine_cielo?ending:cielo_aperto

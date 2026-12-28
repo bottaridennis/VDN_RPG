@@ -1,0 +1,786 @@
+// Capitolo V · Il censimento dei morti
+# C05_SOGNO cam=gruppo art=05-laendor
++quest:censimento=aperta;chapter:5
+{present:vala} Prima dell’alba Vala è già sveglia. Tiene il bastone come si tiene una porta che spinge.
+vala| Una torre.
+{present:vala;present:jhoren} vala| Jhoren cadeva, e non si sentiva il rumore. E una mano di ferro, vuota, sollevava una spada da sola.
+{present:jhoren;present:vala} jhoren| Grazie. Buongiorno anche a te.
+{present:vala;!present:jhoren} vala| Una mano di ferro, vuota, sollevava una spada da sola. Qualcuno cadeva, e non si sentiva il rumore.
+{!present:vala} Nessuno ha dormito bene. Verso l’alba avete sentito tutti la stessa campana, e nessuno ha voluto dirlo per primo.
+La strada scende in una pianura che non c’era. È acqua, fino alle colline. Dall’acqua spuntano le cime dei pali.
+>C05_SOGNO_DUE
+
+# C05_SOGNO_DUE cam=panorama
+{flag:notte_aiuto} Siete stanchi, e nessuno se ne lamenta.
+{present:vala} vala| I sogni non dicono quello che succederà. Dicono quello a cui bisogna stare attenti. È diverso.
+{present:vala} Vala conta i passi per un po’. Poi smette di contarli.
+- credi: «Allora staremo attenti. Tu, davanti a una torre, non stai per primo.»
+  if present:vala;present:jhoren
+  do clue:sogno_torre;set:avvertiti;rel:jhoren.vala+1
+- lascia: Rimettersi in cammino.
+  do set:sogno_ignorato
+
+# C05_ANNEGATI cam=annegati
+Una pietra senza nome, fuori dall’acqua per metà. Sopra, dei sassi bianchi. Qualcuno li ha messi in fila per grandezza.
+Contate i sassi: trentuno. L’ultimo è ancora bagnato.
+- sasso: Aggiungere un sasso bianco.
+  do set:sasso_bianco
+  to C05_ANNEGATI_SASSO
+- cerca: Cercare a chi appartiene la pietra.
+  chk leader indagare 13
+  adv clue:strade_mutano :: sapete già che qui le strade non stanno ferme
+  ok clue:annegati_strada > C05_ANNEGATI_SI
+  ko time:20 > C05_ANNEGATI_NO
+- via: Proseguire.
+  rep
+
+# C05_ANNEGATI_SASSO cam=annegati
+Trentadue. Lo mettete in fondo alla fila. Era un po’ più grande dell’ultimo, e ci vuole un momento per trovargli il posto.
+>C05_ANNEGATI
+
+# C05_ANNEGATI_SI cam=annegati
+Dietro la pietra c’è una data. È di questa primavera. Sotto l’acqua, a due passi, si vede la strada: diritta, asciutta di polvere, ancora con i solchi.
+Non è stata l’acqua a salire. È la strada che è scesa, e c’era qualcuno sopra.
+>C05_ANNEGATI
+
+# C05_ANNEGATI_NO cam=annegati
+Alghe, fango, un fiocco azzurro. Non sapete se fosse di una bambina o di un cavallo.
+>C05_ANNEGATI
+
+# C05_PASSERELLA cam=passerella
+~flag:passerella_ok>C05_PASSERELLA_DOPO
+Una passerella di legno, a un palmo sott’acqua. A metà, qualche asse manca. Non si vede quale.
+{item:mulo} La mula grigia guarda l’acqua e poi guarda voi, come se la decisione fosse già presa.
+- bastone: Aldren va avanti e saggia le assi con il fodero.
+  chk aldren sopravvivenza 12
+  ok set:passerella_ok;time:20 > C05_PASSERELLA_SI
+  ko set:passerella_ok;dmg:aldren.1d8.contundenti;time:40 > C05_PASSERELLA_CADE
+- corda: Tendere la corda da un palo all’altro.
+  if item:corda
+  do item-:corda;set:passerella_ok;time:30
+  to C05_PASSERELLA_CORDA
+- mula: Lasciar scegliere alla mula.
+  if item:mulo
+  do set:passerella_ok;time:20
+  to C05_PASSERELLA_MULA
+- passo: Provare, un piede alla volta.
+  chk leader acrobazia 13
+  ok set:passerella_ok;time:20 > C05_PASSERELLA_SI
+  ko set:passerella_ok;time:60;set:tardi > C05_PASSERELLA_CADE
+- giro: Fare il giro delle colline.
+  do set:passerella_ok;set:tardi;time:240
+  to C05_PASSERELLA_GIRO
+
+# C05_PASSERELLA_SI cam=passerella
+La terza asse, la settima, la dodicesima. Le altre tengono. Passate senza parlare, perché chi è davanti sta contando.
+
+# C05_PASSERELLA_CADE cam=passerella
+Un’asse gira su se stessa. L’acqua è fredda e arriva alla cintura. Ci mettete molto a ritrovare il bordo, e ancora di più a smettere di tremare.
+
+# C05_PASSERELLA_CORDA cam=passerella
+Passate tenendovi alla corda. L’ultimo non può slegarla senza restare dall’altra parte. La corda resta.
+{present:jhoren} jhoren| La troverà qualcuno.
+
+# C05_PASSERELLA_MULA cam=passerella
+La mula mette i piedi dove vuole. Voi li mettete dove li ha messi lei. Arrivate tutti, lei per prima e annoiata.
+
+# C05_PASSERELLA_GIRO cam=passerella
+Quattro ore. Quando arrivate dall’altra parte, l’ombra dei pali è girata.
+
+# C05_PASSERELLA_DOPO cam=passerella
+Le assi, sott’acqua, sembrano tutte uguali.
+
+# C05_ENTRA cam=panorama
+Oltre l’acqua, una collina. Case. Un mulino. Una torre campanaria che da qui sembra intera.
+- vai: Salire a Laen’dor.
+  do goto:laendor@strada
+- via: Aspettare ancora un poco.
+  rep
+
+# C05_LAENDOR cam=panorama art=05-laendor
++quest:censimento=laendor
+Laen’dor è più piccola di come viene raccontata.
+La torre ha cinque crepe, da cima a fondo, come se una mano l’avesse presa e poi ci avesse ripensato.
+{present:aldren} aldren| Il mulino era a sinistra.
+{present:aldren} Il mulino è a destra. Aldren lo guarda finché non smette di aspettare che si sposti.
+{present:aldren;mem:aldren_risata=sacrificato} aldren| Lì si stendevano i panni. Li vedo. Lei si copre la bocca con una mano, e poi basta.
+{status:aldren=perduto} Nessuno di voi c’era mai stato. Eppure sapete dove sarà la porta: l’ha raccontata così male, e così tante volte.
+{flag:tardi} Davanti alla torre ci sono tracce fresche di zoccoli. Qualcuno è arrivato prima di voi, e se n’è già andato.
+
+// --- la porta verde ---
+# C05_PORTA cam=porta_verde art=05-porta-verde
+~done:C05_PORTA/bussa>C05_CORTILE
+~done:C05_PORTA/entra>C05_CORTILE
+Una porta verde. Sotto il verde, dove il legno si è gonfiato, c’è un altro colore.
+{present:aldren} Aldren non bussa.
+- gratta: Sollevare la vernice con l’unghia.
+  do clue:porta_verde
+  to C05_PORTA_GRATTA
+- bussa: Bussare.
+  to C05_CORTILE
+- entra: È aperta. Entrare.
+  do set:entrati_senza_bussare
+  to C05_CORTILE
+- via: Non ancora.
+  rep
+
+# C05_PORTA_GRATTA cam=porta_verde
+Azzurro.
+{present:aldren} Aldren guarda la scaglia di vernice sulla punta del dito. Poi se la mette in tasca, come si mette in tasca una moneta.
+{!present:aldren} Mettete la scaglia di vernice fra due pagine del diario.
+>C05_PORTA
+
+# C05_CORTILE cam=porta_verde
+Un cortile. Due pali segati a un palmo da terra. Una bambina, seduta su uno dei due, lavora un pezzo di legno con un coltello troppo grande.
+Una donna esce asciugandosi le mani. Ha un pollice fasciato.
+{flag:entrati_senza_bussare} madre| Si usa bussare.
+{!flag:entrati_senza_bussare} madre| Se siete quelli dei registri, siete già passati.
+
+# C05_MADRE cam=madre
+{!done:C05_MADRE} madre| Ditemi in fretta, ho l’acqua sul fuoco.
+{done:C05_MADRE/chi} La donna aspetta. L’acqua, dentro, ha smesso di bollire.
+- chi: «Chi abitava qui, prima?»
+  do clue:liria_casa
+  to C05_MADRE_CHI
+- baule: «Avete trovato qualcosa, quando siete arrivati?»
+  need clue:liria_casa ! Prima bisognerebbe sapere di chi si sta parlando.
+  do clue:baule
+  to C05_MADRE_BAULE
+- nome_ascolta: Lasciare che lo dica.
+  if done:C05_MADRE/chi;mem:aldren_nome=sacrificato;present:aldren;!flag:nome_deciso
+  do set:nome_deciso;mem:aldren_nome=vivo;res:+1;set:nome_restituito;rel:aldren.jhoren+1
+  to C05_NOME_SI
+- nome_ferma: Aldren alza una mano. «Non lo dica.»
+  if done:C05_MADRE/chi;mem:aldren_nome=sacrificato;present:aldren;!flag:nome_deciso
+  do set:nome_deciso;set:nome_rifiutato_aldren
+  to C05_NOME_NO
+- lista: «Vi hanno contato?»
+  do set:madre_contata
+  to C05_MADRE_LISTA
+- scrivi: «Possiamo scrivere che qualcuno abitava qui?»
+  chi jhoren
+  need done:C05_MADRE/baule ! Ne sa ancora troppo poco, anche lei.
+  do wit:madre
+  to C05_MADRE_SCRITTO
+- via: Lasciarla alla sua acqua.
+  rep
+
+# C05_MADRE_CHI cam=madre
+madre| Quando ci hanno assegnato la casa era vuota da anni. C’era il letto. C’era la porta, che era azzurra, e l’abbiamo rifatta.
+{!mem:aldren_nome=sacrificato} madre| Sotto il davanzale c’è inciso un nome. Liria. Non l’abbiamo levato. Non ci dava noia.
+{!mem:aldren_nome=sacrificato;present:aldren} Aldren annuisce due volte. La seconda in ritardo.
+{mem:aldren_nome=sacrificato;present:aldren} madre| Sotto il davanzale c’è inciso un nome. È…
+{mem:aldren_nome=sacrificato;present:aldren} Aldren ha smesso di respirare.
+{mem:aldren_nome=sacrificato;!present:aldren} madre| Sotto il davanzale c’è inciso un nome. Liria. Non l’abbiamo levato. Non ci dava noia.
+>C05_MADRE
+
+# C05_NOME_SI cam=madre
+madre| Liria.
+Aldren lo ripete. Lo dice piano, poi giusto. Lo spazio che aveva in bocca si riempie, ed è della misura esatta.
+Lontano, sotto una montagna, una cosa in prestito torna a casa. Chi l’aveva in custodia se ne accorge.
+jhoren| Lo scrivo?
+aldren| No. Adesso lo so.
+>C05_MADRE
+
+# C05_NOME_NO cam=madre
+aldren| L’ho dato io. Se me lo riprendo, da qualche parte si apre una cosa che abbiamo chiuso.
+La donna guarda il davanzale, poi lui. Rientra a prendere uno straccio e ci copre il legno.
+>C05_MADRE
+
+# C05_MADRE_BAULE cam=madre
+madre| Un baule. Vestiti da donna, piegati. Lo hanno preso quelli dei registri, tre settimane fa. Hanno scritto «effetti» e se lo sono portato via.
+madre| Mia figlia era già riuscita a rubarci un pezzo di legno. Una rondine cominciata. Non l’ho detto.
+>C05_MADRE
+
+# C05_MADRE_LISTA cam=madre
+madre| Due volte. La prima ci hanno chiesto chi eravamo. La seconda avevano già scritto, e volevano sapere se era giusto.
+madre| Io ho detto di sì. Mi era caduto l’occhio sulla riga sotto. C’era scritto «trasferibile».
++clue:trasferibili
+>C05_MADRE
+
+# C05_MADRE_SCRITTO cam=madre
+madre| Scrivete che c’era un letto rifatto. Che qualcuno, prima di andarsene, aveva rifatto il letto.
+>C05_MADRE
+
+# C05_BAMBINA cam=bambina
+~flag:rondine_ok>C05_BAMBINA_DOPO
+La rondine ha le ali, la coda, un becco con un buco. Dal buco passa un filo. La bambina la fa girare e la rondine cade.
+bambina| L’ha cominciata una signora. Io la finisco. Ma non vuole.
+{present:aldren} La bambina guarda l’elsa della spada, dove c’è una piuma spezzata. Poi guarda la rondine.
+- bilancia: Aldren le mostra dove togliere il legno.
+  chk aldren car_des 11
+  ok set:rondine_ok;fac:civili+1 > C05_RONDINE_SI
+  ko set:rondine_ok > C05_RONDINE_NO
+- filo: Jhoren sposta il filo di un’unghia più indietro.
+  chk jhoren car_int 11
+  ok set:rondine_ok;fac:civili+1 > C05_RONDINE_SI
+  ko set:rondine_ok > C05_RONDINE_NO
+- signora: «Com’era, la signora?»
+  to C05_BAMBINA_SIGNORA
+- via: Lasciarla lavorare.
+  rep
+
+# C05_RONDINE_SI cam=bambina
+La rondine gira. Una volta, due, a lungo. Fa un piccolo rumore, per via del buco nel becco: quasi una risata.
+{present:aldren;!mem:aldren_risata=sacrificato} Aldren si volta verso la porta, come se qualcuno l’avesse aperta.
+{present:aldren;mem:aldren_risata=sacrificato} Aldren ascolta con molta attenzione. È un bel suono. Non gli ricorda niente.
+bambina| Tienila tu. Io ho capito come si fa, ne faccio un’altra.
++item+:rondine
+
+# C05_RONDINE_NO cam=bambina
+Un’ala si stacca. Nessuno respira. La bambina la guarda, poi alza le spalle.
+bambina| Adesso so che è troppo sottile lì. Prima non lo sapevo.
+
+# C05_BAMBINA_SIGNORA cam=bambina
+bambina| Non lo so, non c’era. C’era la rondine.
+>C05_BAMBINA
+
+# C05_BAMBINA_DOPO cam=bambina
+bambina| Non mi guardare le mani, che sbaglio.
+
+// --- Neria ---
+# C05_NERIA cam=neria
+~flag:neria_chiusa>C05_NERIA_CHIUSA
+{!done:C05_NERIA} Una donna porta un sacco sotto il braccio sinistro. La mano destra è aperta e resta aperta, anche quando ci appoggia il sacco.
+{!done:C05_NERIA;present:myros} neria| Tu. Con quella roba addosso. Fermo lì.
+{!done:C05_NERIA;!present:myros} neria| Il mulino è fermo. Se cercate farina, no. Se cercate altro, nemmeno.
+{done:C05_NERIA} Neria non ha posato il sacco.
+- proteggi: Myros: «Siamo qui per proteggervi.»
+  chi myros
+  do set:neria_chiusa;rel:aldren.myros-1;fac:civili-1
+  to C05_NERIA_PROTEGGI
+- fuori: Myros si slaccia lo stemma e resta fuori dalla porta.
+  chi myros
+  do set:myros_fuori;rel:myros.jhoren+1
+  to C05_NERIA_FUORI
+- liria: Aldren le chiede di Liria.
+  chi aldren
+  need (flag:myros_fuori|!present:myros|clue:liria_casa) ! Con quello stemma davanti, non lo ascolta neanche.
+  do set:neria_liria;rel:aldren.jhoren+1
+  to C05_NERIA_LIRIA
+- mano: «Che cosa vi è successo alla mano?»
+  chk leader medicina 13
+  ok set:neria_mano > C05_NERIA_MANO
+  ko time:10 > C05_NERIA_MANO_NO
+- chiedi: «Chi ha portato via la gente di qui? E dove?»
+  chk jhoren persuasione 15
+  adv (flag:neria_liria|flag:neria_mano|flag:rondine_ok) :: non siete più soltanto degli estranei
+  dis present:myros;!flag:myros_fuori :: lo stemma dell’Ordine è ancora nella stanza
+  ok set:neria_parla;item+:biglietto_neria;quest:censimento=campana > C05_NERIA_PARLA
+  ko set:neria_chiusa > C05_NERIA_NO
+- chiedi_l: Chiederglielo senza trovare parole migliori. «Dove li hanno portati?»
+  if !present:jhoren
+  chk leader persuasione 14
+  adv (flag:neria_liria|flag:neria_mano|flag:rondine_ok) :: non siete più soltanto degli estranei
+  ok set:neria_parla;item+:biglietto_neria;quest:censimento=campana > C05_NERIA_PARLA
+  ko set:neria_chiusa > C05_NERIA_NO
+- scrivi: «Quello che ci ha detto, possiamo scriverlo?»
+  chi jhoren
+  need flag:neria_parla ! Non ha ancora detto nulla che voglia vedere scritto.
+  do wit:neria;time:20
+  to C05_NERIA_SCRITTO
+- via: Andarsene.
+  rep
+
+# C05_NERIA_PROTEGGI cam=neria
+Neria posa il sacco. Ci mette tempo, con una mano sola. Nessuno osa aiutarla.
+neria| Non dite mai più quelle parole in casa mia.
+La porta si chiude senza rumore. È peggio.
+
+# C05_NERIA_FUORI cam=neria
+Myros appoggia lo stemma sul muretto, dalla parte del disegno. Poi si allontana di dieci passi e guarda la ruota del mulino.
+neria| Quello almeno ha capito dov’è la porta.
+>C05_NERIA
+
+# C05_NERIA_LIRIA cam=neria
+{!mem:aldren_nome=sacrificato} aldren| Liria. Stava nella casa con la porta azzurra.
+{mem:aldren_nome=sacrificato} aldren| La donna della porta azzurra. Non chiedetemi di dirne il nome, vi prego.
+neria| Una volta ha fermato il mulino. Aveva otto anni. C’era un nido, dentro la ruota. Si è seduta sul perno e ha detto: domani.
+neria| Mio padre l’ha minacciata, pregata, e poi si è seduto anche lui. Tre giorni. Senza farina, tutto il paese. Per delle rondini.
+{!mem:aldren_risata=sacrificato} Aldren ride. È un suono breve, e sorprende più lui di voi.
+{mem:aldren_risata=sacrificato} aldren| Rideva?
+{mem:aldren_risata=sacrificato} neria| Con la mano davanti. Come se la risata fosse una cosa rubata.
+{mem:aldren_risata=sacrificato} aldren| Grazie. Me lo ricorderò così. Detto da voi.
+>C05_NERIA
+
+# C05_NERIA_MANO cam=neria
+I tendini sono sani. Non è una ferita: è una mano che ha tenuto qualcosa molto forte, molto a lungo, e poi l’ha dovuta aprire.
+neria| Ne tenevo due. Uno per mano. Da questa me l’hanno preso.
+>C05_NERIA
+
+# C05_NERIA_MANO_NO cam=neria
+neria| Niente che possiate aggiustare voi.
+>C05_NERIA
+
+# C05_NERIA_PARLA cam=neria
+neria| Li abbiamo portati alla torre. I bambini per primi, che è di pietra. Poi sono venuti a contarci.
+neria| Noi credevamo che contassero per salvarci. Si conta prima di mettere al riparo, no? Si fa con le pecore.
+Vi dà un foglietto piegato in otto. È scritto con la sinistra.
+«Vennero a contarci. Non salvarono i nomi di chi non tornò. Cercate sotto la campana più recente, dove non avevano potuto bruciare la pietra.»
++clue:sotto_campana
+>C05_NERIA
+
+# C05_NERIA_NO cam=neria
+neria| Avete la voce di chi scrive già mentre io parlo. Ho finito.
+Prende il sacco con la mano buona. Con l’altra chiude la porta, spingendola col polso.
+
+# C05_NERIA_CHIUSA cam=neria
+Attraverso la porta si sente la ruota, che gira a vuoto.
+
+# C05_NERIA_SCRITTO cam=neria
+neria| Una copia sola, e non la tenga lui.
+{flag:myros_fuori} Indica Myros, fuori. Poi ci pensa.
+{flag:myros_fuori} neria| O magari sì. Magari proprio lui.
+>C05_NERIA
+
+// --- archivio di Berrin ---
+# C05_ARCHIVIO_PORTA cam=dogana
+La vecchia dogana. Sopra la porta, dove c’era l’insegna, qualcuno ha scritto a gesso: ARCHIVIO. PULIRSI I PIEDI.
+- entra: Pulirsi i piedi ed entrare.
+  do goto:archivio_laendor@porta;set:piedi_puliti
+- via: Più tardi.
+  rep
+
+# C05_BERRIN_ARRIVO cam=berrin
+Un uomo sta spostando la cenere con un pennello. Ne fa un mucchio per ogni foglio.
+berrin| Non soffiate. Quella è la lettera D.
+{!flag:tardi} berrin| Hanno bruciato tutto quello che c’era sopra i tavoli. Sotto i tavoli no. La gente non guarda mai sotto i tavoli.
+{flag:tardi} berrin| Sono passati anche stamattina. Uno dei registri se lo sono portato via. Me ne restano tre, ed è quello buono che manca.
+
+# C05_BERRIN cam=berrin
+~flag:berrin_perso>C05_BERRIN_PERSO
+~flag:berrin_derubato_noto>C05_BERRIN_DERUBATO
+{!done:C05_BERRIN} berrin| Berrin. Facevo il doganiere. Adesso non passa più niente, ma qualcuno le cose deve pur contarle.
+{done:C05_BERRIN} berrin| Dite. Tanto la D non scappa.
+- cerca: «Cerchiamo chi è stato portato via dopo la battaglia.»
+  chk leader persuasione 12
+  adv (wit:neria|item:biglietto_neria|flag:nomi_borgo_scritti) :: portate parole di gente che si fida di voi
+  ok set:berrin_fiducia > C05_BERRIN_SI
+  ko set:berrin_cauto > C05_BERRIN_CAUTO
+- senn: «Perché lo fate?»
+  do clue:senn
+  to C05_BERRIN_SENN
+- scrivi: «Possiamo scrivere di Senn?»
+  chi jhoren
+  need clue:senn ! Non sapete ancora che cosa cerca davvero.
+  do wit:berrin;set:berrin_fiducia;time:20
+  to C05_BERRIN_SCRITTO
+- cuore: Lasciare che il cuore legga la cenere.
+  if heart:portato
+  do set:berrin_perso;set:cuore_usato;res:+1;clue:trasferiti;clue:corona_milite;clue:ricevuti;item+:elenco_cenere;susp:corona+1
+  to C05_BERRIN_CUORE
+- copia: Mettere una copia di ciò che sapete nelle sue mani.
+  if item:ricevuta;flag:berrin_fiducia
+  do set:copia_berrin;time:60
+  to C05_BERRIN_COPIA
+- via: Lasciarlo alla cenere.
+  rep
+
+# C05_BERRIN_SI cam=berrin
+Berrin posa il pennello di traverso sul mucchio, perché non voli. Apre un cassetto basso.
+{!flag:tardi} berrin| Quattro registri.
+{flag:tardi} berrin| Erano quattro. Tre, adesso.
+berrin| Leggete pure. Un foglio alla volta, e lo rimettete dov’era.
+>C05_BERRIN
+
+# C05_BERRIN_CAUTO cam=berrin
+berrin| Anche quelli di prima cercavano. Guardate, se volete, ma sto qui. E tengo la lampada io.
+>C05_BERRIN
+
+# C05_BERRIN_SENN cam=berrin
+berrin| Mio fratello. Senn. Non è fra i morti. Non è fra i vivi. Non è fra i trasferiti. Ho guardato nei cani smarriti.
+berrin| Non pagava mai il fornaio in tempo. Lo so perché il fornaio, lui, è nell’elenco. C’è scritto quanto gli dovevano.
+>C05_BERRIN
+
+# C05_BERRIN_SCRITTO cam=berrin
+Jhoren scrive: «Senn. Doveva undici soldi al fornaio.»
+berrin| Dodici.
+Jhoren corregge. Berrin ride e poi si copre gli occhi con il polso pulito.
+>C05_BERRIN
+
+# C05_BERRIN_CUORE cam=berrin
+Il cuore batte tre volte sul tavolo. La cenere si alza. Per un istante ogni foglio è di nuovo un foglio, fermo a mezz’aria, e si legge tutto.
+{present:jhoren} Jhoren copia più in fretta che può. Trentuno nomi. Trentadue.
+Poi la cenere ricade, tutta insieme, e non ci sono più mucchi. Berrin ha ancora il pennello in mano.
+berrin| Scusate. Che cosa stavo cercando?
+{clue:senn} Glielo dite: Senn, vostro fratello.
+{clue:senn} berrin| Bel nome.
+
+# C05_BERRIN_PERSO cam=berrin
+Berrin spazza. È cenere, e la mette nel secchio.
+
+# C05_BERRIN_DERUBATO cam=berrin
+Berrin guarda il cassetto, poi le vostre mani, poi di nuovo il cassetto. Lo chiude.
+berrin| Pulirsi i piedi, ho scritto. Non ho pensato di scrivere altro.
+
+# C05_BERRIN_COPIA cam=berrin
+berrin| La metto dal fornaio, nella madia. Nessuno controlla mai la farina.
++copy:neria;copy:berrin;copy:madre
+>C05_BERRIN
+
+# C05_CENERE cam=cenere
+Mucchi di cenere, uno per foglio, ciascuno con un cartellino. A, B, C. Sul cartellino della L c’è un punto interrogativo.
+{flag:berrin_perso} Adesso è cenere e basta.
+- leggi: Leggere una scaglia controluce.
+  if !flag:berrin_perso
+  chk vala indagare 13
+  ok clue:ricevuti > C05_CENERE_SI
+  ko time:20 > C05_CENERE_NO
+- via: Non respirarci sopra.
+  rep
+
+# C05_CENERE_SI cam=cenere
+La carta è nera, l’inchiostro più nero ancora. In fondo a ogni pagina la stessa parola, una firma, un’ora. «Ricevuti.»
+vala| Non «trovati». Non «sepolti». Ricevuti. È quello che si scrive quando arriva un carico.
+>C05_CENERE
+
+# C05_CENERE_NO cam=cenere
+La scaglia si apre fra le dita e diventa niente. Rimettete il cartellino dov’era.
+>C05_CENERE
+
+# C05_REGISTRI cam=registri
+~flag:registri_letti>C05_REGISTRI_DOPO
+~flag:berrin_derubato_noto>C05_BERRIN_DERUBATO
+Un cassetto all’altezza delle ginocchia.
+{flag:berrin_fiducia} Berrin vi ha lasciato la lampada.
+{!flag:berrin_fiducia} Berrin, dall’altra parte della stanza, spennella sempre lo stesso foglio.
+- confronta: Jhoren mette fianco a fianco il registro civile e la copia del censimento.
+  need flag:berrin_fiducia ! Berrin non vi ha dato il permesso di aprirli.
+  chk jhoren indagare 14
+  dis flag:tardi :: il registro migliore è già stato portato via
+  ok set:registri_letti;clue:trasferiti;clue:corona_milite;item+:copia_censimento;time:90 > C05_REGISTRI_SI
+  ko set:registri_letti;clue:trasferiti;time:180 > C05_REGISTRI_META
+- confronta_v: Vala cerca la riga che non torna.
+  need flag:berrin_fiducia ! Berrin non vi ha dato il permesso di aprirli.
+  chk vala storia 14
+  dis flag:tardi :: il registro migliore è già stato portato via
+  ok set:registri_letti;clue:trasferiti;clue:corona_milite;item+:copia_censimento;time:90 > C05_REGISTRI_SI
+  ko set:registri_letti;clue:trasferiti;time:180 > C05_REGISTRI_META
+- leggi: Leggere tutto, riga per riga, finché serve.
+  need flag:berrin_fiducia ! Berrin non vi ha dato il permesso di aprirli.
+  do set:registri_letti;clue:trasferiti;set:tardi;time:300
+  to C05_REGISTRI_META
+- ruba: Farne scivolare uno nello zaino.
+  chk leader rapidita 13
+  adv flag:berrin_fiducia :: Berrin si fida e non guarda
+  ok set:registri_letti;set:berrin_derubato;item+:registro_rubato;clue:trasferiti;clue:corona_milite > C05_REGISTRI_RUBATO
+  ko set:registri_letti;set:berrin_derubato_noto;fac:civili-1 > C05_REGISTRI_COLTI
+- via: Lasciare il cassetto chiuso.
+  rep
+
+# C05_REGISTRI_SI cam=registri
+Nel registro civile: cinquantotto vivi, undici morti, la firma del parroco. Nella copia del censimento: undici morti. Trentadue «trasferiti». Quindici.
+jhoren| Quindici più trentadue più undici. I conti tornano. Hanno fatto tornare i conti.
+Accanto a ogni trasferito c’è un timbro: una corona spezzata sopra un milite inginocchiato.
+{present:myros} myros| È nostro. Lo usavamo per le consegne straordinarie. Io pensavo fosse grano.
+{present:aldren} Aldren scorre i trentadue con il dito, poi li riscorre. Liria non c’è. Non sa se è la notizia che voleva.
+>C05_REGISTRI_DOPO
+
+# C05_REGISTRI_META cam=registri
+Trentadue righe, sempre la stessa parola: «trasferito». Nessuno ha scritto dove. Accanto c’era un timbro, e il timbro è stato grattato via.
+{present:aldren} Aldren scorre le righe con il dito. Liria non c’è.
+>C05_REGISTRI_DOPO
+
+# C05_REGISTRI_RUBATO cam=registri
+Fuori, sotto la grondaia, lo aprite. Trentadue «trasferiti». Un timbro: una corona spezzata sopra un milite inginocchiato.
+{present:jhoren} jhoren| Adesso ce l’abbiamo noi. E nessuno può più dire dove l’abbiamo trovato.
+{present:myros} myros| Lo usavamo per le consegne straordinarie. Io pensavo fosse grano.
+>C05_REGISTRI_DOPO
+
+# C05_REGISTRI_COLTI cam=registri
+berrin| No.
+Lo dice piano. Vi tende la mano, e aspetta che ci mettiate dentro il registro.
+
+# C05_REGISTRI_DOPO cam=registri
+Il cassetto è a posto. Trentadue righe, ora, le sapete.
+
+# C05_ARCHIVIO_ESCI cam=gruppo
+Fuori la luce sembra bianca.
+- esci: Tornare in strada.
+  do goto:laendor@dogana
+- via: Restare.
+  rep
+
+// --- la torre ---
+# C05_TORRE cam=torre_vera
+~flag:tablet_fatto>C05_TORRE_DOPO
+La torre. La porta interna è murata. Una scala esterna sale lungo le crepe: gradini di pietra infilati nel muro, senza ringhiera.
+{clue:sogno_torre} vala| È questa.
+{clue:sotto_campana} In alto si vedono tre campane. Una è di un bronzo più chiaro.
+- risali: Risalire.
+  if done:C05_CAMPANILE
+  do goto:campanile@scala
+  rep
+- sali: Salire in fila, contro il muro.
+  if !done:C05_CAMPANILE
+  chk leader atletica 12
+  adv item:corda :: la corda tiene insieme chi sale
+  ok goto:campanile@scala > C05_CAMPANILE
+  ko time:20 > C05_TORRE_SCIVOLA
+- avvertiti: Tenere Jhoren al centro, legato davanti e dietro.
+  if flag:avvertiti;present:jhoren;!done:C05_CAMPANILE
+  do set:jhoren_legato;goto:campanile@scala
+  to C05_CAMPANILE
+- riposo: Fermarsi un’ora ai piedi della torre.
+  do rest:breve
+  to C05_TORRE
+- via: Non adesso.
+  rep
+
+# C05_TORRE_SCIVOLA cam=torre_vera
+Un gradino gira nella sua sede. Qualcuno scivola, qualcuno lo afferra, e per un momento siete tutti appesi alla stessa mano.
+{present:jhoren} È quella di Jhoren che pende nel vuoto. Lo zaino si apre, e un quaderno scende girando, senza rumore.
+{present:vala;present:jhoren} vala| Eccolo. Il pezzo del sogno. Bene. Adesso è passato.
++if:present:jhoren?dmg:jhoren.1d6.contundenti;goto:campanile@scala
+>C05_CAMPANILE
+
+# C05_TORRE_DOPO cam=torre_vera
+{flag:campana_rotta} La torre, adesso, ha sei crepe.
+{!flag:campana_rotta} La torre è silenziosa. Non è la stessa cosa che vuota.
+
+# C05_CAMPANILE cam=servo art=05-bronzo
+La stanza delle campane. Vento dalle finestre rotte. Tre campane: due vecchie, una nuova, che non ha un filo di verderame.
+La nuova poggia su due supporti di ferro incisi. In un angolo c’è un’armatura di bronzo, seduta. Dentro non c’è nessuno.
+{clue:sogno_torre} La mano destra, di ferro, è chiusa su una spada.
+
+# C05_SERVO cam=servo
+~flag:servo_vinto>C05_SERVO_VINTO
+~flag:servo_quieto>C05_SERVO_QUIETO
+Alto due braccia più di Myros. Al posto della bocca ha un foro. Dietro il foro, lamelle sottili, ognuna con una lettera.
+{present:jhoren} jhoren| È fatto per dire una cosa sola. O per sentirla.
+- lamelle: Leggere le lettere sulle lamelle.
+  chk jhoren indagare 13
+  ok clue:sigillo_nome > C05_SERVO_LAMELLE
+  ko time:10 > C05_SERVO_NIENTE
+- religione: Myros cerca chi l’ha consacrato.
+  chk myros religione 13
+  ok clue:servo_ordine > C05_SERVO_ORDINE
+  ko time:10 > C05_SERVO_NIENTE
+- via: Allontanarsi senza dargli le spalle.
+  rep
+
+# C05_SERVO_LAMELLE cam=servo
+Le lamelle sono trentadue. Messe in fila non fanno una parola: fanno le iniziali di trentadue nomi.
+{clue:trasferiti} jhoren| Li conosce. Se qualcuno ne dice uno, lui risponde. È così che capisce che siamo venuti per loro.
+{!clue:trasferiti} jhoren| È una lista. Se qualcuno dice uno di quei nomi, lui se ne accorge.
+>C05_SERVO
+
+# C05_SERVO_ORDINE cam=servo
+myros| È un guardiano di reliquie. Lo si mette dove qualcosa non deve essere profanato. Chi l’ha messo qui credeva di proteggere. … Anche lui.
+>C05_SERVO
+
+# C05_SERVO_NIENTE cam=servo
+Il bronzo è freddo. Avete l’impressione che stia aspettando che finiate.
+>C05_SERVO
+
+# C05_SERVO_QUIETO cam=servo
+È seduto, con la testa inclinata. Il vento passa nelle lamelle, e quasi sembra una voce.
+
+# C05_SERVO_VINTO cam=servo
+Pezzi di bronzo. Una mano aperta.
+
+# C05_SUPPORTI cam=supporti
+~flag:tablet_fatto>C05_LASTRA_DOPO
+Due supporti di ferro reggono la campana nuova. Le rune su quello di sinistra sono incise verso l’esterno. Quelle di destra verso il bronzo.
+{clue:campana_lontana} Da questo parte il filo che avete seguito fin dal villaggio.
+- sinistra: Vala segue le rune di sinistra.
+  chk vala arcano 14
+  adv (clue:campana_lontana|clue:doppio_vincolo) :: avete già visto un filo come questo
+  ok clue:sigillo_sorella > C05_SUPPORTI_S
+  ko time:20 > C05_SUPPORTI_NO
+- destra: Jhoren legge quelle di destra senza muovere le labbra.
+  chk jhoren arcano 13
+  adv clue:sigillo_nome :: avete letto le lamelle del servo
+  ok clue:sigillo_nome;set:cera_trovata > C05_SUPPORTI_D
+  ko time:20;dmg:jhoren.1d6.tuono > C05_SUPPORTI_NO
+- via: Non toccare ancora niente.
+  rep
+
+# C05_SUPPORTI_S cam=supporti
+vala| Questa ha una sorella. Se la spostiamo, la sorella suona. E dove suona la sorella, c’è qualcuno che ascolta.
+vala| Si può allentare. Bisogna dirle che la sorella sta dormendo.
+>C05_SUPPORTI
+
+# C05_SUPPORTI_D cam=supporti
+In fondo al supporto c’è un tappo di cera nera. Dentro la cera, un buco sottile come un ago.
+jhoren| Non risponde al suono. Risponde a un nome detto a voce. Se il tappo resta al suo posto e noi stiamo zitti, è sordo.
+>C05_SUPPORTI
+
+# C05_SUPPORTI_NO cam=supporti
+Una vibrazione vi sale nel polso. La campana, sopra di voi, si è spostata di un capello.
+>C05_SUPPORTI
+
+# C05_LASTRA cam=supporti
+~flag:tablet_fatto>C05_LASTRA_DOPO
+Sotto la campana nuova c’è un piedistallo, e sotto il piedistallo una lastra. La fessura è pulita: qualcuno l’ha sollevata da poco.
+{!clue:sotto_campana} Non sapete che cosa ci sia sotto. Sapete che ci hanno messo una campana sopra.
+- disarma: Allentare i due sigilli insieme, in silenzio.
+  need clue:sigillo_sorella;clue:sigillo_nome ! Bisogna aver capito tutti e due i supporti.
+  do set:tablet_fatto;set:servo_quieto;item+:frammento_bronzo;time:30
+  to C05_DISARMO
+- mezzo_v: Vala allenta quello che ha capito e indovina l’altro.
+  if (clue:sigillo_sorella|clue:sigillo_nome);(!clue:sigillo_sorella|!clue:sigillo_nome)
+  chk vala arcano 15
+  ok set:tablet_fatto;set:servo_quieto;item+:frammento_bronzo;time:30 > C05_DISARMO
+  ko set:allarme_campana > C05_SVEGLIA
+- forza: Sollevare la lastra e basta.
+  to C05_SVEGLIA
+- cuore: Avvicinare il cuore alla campana.
+  if heart:portato
+  do set:tablet_fatto;set:servo_quieto;set:cuore_usato;set:cuore_sentito;res:+1;susp:corona+2;item+:frammento_bronzo
+  to C05_LASTRA_CUORE
+- rompi: Spezzare la campana.
+  to C05_ROMPI
+- via: Lasciare tutto com’è.
+  rep
+
+# C05_DISARMO cam=supporti
+Nessuno parla. Vala muove le dita come chi rimbocca una coperta. La cera resta al suo posto.
+La campana scende di un dito, muta. La lastra viene via.
+Nell’angolo, il bronzo gira la testa verso di voi. Aspetta un nome. Non lo dite.
+>C05_RICEVUTA
+
+# C05_LASTRA_CUORE cam=servo
+Il cuore batte. La campana risponde, e non fa rumore: fa freddo.
+Il servo di bronzo si alza, attraversa la stanza e si inginocchia. Dal foro della bocca escono trentadue iniziali, una dopo l’altra, nella voce di qualcuno.
+{present:vala} vala| Non ha obbedito a noi. E dall’altra parte del filo, adesso, sanno chi ha bussato.
+Solleva lui stesso la lastra.
+>C05_RICEVUTA
+
+# C05_ROMPI cam=supporti
+Il bronzo nuovo suona di vetro. Chi lo colpisce dovrà stare vicino, molto vicino, quando si aprirà.
+- aldren: Lo fa Aldren.
+  chi aldren
+  do set:campana_rotta;set:tablet_fatto;mem:aldren_porta=sacrificato;res:+1
+  to C05_ROTTA
+- myros: Lo fa Myros.
+  chi myros
+  do set:campana_rotta;set:tablet_fatto;mem:myros_camerata=sacrificato;res:+1
+  to C05_ROTTA
+- vala: Lo fa Vala.
+  chi vala
+  do set:campana_rotta;set:tablet_fatto;mem:vala_finestra=sacrificato;res:+1
+  to C05_ROTTA
+- jhoren: Lo fa Jhoren.
+  chi jhoren
+  do set:campana_rotta;set:tablet_fatto;mem:jhoren_madre=sacrificato;res:+1
+  to C05_ROTTA
+- no: No. Non così.
+  rep
+  to C05_LASTRA
+
+# C05_ROTTA cam=servo
+Non è un rumore. È l’istante dopo un rumore, molto lungo.
+La campana si apre in tre. Da dentro esce qualcosa che non era vostro, e passando porta via una cosa che lo era.
+{mem:aldren_porta=sacrificato} aldren| Di che colore era la porta?
+{mem:aldren_porta=sacrificato} Glielo dite. Lui annuisce, educato, come a un’informazione.
+{mem:myros_camerata=sacrificato} Myros batte tre colpi sulla coscia e aspetta la risposta. Non sa di chi.
+{mem:vala_finestra=sacrificato} vala| C’era una finestra. Da qualche parte. Ci stavo bene. Dov’era?
+{mem:jhoren_madre=sacrificato} Jhoren canticchia tre note e si ferma. La quarta era quella che contava.
+Il servo di bronzo cade in avanti, sulle ginocchia, e non si rialza. La lastra è spaccata in due.
++set:servo_vinto;set:ricevuta_rotta;susp:corona+1
+{flag:nomi_borgo_scritti} Molto lontano, in un posto di dodici case, una donna finisce di chiamare una bambina.
+>C05_RICEVUTA
+
+# C05_SVEGLIA cam=servo
+La lastra si muove. La campana dà mezzo rintocco.
+Nell’angolo, il bronzo si alza. Non ha fretta. La mano di ferro solleva la spada prima che il resto del corpo sia in piedi.
+{present:jhoren;flag:sogno_ignorato} Jhoren è il più vicino. Il primo colpo lo prende di piatto e lo manda contro il parapetto.
++if:present:jhoren?if:flag:sogno_ignorato?dmghalf:jhoren.2d6.contundenti;combat:bronzo
+
+# C05_BRONZO_VINTO cam=servo
++set:tablet_fatto;set:servo_vinto;item+:frammento_bronzo
+Il bronzo si apre alle giunture, una alla volta. L’ultima cosa a fermarsi sono le lamelle.
+{present:myros} myros| Stava facendo la guardia. Noi facciamo sempre in modo che qualcuno faccia la guardia.
+>C05_RICEVUTA
+
+# C05_BRONZO_QUIETO cam=servo
++set:tablet_fatto;set:servo_quieto;item+:frammento_bronzo
+La spada si ferma a un palmo da qualcuno. I due sigilli si spengono insieme, uno con un sospiro e l’altro con uno scatto.
+Il servo guarda la spada che ha in mano. La posa per terra, di traverso, con cura. Torna a sedersi.
+>C05_RICEVUTA
+
+# C05_BRONZO_PERSO cam=servo
++set:tablet_fatto;set:ricevuta_persa;set:servo_quieto;goto:laendor@torre;time:180
+L’ultima cosa che sentite è il bronzo che si china. Non per colpire.
+>C05_RISVEGLIO
+
+# C05_RISVEGLIO cam=torre_vera
+Vi svegliate ai piedi della torre, messi in fila uno accanto all’altro. Qualcuno, o qualcosa, vi ha portati giù per le scale. Ha avuto cura di non pestarvi le mani.
+In alto, la lastra è di nuovo al suo posto. Quello che c’era sotto non lo leggerete.
+>C05_BRONZO_PERSO_DUE
+
+# C05_BRONZO_PERSO_DUE cam=torre_vera
+{item:biglietto_neria} Avete ancora il biglietto di Neria. Dice dove cercare. Non dice che cosa avreste trovato.
+{present:jhoren} jhoren| Prima di cadere ho letto due parole. «Fossa.» E «piombo».
+{!present:jhoren} Prima di cadere avete visto due parole incise nel ferro. «Fossa.» E «piombo».
++clue:due_parole;quest:censimento=persa
+
+# C05_BRONZO_FUGA cam=servo
++set:tablet_fatto;set:ricevuta_persa;set:servo_sveglio;goto:laendor@torre;res:+1
+Scendete la scala con le spalle al muro. Il bronzo si ferma sull’ultimo gradino: il suo posto è lassù, e lui lo sa.
+Rimette la lastra. Poi, per la prima volta da anni, la campana nuova suona. Tre lunghi, uno breve.
+>C05_BRONZO_PERSO_DUE
+
+# C05_RICEVUTA cam=supporti
++quest:censimento=ricevuta;clue:ricevuta_piombo
+Sotto c’è un cilindro di ferro. Dentro il cilindro, una ricevuta.
+«Una cassa in piombo, contenente l’elenco dei trasferiti. Da Laen’dor alla fortezza presso la Fossa. Da lì, in deposito, alla biblioteca di Mythern.»
+{flag:ricevuta_rotta} La crepa ha attraversato il cilindro. Metà della data e tutte le firme sono briciole.
+{!flag:ricevuta_rotta} La data è quella della battaglia. L’ora è di sei ore prima.
+{!flag:ricevuta_rotta;present:myros} myros| Io c’ero. Eravamo schierati. Aspettavamo un nemico.
+{!flag:ricevuta_rotta;present:myros} myros| Quella battaglia non fu combattuta contro un esercito.
+- prendi: Prendere la ricevuta.
+  do item+:ricevuta;if:!flag:ricevuta_rotta?clue:giorno_battaglia
+  to C05_DISCESA
+- copia: Copiarla e lasciarla dov’era.
+  chi jhoren
+  do item+:ricevuta;if:!flag:ricevuta_rotta?clue:giorno_battaglia;set:ricevuta_copia;time:40
+  to C05_RICEVUTA_COPIA
+
+# C05_RICEVUTA_COPIA cam=supporti
+Jhoren copia anche le macchie. Poi rimette l’originale nel cilindro e il cilindro sotto la pietra.
+jhoren| Così, se un giorno qualcuno non ci crede, può salire a guardare.
+>C05_DISCESA
+
+# C05_DISCESA cam=gruppo
+Dalla finestra rotta si vede tutto il paese. Una bambina, giù, fa girare qualcosa sopra la testa.
+{item:frammento_bronzo;present:vala} Vala raccoglie una scheggia di bronzo con sopra mezza runa e se la chiude nel pugno.
+
+# C05_CAMPANILE_ESCI cam=gruppo
+La scala. Scendere è peggio che salire.
+- scendi: Scendere.
+  do goto:laendor@torre
+- via: Restare.
+  rep
+
+# C05_LASTRA_DOPO cam=supporti
+La pietra è solo una pietra.
+
+// --- commiato ---
+# C05_PARTENZA cam=panorama
+{!flag:tablet_fatto} La strada a nord va verso la Fossa. Dietro di voi la torre ha ancora qualcosa da dire.
+{flag:tablet_fatto} La strada a nord va verso la Fossa. Un giorno e mezzo, se resta dov’è.
+{flag:servo_sveglio} La campana nuova suona ancora. Le imposte di Laen’dor sono tutte chiuse.
+{present:aldren;done:C05_PORTA} Aldren si volta una volta sola. La porta, da qui, è solo verde.
+- baker: Lasciare al fornaio una copia della ricevuta, per Berrin.
+  if item:ricevuta;!flag:copia_berrin;!flag:berrin_perso;!flag:berrin_derubato_noto
+  do set:copia_berrin;time:40
+  to C05_PARTENZA_FORNO
+- rondine: Lasciare la rondine sul davanzale, sopra il nome.
+  if item:rondine
+  do item-:rondine;set:rondine_lasciata
+  to C05_PARTENZA_RONDINE
+- parti: Partire per la Fossa.
+  do quest:censimento=chiuso;goto:strada_fossa@inizio
+- via: Restare a Laen’dor ancora un poco.
+  rep
+
+# C05_PARTENZA_FORNO cam=panorama
+Il fornaio la infila nella madia, sotto la farina, senza leggerla. Vi chiede se quel Senn è mai tornato. Gli doveva dodici soldi.
+«Non per i soldi» dice.
+>C05_PARTENZA
+
+# C05_PARTENZA_RONDINE cam=panorama
+Con il becco verso la strada. La bambina vi vede e non dice niente. Alza il pollice, che è fasciato come quello di sua madre.
+>C05_PARTENZA

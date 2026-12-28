@@ -1,0 +1,522 @@
+// Capitolo XI · I nomi che restano
+# C11_DISCESA cam=gruppo
++chapter:11;quest:ultima=aperta;if:flag:settimane>=4?set:vaeron_primo
+La spirale. La stessa pietra, gli stessi gradini. Adesso ci sono fuliggine sui muri e impronte di stivali, tutte in discesa.
+{!flag:vaeron_primo} Le impronte sono fresche. Vaeron è davanti a voi di poco.
+{flag:vaeron_primo} Le impronte sono asciutte. Vaeron è qui da giorni.
+
+# C11_IMPRONTE cam=gruppo
+Gli stivali di dodici uomini. Più in basso sono otto. Più in basso ancora sono tre, e un paio di scarpe da ufficio.
+- conta: Guardare dove finiscono le altre.
+  do clue:impronte;time:15
+  to C11_IMPRONTE_SI
+- via: Scendere.
+  rep
+
+# C11_IMPRONTE_SI cam=gruppo
+Non sono cadute. Si fermano, si girano in tondo, si siedono. Accanto a una c’è un elmo, posato con cura, con dentro un mazzo di chiavi.
+
+# C11_NICCHIA cam=gruppo
+Un gradino largo, al riparo. Qui avete già riposato, la prima volta. C’è ancora la cera.
+- riposa: Fermarsi un’ora.
+  do rest:breve
+  to C11_NICCHIA_SI
+- via: Proseguire.
+  rep
+
+# C11_NICCHIA_SI cam=gruppo
+{present:jhoren} jhoren| La prima volta ho scritto: «nessuno di noi ha paura». L’ho cancellato stamattina.
+Riaprite la porta della sala con le mani calde.
+
+# C11_FONDO cam=gruppo
+La sala cava, in fondo alla spirale.
+- entra: Entrare.
+  do goto:sala_voci@sud
+  to C11_SALA
+- via: Un momento.
+  rep
+
+# C11_SALA cam=voci art=11-anello
++quest:ultima=sala;if:heart:corona?heart:vaeron;if:heart:sala_cuore?if:flag:vaeron_primo?set:cuore_preso11;if:heart:sala_cuore?if:flag:detto_dove?set:cuore_preso11;if:flag:cuore_preso11?heart:vaeron
+{flag:cuore_preso11;!flag:detto_dove} Al centro della sala non c’è niente. Sulla pietra, il segno di una cassa trascinata. Avevate lasciato qui il cuore. Qualcuno è arrivato prima.
+{flag:cuore_preso11;flag:detto_dove} Al centro della sala non c’è niente. Avevate detto a Vaeron dove fosse. Lui vi ha creduto.
+{heart:sala_cuore} Il cuore è dove lo avevate lasciato. Batte più in fretta, appena vi vede. O appena si sente visto.
+{heart:portato} La sala è la stessa. Il cuore, fra i panni, rallenta: riconosce il posto, o il posto riconosce lui.
+Attorno galleggiano pergamene. Migliaia. Da ognuna esce una voce molto bassa, e nessuna finisce la frase.
+
+# C11_LEGATO cam=legato11
+{status:aldren=prigioniero} Vicino al pozzo, legato con molto riguardo, c’è Aldren. Vaeron lo ha portato fin qui perché serviva qualcuno che tenesse una catena.
+{status:myros=prigioniero} Vicino al pozzo, legato con molto riguardo, c’è Myros. Vaeron lo ha portato fin qui perché serviva qualcuno che avesse visto.
+{status:vala=prigioniero} Vicino al pozzo, legata con molto riguardo, c’è Vala. Vaeron l’ha portata fin qui perché serviva qualcuno che sapesse leggere.
+{status:jhoren=prigioniero} Vicino al pozzo, legato con molto riguardo, c’è Jhoren. Vaeron lo ha portato fin qui perché serviva uno scriba.
+Accanto, una coperta e una brocca piena.
+- sciogli: Sciogliere i nodi.
+  do set:liberati11;time:10
+  to C11_LEGATO_SI
+- via: Non ancora.
+  rep
+
+# C11_LEGATO_SI cam=legato11
++if:status:aldren=prigioniero?libera:aldren;if:status:myros=prigioniero?libera:myros;if:status:vala=prigioniero?libera:vala;if:status:jhoren=prigioniero?libera:jhoren
+«Siete in ritardo.»
+Lo dice piano, e poi non riesce a dire altro per un po’.
+
+# C11_CUORE cam=cuore11
+Il cuore. Tre impulsi lunghi, uno breve.
+- aldren: Aldren lo prende, come la prima volta.
+  chi aldren
+  do heart:aldren
+  to C11_CUORE_SI
+- vala: Vala lo avvolge nella propria sciarpa.
+  chi vala
+  do heart:vala
+  to C11_CUORE_SI
+- myros: Myros lo raccoglie con tutt’e due le mani.
+  chi myros
+  do heart:myros
+  to C11_CUORE_SI
+- jhoren: Jhoren apre la gabbia.
+  chi jhoren
+  do heart:gabbia_jhoren
+  to C11_CUORE_SI
+- via: Non toccarlo ancora.
+  rep
+
+# C11_CUORE_SI cam=voci
+Non chiama nessuno. Non imita nessuno. Si lascia portare, e basta. È la cosa che fa più paura.
+
+# C11_PERGAMENE cam=voci
+~done:C11_PERGAMENE/ascolta>C11_PERGAMENE_DOPO
+Ne passa una alla vostra altezza. Dice: «…e allora mio fratello…». Poi ricomincia.
+- ascolta: Ascoltarne una fino in fondo.
+  do wit:pergamena;time:40
+  to C11_PERGAMENE_SI
+- strappa: Afferrarne quante più possibile.
+  do res:+1;set:pergamene_strappate
+  to C11_PERGAMENE_NO
+- via: Lasciarle passare.
+  rep
+
+# C11_PERGAMENE_SI cam=voci
+Dovete chiederle che cosa fece il fratello. Nessuno gliel’aveva mai chiesto. La pergamena si ferma, ci pensa.
+pergamena| …allora mio fratello disse: resto io. E io dissi: no, sei più giovane. E restai io. Volevo solo che si sapesse che me l’aveva chiesto.
+
+# C11_PERGAMENE_NO cam=voci
+In mano sono soltanto pelle. Le voci si spostano su altre, che adesso parlano in due.
+
+# C11_PERGAMENE_DOPO cam=voci
+Una di loro si è posata a terra e tace. Sembra dormire.
+
+# C11_POZZO cam=pozzo11
+Il pozzo. In fondo, molto in fondo, un filo di luce verde. Qualcosa, laggiù, sta provando dei volti.
+{heart:pozzo} E un battito. Avevate lasciato cadere il cuore. Non ha mai smesso di cadere.
+- cala: Calarsi a riprendere il cuore.
+  if heart:pozzo
+  chk leader atletica 15
+  adv item:corda :: avete una corda, e qualcuno che la tiene
+  ok heart:noi > C11_POZZO_SI
+  ko heart:noi;res:+1;set:pozzo_ferita > C11_POZZO_KO
+- patto: Chiederlo indietro.
+  if heart:pozzo
+  do heart:noi;res:+2;bagna:2
+  to C11_POZZO_PATTO
+- via: Allontanarsi dall’orlo.
+  rep
+
+# C11_POZZO_SI cam=pozzo11
+Mani. Decine. Sanno dire «casa», adesso, e la dicono bene. Vi lasciano prendere il cuore come si lascia la mano di uno che deve partire.
+
+# C11_POZZO_KO cam=pozzo11
+Lo prendete. Anche loro prendono qualcosa: per tutta la salita vi sentite più leggeri, e non è una buona notizia.
+
+# C11_POZZO_PATTO cam=pozzo11
+Il cuore risale da solo, su una colonna di mani. In cambio chiedono delle voci. Non si può contrattare quali.
+
+# C11_SOGLIA cam=gruppo
+Il corridoio a nord. Oltre, la luce della giada.
+- vai: Raggiungere il Ponte.
+  need !heart:sala_cuore ! Il cuore è ancora qui. Senza, al Ponte non c’è niente da rimettere a posto.
+  need !heart:pozzo ! Il cuore è ancora nel pozzo.
+  do goto:ponte_nomi@inizio
+  to C11_PONTE
+- via: Non ancora.
+  rep
+
+// --- il ponte ---
+# C11_PONTE cam=ponte11
++quest:ultima=ponte;if:quest:patto=rotto?set:catena_rotta
+{heart:vaeron} In mezzo al Ponte c’è una gabbia di ferro e piombo. Dentro, il cuore. Accanto, un uomo in grigio, con la veste strappata sui fianchi.
+{!heart:vaeron} In mezzo al Ponte c’è una cassa di piombo aperta, piena di tavolette. Accanto, un uomo in grigio, con la veste strappata sui fianchi. Guarda il fagotto che portate, e non voi.
+{!flag:portatore_caduto} Dietro di lui il Portatore è in ginocchio. La catena gli tiene la mano sulla giada.
+{flag:portatore_caduto} Dietro di lui c’è un’armatura vuota. La catena, dalla manica, va ancora a finire nella giada. Qualcosa la tira.
+vaeron| Ho scritto undicimila nomi. Li ho incisi, perché l’inchiostro non bastava. La macchina è già attiva. Non posso fermarla da solo.
+{flag:patto_vaeron} vaeron| Avevate messo una condizione: che poteste tornare. Vi ho aspettati. Non è stato gentile, da parte vostra, tardare.
+{flag:vaeron_ingannato} vaeron| Mi avevate detto che non esisteva più. L’ho cercato lo stesso. È così che ho imparato a leggervi.
+{flag:cuore_a_serev} vaeron| Serev me l’ha mandato con una lettera di scuse. Non era indirizzata a me.
+
+# C11_VAERON cam=vaeron11
+~flag:vaeron11_risolto>C11_VAERON_DOPO
+{!done:C11_VAERON} Lo strato scuro gli è salito dalle dita al sigillo. Non lo nasconde.
+{done:C11_VAERON} Vaeron tiene una mano sulla cassa.
+- tavolette: Leggere una delle sue tavolette, ad alta voce.
+  do clue:tavolette
+  to C11_VAERON_TAVOLETTE
+- eraine: «Di chi è il primo nome che avete scritto?»
+  need clue:tavolette ! Non avete ancora guardato che cosa ha scritto.
+  do clue:eraine
+  to C11_VAERON_ERAINE
+- confessa: Myros racconta la Fossa, senza aggiungere la parola «ordine».
+  chi myros
+  if !flag:myros_detto
+  do set:myros_detto;set:myros_intero;wit:myros_teleran
+  to C11_VAERON_MYROS
+- convinci: Chiedergli di aprire la cassa, e di testimoniare invece di custodire.
+  need (clue:tavolette|clue:eraine|flag:myros_detto|clue:serev_criteri) ! Non sapete ancora con chi state parlando. Sarebbe soltanto un ordine in più.
+  chk leader persuasione 18
+  adv (clue:eraine|flag:patto_vaeron|flag:myros_detto) :: qualcuno, qui, ha già detto una cosa vera
+  dis flag:corona_uccisi :: c’è una relazione che non è mai arrivata
+  ok set:vaeron11_risolto;set:vaeron_alleato;if:heart:vaeron?heart:noi > C11_VAERON_SI
+  ko set:vaeron_teso;res:+1 > C11_VAERON_ESITA
+- patto: Dargli quello che chiede: governerà lui ciò che resta.
+  do set:vaeron11_risolto;set:potere_ceduto;heart:vaeron
+  to C11_VAERON_CORONA
+- fermalo: Fermarlo.
+  do combat:vaeron
+- via: Fare un passo indietro.
+  rep
+
+# C11_VAERON_TAVOLETTE cam=vaeron11
+Nomi piccolissimi, in fila, come squame. Nome, luogo, data. Nome, luogo, data.
+{present:jhoren} jhoren| E dopo?
+vaeron| Dopo che cosa?
+{present:jhoren} jhoren| Che cosa faceva. Che cosa le piaceva. Con chi litigava.
+{!present:jhoren} «Che cosa facevano, queste persone?»
+Vaeron guarda la tavoletta come se fosse stata voltata.
+>C11_VAERON
+
+# C11_VAERON_ERAINE cam=vaeron11
+vaeron| Eraine. Mia sorella. Ho scritto il nome e l’anno.
+vaeron| Metteva la menta nell’acqua. Andava al mercato con una borsa troppo grande, perché, diceva, non si sa mai.
+vaeron| Questo non l’ho scritto. Non sapevo in quale colonna.
+>C11_VAERON
+
+# C11_VAERON_MYROS cam=vaeron11
+myros| Bussarono sei persone. Io avevo il chiavistello. Era sbagliato, lo sapevo, e l’ho fatto. La donna davanti aveva un bambino per mano e nell’altra mano una pentola.
+Il Portatore alza la testa.
+vaeron| Perché me lo dite?
+myros| Perché siete il primo che potrebbe scriverlo male.
+>C11_VAERON
+
+# C11_VAERON_ESITA cam=vaeron11
+vaeron| E se poi non mi credono? Se dicono che erano solo storie?
+Il Ponte scricchiola. La giada, sotto di voi, ha una crepa in più. Non c’è molto tempo per cambiargli idea.
+>C11_VAERON
+
+# C11_VAERON_SI cam=vaeron11
+Vaeron si sfila il sigillo. Viene via con un poco di pelle.
+vaeron| Eraine metteva la menta nell’acqua. Potete scriverlo voi? Io ho una brutta grafia, per queste cose.
+Apre la gabbia, la cassa, le mani, in quest’ordine.
++wit:vaeron
+
+# C11_VAERON_CORONA cam=vaeron11
+Vaeron prende il cuore. Non sorride.
+vaeron| Vi ringrazio. Farò in modo che nessuno debba più scegliere che cosa ricordare.
+{present:aldren} aldren| Era una promessa?
+vaeron| Era un programma.
+
+# C11_VAERON_DOPO cam=vaeron11
+{flag:vaeron_alleato} vaeron| Ditemi dove devo stare. Non sono abituato a chiederlo.
+{flag:potere_ceduto} Vaeron dispone le tavolette attorno alla cavità. Molto dritte.
+{flag:vaeron_vinto;!flag:ucciso_vaeron} Vaeron è seduto contro la cassa, con le mani legate da una cintura. Guarda.
+{flag:ucciso_vaeron} Un mantello grigio sopra una forma. Nella mano destra stringe ancora una tavoletta. È la prima. *Eraine.*
+
+# C11_VAERON_VINTO cam=vaeron11
++set:vaeron11_risolto;set:vaeron_vinto;if:heart:vaeron?heart:noi
+{flag:ucciso_vaeron} L’ultima formula gli resta in bocca. Le tavolette cadono tutte insieme e fanno un rumore di stoviglie.
+{!flag:ucciso_vaeron} Vaeron cade in ginocchio e tende i polsi, come chi conosce la procedura.
+{!flag:ucciso_vaeron} vaeron| Adesso dovete farlo voi. Io, almeno, avevo un piano.
+
+# C11_VAERON_PERSO cam=vaeron11
++set:vaeron11_risolto;set:vaeron_solo;heart:vaeron;res:+2
+Siete a terra, e siete vivi: gli servite come pubblico. Vaeron è solo davanti alla cavità.
+Legge la formula tutta intera, da solo, senza fermarsi ai trattini.
+Il cielo, sopra la montagna, si apre come un occhio che ha dormito abbastanza.
+>C11_CIELO
+
+# C11_PORTATORE cam=portatore11
+{!done:C11_PORTATORE;!flag:portatore_caduto} portatore| Mi avete chiamato, l’altra volta. Mi ricordo di essere stato chiamato.
+{!done:C11_PORTATORE;flag:portatore_caduto} L’armatura è vuota. Quando ci passate davanti, la catena si tende, come un cane che sente un passo.
+{done:C11_PORTATORE} La catena.
+- noi: «Eravate solo?»
+  if !flag:portatore_caduto
+  do clue:avevamo;wit:portatore
+  to C11_PORTATORE_NOI
+- libera: «Se la catena passasse a noi?»
+  if !flag:portatore_caduto
+  do set:portatore11_ok
+  to C11_PORTATORE_LIBERA
+- vuota: Guardare dentro l’elmo.
+  if flag:portatore_caduto
+  do clue:avevamo
+  to C11_PORTATORE_VUOTA
+- via: Lasciarlo.
+  rep
+
+# C11_PORTATORE_NOI cam=portatore11
+portatore| Avevamo un cavallo. Avevamo. Non so chi altro c’era, nella parola.
+portatore| Quello che restò con me non lasciò scritto niente. Per questo mi sono consumato anch’io.
+>C11_PORTATORE
+
+# C11_PORTATORE_LIBERA cam=portatore11
+portatore| Allora potrei alzarmi. Non mi ricordo come si fa. Mi aiutate?
+>C11_PORTATORE
+
+# C11_PORTATORE_VUOTA cam=portatore11
+Dentro, sul metallo, graffiato con un’unghia o con un chiodo: *eravamo in due*.
+>C11_PORTATORE
+
+// --- il rito ---
+# C11_CAVITA cam=cavita art=11-cuore-deposto
+~!flag:vaeron11_risolto>C11_CAVITA_PRIMA
+~flag:potere_ceduto>C11_CORONE
+~flag:rito_porta>C11_PORTA
+{!done:C11_CAVITA} La cavità nella giada, con i quattro segni. Uno per chi legge, uno per chi tiene, uno per chi racconta, uno per chi resta.
+{done:C11_CAVITA} Restano dei segni spenti.
+- leggere: Leggere il primo segno e inciderne la metà che manca.
+  if !flag:rito_letto
+  need (clue:formula|clue:quattro_testimoni|clue:doppio_vincolo) ! Nessuno di voi sa da che parte si comincia. Qui l’errore ha un’eco.
+  chk leader arcano 15
+  adv clue:formula :: avete la formula di Mythern, e sapete dove fermarvi
+  ok set:rito_letto;add:rito=1 > C11_RITO_LETTO
+  ko set:rito_letto;res:+1;bagna:1 > C11_RITO_LETTO_NO
+- improvvisa: Leggere quello che c’è, come viene.
+  if !flag:rito_letto;!clue:formula;!clue:quattro_testimoni;!clue:doppio_vincolo
+  do set:rito_letto;res:+2;bagna:2
+  to C11_RITO_LETTO_NO
+- tenere: Prendere la catena.
+  if !flag:rito_tenuto
+  chk leader atletica 15
+  adv (level:aldren>=6|flag:portatore11_ok|clue:mano_sorretta) :: non si tiene la catena tirando: si asseconda, e si aspetta
+  dis (flag:catena_rotta|flag:portatore_caduto) :: un anello, da qualche parte, manca
+  ok set:rito_tenuto;add:rito=1 > C11_RITO_TENUTO
+  ko set:rito_tenuto;res:+1;set:mano_bruciata > C11_RITO_TENUTO_NO
+- raccontare: Raccontare. Non il nome: le persone.
+  if !flag:rito_detto
+  need voci:>=1 ! Non è rimasta nessuna voce, nel diario, che non sia la vostra.
+  do set:rito_detto;if:voci:>=3?add:rito=1;if:voci:<3?res:+1
+  to C11_RITO_DETTO
+- tacere: Raccontare di voi stessi, perché non è rimasto nessun altro.
+  if !flag:rito_detto;voci:<1
+  do set:rito_detto;res:+1
+  to C11_RITO_SOLO
+- deporre: Deporre il cuore.
+  need flag:rito_letto ! Il primo segno è ancora spento.
+  need flag:rito_tenuto ! Nessuno tiene la catena.
+  need flag:rito_detto ! Nessuno ha ancora raccontato niente.
+  do set:rito_porta;heart:sala_cuore
+  to C11_DEPOSTO
+- spezza: Spezzare il cuore, qui, adesso.
+  do set:cuore_spezzato
+  to C11_SPEZZA
+- via: Aspettare.
+  rep
+
+# C11_CAVITA_PRIMA cam=cavita
+Vaeron si mette fra voi e la cavità. Non è un gesto di minaccia. È quello che fanno i padroni di casa.
+>C11_VAERON
+
+# C11_RITO_LETTO cam=cavita
+La voce si ferma al trattino. È difficile: la frase vuole finire. Restare zitti, per una volta, è la parte più rumorosa.
+{present:vala} vala| Non devo sapere tutto. Non devo sapere tutto.
+Il primo segno si accende, a metà.
+>C11_CAVITA
+
+# C11_RITO_LETTO_NO cam=cavita
+La frase finisce da sola. La giada si inclina. Da sotto sale una risata, un colpo di campana, il rumore di un chiavistello: a ciascuno il suo.
+{present:myros} myros| Guardatemi. Guardate me. Non lì.
+>C11_CAVITA
+
+# C11_RITO_TENUTO cam=cavita
+Il ferro tira. Non resistete: spostate un piede, poi l’altro, e quando la maglia ha finito di muoversi siete ancora lì, e siete voi a tenerla.
+{!flag:portatore_caduto} Il Portatore ritira la mano dalla giada. Se la guarda. La apre e la chiude.
+>C11_CAVITA
+
+# C11_RITO_TENUTO_NO cam=cavita
+La catena scatta di mezzo braccio, e se ne porta via la pelle. La tenete lo stesso. Quella che trema non è lei.
+>C11_CAVITA
+
+# C11_RITO_DETTO cam=cavita
+{wit:nomi_borgo} Quarantuno nomi di un villaggio sul fiume, e uno che ha preferito di no.
+{wit:rilevatrice} Una donna che misura le cose perché non le facciano paura.
+{wit:fornaia} La carta nelle scarpe.
+{wit:barcaioli} Una casa sparita di notte, e di giorno.
+{wit:dera} Un formaggio cattivo.
+{wit:senti} Undici uccelli.
+{wit:smarrita} Lo spigolo di una cucina.
+{wit:myros_teleran} Sei persone alla porta, e chi teneva il chiavistello.
+{wit:vaeron} La menta nell’acqua.
+{wit:pergamena} Un fratello che disse: resto io.
+{voci:<3} Poi vi fermate, perché sono finite. Il terzo segno si accende piano, e trema.
+{voci:>=3} Il terzo segno si accende come una finestra. Poi come una strada di finestre.
+>C11_CAVITA
+
+# C11_RITO_SOLO cam=cavita
+Raccontate le vostre storie. Sono vere. Ma le sapevate già tutti, e un filo che torna su sé stesso non regge un peso.
+>C11_CAVITA
+
+# C11_DEPOSTO cam=cavita
+Tre impulsi lunghi, uno breve. Il cuore resta sospeso, a un palmo dalla pietra, senza che nessuna catena lo tenga.
+{present:aldren} Aldren tiene ancora le mani a coppa.
+Accanto al quarto segno, nella giada, si vedono i margini di una porta. Oltre c’è una stanza bianca, un tavolo, una sedia.
+{flag:rito>=2} La luce è ferma.
+{flag:rito<2} La luce va e viene. Qualcosa, dal pozzo, sta salendo a vedere.
+>C11_PORTA
+
+# C11_PORTA cam=porta11 art=11-jhoren-scelta
+{!done:C11_PORTA} Il quarto segno chiede qualcuno. Non dice chi. Non dice quanti.
+{!done:C11_PORTA} C’è silenzio. È il silenzio di quando tutti stanno pensando la stessa cosa e nessuno vuole essere il primo.
+{done:C11_PORTA} La porta è ancora aperta.
+{!done:C11_PORTA;present:jhoren;(flag:frammento_reso|wit:dera|wit:senti|done:C08_GABBIA/chiedi)} jhoren| Posso restare io. Ho paura. Lo dico perché qualcuno lo scriva.
+{!done:C11_PORTA;present:jhoren;!flag:frammento_reso;!wit:dera;!wit:senti;!done:C08_GABBIA/chiedi} jhoren| So che cosa dice la profezia. Dice uno scriba. Non dice che lo scriba sia d’accordo. Io no.
+{!done:C11_PORTA;present:vala} vala| Potrei restare io. Non per la profezia. Perché so leggere la porta.
+{!done:C11_PORTA;present:myros;!flag:myros_intero} Myros fa un passo avanti. Ha la faccia di chi ha trovato il modo di non dover più raccontare niente a nessuno.
+{!done:C11_PORTA;present:aldren} aldren| Io sono già tornato una volta da un posto così.
+{!done:C11_PORTA;flag:vaeron_alleato} vaeron| Io, lì dentro, avrei finalmente un ufficio della misura giusta.
+- jhoren: Jhoren resta.
+  chi jhoren
+  if (flag:frammento_reso|wit:dera|wit:senti|done:C08_GABBIA/chiedi)
+  need party:>=2 ! Qualcuno deve uscire a raccontarlo.
+  do set:fine_testimone;set:resta_jhoren;status:jhoren=custode
+  to C11_RESTA_JHOREN
+- vala: Vala resta.
+  chi vala
+  need party:>=2 ! Qualcuno deve uscire a raccontarlo.
+  do set:fine_testimone;set:resta_vala;status:vala=custode
+  to C11_RESTA_VALA
+- aldren: Aldren resta.
+  chi aldren
+  need party:>=2 ! Qualcuno deve uscire a raccontarlo.
+  do set:fine_testimone;set:resta_aldren;status:aldren=custode
+  to C11_RESTA_ALDREN
+- myros: Myros resta.
+  chi myros
+  need flag:myros_intero ! Non così. Sta cercando un posto dove non lo trovi nessuno. Prima dovrebbe averlo raccontato tutto, a qualcuno che poteva odiarlo.
+  need party:>=2 ! Qualcuno deve uscire a raccontarlo.
+  do set:fine_testimone;set:resta_myros;status:myros=custode
+  to C11_RESTA_MYROS
+- vaeron: Lasciare che resti Vaeron.
+  if flag:vaeron_alleato
+  need clue:eraine ! Non sapete ancora chi sia. Non potreste scriverlo.
+  do set:fine_testimone;set:resta_vaeron
+  to C11_RESTA_VAERON
+- tutti: Non uno. Tutti, un poco ciascuno: anche quelli che non sono qui.
+  need voci:>=5 ! Servono almeno cinque voci che reggano. Ne avete troppo poche.
+  need copie:>=3 ! Le voci ci sono, ma esistono soltanto qui. Se il filo si spezza, si spezza una volta sola.
+  need clue:formula ! Senza la formula intera non sapreste come dividerla.
+  chk leader arcano 16
+  adv (clue:mano_sorretta|clue:cielo_sotto|clue:avevamo) :: una mano ne sostiene un’altra: lo avete visto disegnato
+  ok set:fine_molti > C11_MOLTI
+  ko set:tentato_molti;res:+1;bagna:2 > C11_MOLTI_NO
+- solo: Entrare, e non uscire. Fuori restano le copie, a dire chi eravate.
+  if !party:>=2
+  do set:fine_testimone;set:resta_solo
+  to C11_RESTA_SOLO
+- nessuno: Nessuno resta. Correre.
+  do set:porta_lasciata
+  to C11_NESSUNO
+
+# C11_RESTA_JHOREN cam=porta11
+vala| Non diceva che dovevi essere tu.
+jhoren| Lo so. Per questo va bene.
+{present:aldren} aldren| Ti ricorderemo.
+jhoren| Non chiamatemi per tenermi qui. Chiamatemi quando siete fuori.
+{!flag:portatore_caduto} portatore| Raccontate che fui un uomo.
+Posa la gabbia accanto al diario. Lo sportello è aperto.
+Sulla prima pagina bianca qualcuno scrive: *Jhoren. Lo abbiamo visto rimanere. Ha avuto paura. Ha scelto.*
+jhoren| Non chiudete il diario.
+>C11_USCITA
+
+# C11_RESTA_VALA cam=porta11
+vala| Se chiedono che cosa c’è oltre la porta, dite che non lo so. È la risposta più lunga che abbia mai dato.
+{present:jhoren} jhoren| Ti scriverò male.
+{present:jhoren} vala| Scrivimi con degli errori. Così poi torno a correggerli.
+Si toglie gli occhiali, li pulisce, se li rimette. Entra come si entra in una biblioteca.
+Sulla pagina: *Vala. L’abbiamo vista rimanere. Non sapeva tutto. Ha scelto.*
+>C11_USCITA
+
+# C11_RESTA_ALDREN cam=porta11
+aldren| A Laen’dor c’è una bambina con una rondine. Ditele che il filo va stretto due volte.
+{present:myros} Myros gli tiene l’avambraccio più a lungo di quanto serva a un saluto.
+Lascia la spada sulla soglia. Dentro, non gli servirebbe.
+Sulla pagina: *Aldren. Lo abbiamo visto rimanere. Era già tornato una volta. Ha scelto.*
+>C11_USCITA
+
+# C11_RESTA_MYROS cam=porta11
+myros| Non è per la Fossa. La Fossa resta fuori, con voi. Raccontatela a chi vi crede, e anche a chi non vi crede.
+myros| Resto perché so tenere una porta. Questa volta aperta.
+Batte tre colpi sullo stipite. Qualcuno, da dentro, ne batte uno.
+Sulla pagina: *Myros. Lo abbiamo visto rimanere. Non per essere perdonato. Ha scelto.*
+>C11_USCITA
+
+# C11_RESTA_VAERON cam=porta11
+vaeron| Eraine diceva: non si sa mai. Portava sempre una borsa troppo grande.
+Entra con la cassa vuota. Le tavolette le lascia a voi.
+{present:jhoren} jhoren| Come volete che vi scriva?
+vaeron| In una colonna qualunque.
+Sulla pagina: *Vaeron. Lo abbiamo visto rimanere. Aveva contato tutti tranne sé. Ha scelto.*
+>C11_USCITA
+
+# C11_RESTA_SOLO cam=porta11
+Il tavolo è di legno, con un’imperfezione dove le venature girano. La sedia è della misura giusta.
+Fuori, sotto una farina o dentro una rete, qualcuno legge una pagina e muove le labbra.
+Aprite il diario. Non lo chiudete.
++ending:testimone
+
+# C11_MOLTI cam=porta11
+Dividete la formula come si divide il pane quando non si sa quanti sono. Una sillaba a chi ha perso un marito, una a chi sa undici uccelli, una a chi ha detto di no.
+Non accade niente. Poi, a Mythern, una donna infila carta in una scarpa. Al villaggio sul fiume qualcuno dice un nome. Su un prato una donna gira un fianco, per non urtare.
+La porta non si chiude. Si riempie. Una finestra, poi un’altra, poi tante.
+{present:vala} vala| Non la regge nessuno. La reggono tutti.
+{flag:vaeron_alleato} vaeron| E se uno dimentica?
+{flag:vaeron_alleato;present:jhoren} jhoren| Uno dimentica sempre. Per questo sono tanti.
+>C11_USCITA
+
+# C11_MOLTI_NO cam=porta11
+La formula si divide, e uno dei pezzi non trova nessuno. Ricade. Tutta la giada suona, come un bicchiere.
+Non è chiuso. Ma adesso sapete che cosa pesa.
+>C11_PORTA
+
+# C11_NESSUNO cam=porta11
++set:fine_cielo;res:+2
+Correte. È umano. La porta, dietro, resta aperta: non c’è nessuno che la guardi.
+{!flag:portatore_caduto} Il Portatore riprende la catena. Nessuno glielo ha chiesto.
+>C11_CIELO
+
+# C11_SPEZZA cam=cavita
++set:fine_cielo;res:+4;bagna:3
+Lo colpite. Non sanguina. Per un momento c’è in tutto il mondo il silenzio di una sala dopo che è caduto un piatto.
+Poi ogni cosa che teneva, la lascia andare insieme.
+>C11_CIELO
+
+# C11_CORONE cam=cavita
++set:fine_corone
+Vaeron legge il primo segno e il secondo e il terzo. Al quarto si ferma. Vi guarda. Poi ci mette il sigillo.
+La cavità si chiude sul cuore come una cassaforte. È un buon lavoro. Non c’è una fessura.
+vaeron| Ecco. Adesso ha un padrone. Molti preferiscono così, credetemi. Ho le lettere.
+{!flag:portatore_caduto} Il Portatore non è stato consultato. La catena, ora, ha un lucchetto.
+>C11_USCITA
+
+# C11_CIELO cam=ponte11 art=10-onda
++set:fine_cielo
+Il Ponte si spezza dal centro. Correte sulla metà che resta. Sopra di voi la montagna non c’è più: c’è il cielo, e il cielo guarda in basso.
+Tutte le voci della sala finiscono le loro frasi, nello stesso momento. Non si capisce una parola.
+{present:myros} myros| Su! Contatevi!
+>C11_USCITA
+
+# C11_USCITA cam=gruppo
++quest:ultima=chiusa;if:flag:fine_testimone?res:-4;if:flag:fine_molti?res:-4;if:flag:fine_corone?res:-2;time:300
+{!flag:fine_cielo} Il Ponte si ritira. Salite. La spirale, a ogni giro, è un poco più corta.
+{!flag:fine_cielo;present:aldren} Aldren si tocca il fianco. Non batte niente che non sia suo.
+{flag:fine_cielo} Uscite dove prima c’era una parete. Adesso c’è un bordo.
++goto:fossa@crinale
+>C12_ALBA

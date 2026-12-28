@@ -1,0 +1,359 @@
+// Capitolo VIII · Il libro e la gabbia
+# C08_ARRIVO cam=ilenne
++chapter:8;quest:diario=aperta
+Una bottega bassa, due vasche per bagnare le pelli, un cortile. Odore di colla e di pioggia vecchia. Una donna anziana guarda prima le vostre mani, poi la carta, poi le facce.
+ilenne| Prima di raccontarmi la fine del mondo, asciugatevi. Quello che è bagnato non si legge.
+{present:vala} ilenne| Tu eri quella dell’edera. Il ripostiglio al terzo piano.
+{present:vala} vala| Ve ne ricordate?
+{present:vala} ilenne| Ti ho rilegato il primo libro. Avevi pagato in due rate, e la seconda erano prugne.
+{!present:vala} ilenne| Chiedevano di voi già ieri. Non so chi siate, quindi non ho dovuto mentire.
+{flag:censura} Guarda il permesso di Serev, lo volta, lo usa per asciugare il banco.
+{flag:sconfitti7} ilenne| Vi hanno tolto gli originali. Succede. È per questo che esisto.
+
+# C08_ILENNE cam=ilenne
+{done:C08_ILENNE} Ilenne cuce senza guardare l’ago. Guarda voi.
+- mappa: Mostrarle la mappa della sala inferiore.
+  if item:mappa_membranacea
+  do clue:mappa_due;time:30
+  to C08_MAPPA
+- consiglio: «Come si salva un libro che qualcuno vuole bruciare?»
+  do clue:molte_copie
+  to C08_CONSIGLIO
+- nomi: «Basta un elenco di nomi?»
+  do clue:scarpe
+  to C08_NOMI
+- tempo: «Quanto possiamo restare?»
+  to C08_TEMPO
+- via: Lasciarla cucire.
+  rep
+
+# C08_MAPPA cam=ilenne
+Ilenne passa il pollice sulla cucitura.
+ilenne| Due materie. Pergamena di vitello di qua. Di là, qualcosa che non è mai stato un vitello.
+ilenne| Chi l’ha fatta voleva che le due parti invecchiassero in modo diverso. Così, quando una mente, l’altra se ne accorge.
+Sulla parte che non è pergamena, le valli sono disegnate dal di sotto.
+>C08_ILENNE
+
+# C08_CONSIGLIO cam=ilenne
+ilenne| Fatene molte copie. Brutte, anche. In mani che non si conoscono.
+ilenne| Ma prima domandate a chi appartengono le parole. Un libro che nessuno può bruciare è una cosa buona. Un segreto che nessuno può più riprendersi, no.
+>C08_ILENNE
+
+# C08_NOMI cam=ilenne
+ilenne| Un nome non è l’intero racconto di un uomo. Mio marito si chiamava come altri sei, in questa strada. Era l’unico che scaldava le forbici prima di passarmele.
+>C08_ILENNE
+
+# C08_TEMPO cam=ilenne
+{flag:settimane<1} ilenne| Tre settimane, prima che qualcuno conti le candele. Forse quattro. Alla quarta, chi vi cerca avrà già fatto quello che voleva fare.
+{flag:settimane>=1;flag:settimane<3} ilenne| Ne è già passata qualcuna. Tre erano la mia stima, non una promessa.
+{flag:settimane>=3} ilenne| Siete ancora qui. Io ne sono contenta. Voi non dovreste esserlo.
+>C08_ILENNE
+
+# C08_GABBIA cam=gabbia8
+~done:C08_GABBIA/chiedi>C08_GABBIA_DOPO
+La gabbietta è sul banco, fra i pesi di piombo. Ilenne le ha oliato la cerniera senza chiedere.
+- chiedi: Chiedere a Jhoren che cosa c’era dentro.
+  if present:jhoren
+  do clue:gazza;rel:jhoren.aldren+1;rel:jhoren.vala+1
+  to C08_GABBIA_SI
+- scambia: Guardarla e basta.
+  if !present:jhoren
+  do time:5
+- via: Non toccarla.
+  rep
+
+# C08_GABBIA_SI cam=gabbia8
+jhoren| Una gazza. Aveva un’ala storta. L’ho tenuta finché non è guarita, e poi ancora un poco.
+jhoren| Un giorno ho aperto lo sportello. È rimasta un’ora sul bordo. Io facevo finta di scrivere.
+{present:aldren} aldren| È tornata?
+jhoren| No. È questo il punto. Curare una cosa non significa possederla. Mi ci sono voluti otto anni e un mostro, per dirlo ad alta voce.
+
+# C08_GABBIA_DOPO cam=gabbia8
+Lo sportello è aperto. Non cigola più.
+
+# C08_FORMULA cam=tavolo8
+~clue:formula>C08_FORMULA_DOPO
+{!done:C08_FORMULA} Due fogli affiancati, la lampada in mezzo. Quello che avete visto sull’ardesia va scritto due volte: una nel verso in cui si legge, una nel verso in cui si torna.
+- ricopia: Vala ricopia la formula alla rovescia.
+  need clue:quattro_testimoni ! Vi mancano i quattro segni. Non si ricopia ciò che non si è visto.
+  chk vala arcano 14
+  adv (clue:sette_cerchi|clue:lettura_inversa) :: sa a che cosa servono i pezzi che sta copiando
+  ok clue:formula;time:300 > C08_FORMULA_SI
+  ko clue:formula;set:formula_piega;time:600;add:settimane=1 > C08_FORMULA_PIEGA
+- insieme: Mettere insieme quello che ciascuno ha notato, una parola a testa.
+  need (clue:quattro_testimoni|clue:mano_sorretta|clue:quarto_segno) ! Nessuno di voi ha guardato la lastra abbastanza a lungo.
+  do clue:quattro_testimoni;clue:formula;time:900;add:settimane=1
+  to C08_FORMULA_INSIEME
+- studente: Mandare a chiamare lo studente delle maree.
+  if flag:studente_amico
+  do clue:quattro_testimoni;clue:formula;time:400
+  to C08_FORMULA_STUDENTE
+- via: Più tardi.
+  rep
+
+# C08_FORMULA_SI cam=tavolo8
+Alla fine della seconda pagina Vala posa la penna e si accorge che è mattina. Ilenne ha già piegato i fogli in modo che le due scritture combacino, dorso contro dorso.
+vala| Nessuno di noi la può leggere tutta. Si ferma sempre un attimo prima.
+ilenne| Allora è un libro fatto bene.
+
+# C08_FORMULA_PIEGA cam=tavolo8
+Ilenne prende i fogli, li alza contro la lampada, li posa.
+ilenne| Avete piegato la seconda nel verso sbagliato. Così, quando si arriva in fondo, si ricomincia. Non finisce mai.
+Li scuce. Li ricuce. Non dice quanto tempo ci vorrà, perché lo sapete.
+
+# C08_FORMULA_INSIEME cam=tavolo8
+Uno ricorda la mano vuota, un altro il trattino, un altro solo il freddo della pietra. Ilenne scrive senza correggere nessuno. Dopo molti giorni i pezzi si toccano.
+ilenne| È brutta. Ma ha più di un autore. In certi casi è l’unica garanzia.
+
+# C08_FORMULA_STUDENTE cam=studente8
+studente| Il quarto segno non è un segno. È una marea: c’è quando non la guardi. Ho riempito tre quaderni su questa cosa e il maestro mi ha chiesto il conto dei quaderni.
+Ne lascia uno a voi. Sulla prima pagina c’è il suo nome, scritto in grande, perché qualcuno lo veda.
+
+# C08_FORMULA_DOPO cam=tavolo8
+{flag:formula_piega} Due fogli, dorso contro dorso. Lungo la piega c’è una fila di buchi in più.
+{!flag:formula_piega} Due fogli, dorso contro dorso. Nessuno, qui, li ha letti tutti e due.
+
+# C08_FORNAIA cam=fornaia
+~wit:fornaia>C08_FORNAIA_DOPO
+Una donna con le mani bianche di farina tiene al petto un paio di scarpe da uomo.
+fornaia| Dicono che scrivete i nomi. Il suo non lo trovo più. L’ho cercato anche per terra.
+- scarpe: «Allora parlateci delle scarpe.»
+  do wit:fornaia;time:40
+  to C08_FORNAIA_SI
+- nome: Proporre un nome, a caso, per aiutarla.
+  chk leader intuizione 14
+  dis const:true :: si aiuta così chi vuole sentirsi rispondere, non chi vuole ricordare
+  ok wit:fornaia;time:60 > C08_FORNAIA_SI
+  ko susp:civili+1;set:fornaia_ferita > C08_FORNAIA_NO
+- via: Non adesso.
+  rep
+
+# C08_FORNAIA_SI cam=fornaia
+fornaia| Allora scrivete almeno delle scarpe. Ci metteva la carta davanti, perché erano di suo fratello. Diceva: così arrivo sempre un poco prima.
+Mentre parla, la mano destra si muove da sola, e infila carta in una punta.
+{present:jhoren} Jhoren scrive della carta.
+
+# C08_FORNAIA_NO cam=fornaia
+fornaia| Sì. Sì, forse era quello.
+Se ne va ripetendolo. È un nome qualunque. Da domani sarà il suo.
+
+# C08_FORNAIA_DOPO cam=fornaia
+Le scarpe sono in vetrina, fra due pani. Qualcuno ha cambiato la carta.
+
+# C08_BARCAIOLI cam=barcaioli
+~wit:barcaioli>C08_BARCAIOLI_DOPO
+Due barcaioli seduti sullo stesso scalino, girati da parti opposte.
+barcaiolo| La casa sull’isola è sparita di notte. L’ho sentita: un rumore come quando togli il tappo.
+barcaiola| È sparita di giorno. L’ho vista. Non ha fatto nessun rumore. Lui dorme, di giorno.
+- due: Scriverle tutte e due, una accanto all’altra.
+  do wit:barcaioli;clue:due_versioni;time:40
+  to C08_BARCAIOLI_SI
+- una: Decidere quale sia vera, e scrivere quella.
+  do set:barcaioli_scelti;clue:due_versioni;time:20;susp:civili+1
+  to C08_BARCAIOLI_NO
+- via: Lasciarli litigare.
+  rep
+
+# C08_BARCAIOLI_SI cam=barcaioli
+barcaiola| E chi leggerà, a chi crede?
+Le due colonne restano lì, con in mezzo uno spazio bianco largo quanto uno scalino.
+{present:jhoren} jhoren| Alla casa. Su quella siete d’accordo.
+
+# C08_BARCAIOLI_NO cam=barcaioli
+Scrivete la più probabile. L’altro si alza, saluta, e va a remare da solo. Forse era quello che aveva ragione. Non lo saprà nessuno: è questo che avete scritto.
+
+# C08_BARCAIOLI_DOPO cam=barcaioli
+Sono ancora lì. Adesso guardano dalla stessa parte.
+
+# C08_CAPPELLANO cam=cappellano
+~done:C08_CAPPELLANO/chiedi>C08_CAPPELLANO_DOPO
+Un cappellano del porto rammenda una rete. Non ha l’aria di averne bisogno.
+- chiedi: Chiedergli di custodire una copia.
+  do clue:niente_promesse;set:cappellano
+  to C08_CAPPELLANO_NO
+- via: Passare oltre.
+  rep
+
+# C08_CAPPELLANO_NO cam=cappellano
+cappellano| Vi dico quello che dico a chi parte. Non prometto. Se vengono a cercarla e ho paura, può darsi che la dia.
+cappellano| Però nel frattempo l’avrò letta. Quella parte non gliela posso dare indietro.
+{present:myros} Myros lo ringrazia più a lungo del necessario.
+
+# C08_CAPPELLANO_DOPO cam=cappellano
+La rete ha sempre un buco. Forse gli serve.
+
+// --- addestramento ---
+# C08_CORTILE cam=cortile8 art=08-addestramento
+{!done:C08_CORTILE} Il cortile è lungo dodici passi. C’è una corda fra due travi, una fila di sacchi di scarti di carta, un gradino consumato.
+{!done:C08_CORTILE} Potreste ripartire domani. O potreste imparare una cosa ciascuno. Le settimane costano: chi vi cerca non si sta riposando.
+{flag:settimane>=1} Settimane passate a Mythern: si contano dalle candele di Ilenne. Sono già tante da farci caso.
+{flag:settimane>=3} Dal lago arriva odore di fumo. Se restate ancora, qualcun altro arriverà all’Anello prima di voi.
+- sacchi: Aldren porta i sacchi sulla corda, finché smette di volerli tenere fermi.
+  if !level:aldren>=6
+  chi aldren
+  cost Una settimana
+  do add:settimane=1;time:9000;level:aldren=6;if:present:myros?level:myros=6;if:present:myros?rel:aldren.myros+1;rest:lungo
+  to C08_CORTILE_SACCHI
+- preghiera: Myros riscrive la propria preghiera.
+  if !level:myros>=6
+  chi myros
+  cost Una settimana
+  do add:settimane=1;time:9000;level:myros=6;set:preghiera_nuova;rest:lungo
+  to C08_CORTILE_PREGHIERA
+- presagi: Vala studia i presagi invece di subirli.
+  if !level:vala>=6
+  chi vala
+  cost Una settimana
+  do add:settimane=1;time:9000;level:vala=6;rest:lungo
+  to C08_CORTILE_PRESAGI
+- cartoncini: Vala insegna a Jhoren dove si spezza un incantesimo.
+  if present:vala;!flag:sa_controincantesimo
+  chi jhoren
+  cost Una settimana
+  do add:settimane=1;time:9000;level:jhoren=6;set:sa_controincantesimo;rel:jhoren.vala+1;rest:lungo
+  to C08_CORTILE_CARTONCINI
+- benedizione: Myros insegna a Jhoren a benedire senza comandare.
+  if present:myros;!flag:sa_benedizione
+  chi jhoren
+  cost Una settimana
+  do add:settimane=1;time:9000;level:jhoren=6;set:sa_benedizione;rel:jhoren.myros+1;rest:lungo
+  to C08_CORTILE_BENEDIZIONE
+- solo: Jhoren si esercita da solo, a memoria.
+  if !level:jhoren>=6;!present:vala;!present:myros
+  chi jhoren
+  cost Una settimana
+  do add:settimane=1;time:9000;level:jhoren=6;rest:lungo
+  to C08_CORTILE_SOLO
+- via: Rientrare.
+  rep
+
+# C08_CORTILE_SACCHI cam=cortile8
+Il primo giorno Aldren cade perché tira. Il terzo cade perché resiste. Il sesto asseconda il peso, sposta un piede, e non cade.
+{present:myros} myros| Vi ricordate quando era l’unica cosa che sapevamo fare? Reggere?
+{present:myros} aldren| Io so ancora fare solo quella. Ma adesso so quando lasciare.
+{!present:myros} Ilenne conta i passi dalla finestra. Non applaude. Mette un sacco in più.
+>C08_CORTILE
+
+# C08_CORTILE_PREGHIERA cam=cortile8
+myros| Sia ferma la mano che trattiene chi cade. Sia salda la voce che non costringe chi trema.
+Un nipote di Ilenne, nascosto da una settimana nella stiva di una chiatta, sente la voce di Myros e viene fuori da solo. Nessuno lo ha chiamato.
+>C08_CORTILE
+
+# C08_CORTILE_PRESAGI cam=cortile8
+Vala lascia cadere una tazza e si ferma a guardarla un momento prima che tocchi terra. Poi la prende.
+vala| Non è vedere di più. È smettere di guardare dove non serve.
+>C08_CORTILE
+
+# C08_CORTILE_CARTONCINI cam=cortile8
+Tre cartoncini su un tavolo. Vala pronuncia una formula lentissima, e Jhoren deve posare il dito nel punto in cui si spezzerebbe.
+Per sei giorni posa il dito dopo. Il settimo, prima.
+jhoren| Qui.
+vala| Qui. Adesso sai interrompere anche me. Usalo poco.
+>C08_CORTILE
+
+# C08_CORTILE_BENEDIZIONE cam=cortile8
+myros| Non chiedi che facciano quello che vuoi. Chiedi che riescano in quello che stanno facendo.
+jhoren| È la preghiera più corta che abbia mai sentito.
+myros| Ho tolto tutti i verbi in cui comandavo.
+>C08_CORTILE
+
+# C08_CORTILE_SOLO cam=cortile8
+Jhoren canta a un cortile vuoto. Dopo qualche giorno, da una finestra, qualcuno risponde con la seconda voce. Non si affaccia mai.
+>C08_CORTILE
+
+// --- le copie ---
+# C08_COPIE cam=copie8 art=08-copie
+~(flag:copie_distribuite|flag:archivio_unico)>C08_COPIE_DOPO
+Il diario è aperto sul tavolo grande. Ilenne ha preparato la carta, l’ago, la colla. Aspetta che diciate voi quante volte.
+- molte: Chiedere il permesso a chi ha parlato, e affidare le copie a mani diverse.
+  need voci:>=1 ! Non avete ancora nessuna voce da affidare a qualcuno.
+  do set:copie_distribuite;copytutte:1;fac:civili+2;susp:corona+1;time:1500
+  to C08_COPIE_MOLTE
+- tutto: Cucire ogni cosa in un volume solo, e tenerlo con voi.
+  need voci:>=1 ! Non c’è ancora niente da cucire.
+  do set:archivio_unico;item+:volume_unico;time:300
+  to C08_COPIE_UNA
+- via: Decidere più tardi.
+  rep
+
+# C08_COPIE_MOLTE cam=copie8
+Ci vogliono giorni, perché ogni volta bisogna domandare. Qualcuno dice sì. Qualcuno dice sì, ma non il nome. Qualcuno chiede di rileggere e toglie una riga.
+Una copia va sotto la farina. Una in una rete. Una nella cassetta delle elemosine, che è il posto meno aperto della città.
+{present:jhoren} jhoren| Non so più dove siano tutte.
+ilenne| Era quello lo scopo.
+
+# C08_COPIE_UNA cam=copie8
+Ilenne cuce senza commentare. Il volume è bello, pesante, completo. Lo si può tenere sotto il braccio.
+ilenne| Non fatelo cadere nell’acqua.
+
+# C08_COPIE_DOPO cam=copie8
+{flag:copie_distribuite} Sul tavolo restano ritagli. Le copie sono uscite, una alla volta, sotto le giacche di altri.
+{flag:archivio_unico} Lo spazio lasciato dal volume, sul tavolo, è più pulito del resto.
+
+// --- partenza ---
+# C08_USCITA cam=gruppo
+La porta della bottega dà sul canale. Al di là, la strada delle valli.
+- parti: Partire.
+  to C08_MESSAGGERO
+- via: Restare ancora.
+  rep
+
+# C08_MESSAGGERO cam=messaggero
+~flag:messaggero_risolto>C08_PARTENZA
+Un uomo con una borsa dal bordo rosso è già sulla soglia. Ha l’espressione di chi ha bussato, ma non ha aspettato.
+messaggero| Le copie private di testimonianze vanno registrate. Titolo, custode, luogo. È gratuito.
+{flag:nomi_in_lista} Consulta un foglio. Vi guarda. Riconsulta il foglio.
+- registra: Dichiararle, come chiede.
+  if flag:copie_distribuite
+  do set:messaggero_risolto;set:copie_registrate;susp:corona-1;fac:corona+1
+  to C08_MESSAGGERO_SI
+- una: Dargliene una da portare via, e fargliela leggere davanti a voi.
+  if voci:>=1
+  chk leader persuasione 13
+  adv clue:molte_copie :: una copia in più è comunque una copia in più
+  ok set:messaggero_risolto;set:messaggero_legge;fac:corona+1 > C08_MESSAGGERO_LEGGE
+  ko set:messaggero_risolto;susp:corona+1 > C08_MESSAGGERO_FOGLIO
+- mente: «Qui si riparano ricettari.»
+  chk leader inganno 13
+  adv flag:cappellano :: il cappellano, dal ponte, conferma con aria santa
+  ok set:messaggero_risolto > C08_MESSAGGERO_RICETTE
+  ko set:messaggero_risolto;susp:corona+2 > C08_MESSAGGERO_FOGLIO
+- porta: Chiudergli la porta in faccia.
+  do set:messaggero_risolto;susp:corona+1
+  to C08_MESSAGGERO_FOGLIO
+
+# C08_MESSAGGERO_SI cam=messaggero
+Scrive tutto, con cura. La farina, la rete, le elemosine. Ringrazia.
+ilenne| Adesso le copie sono molte, e il posto dove trovarle è uno solo.
+>C08_PARTENZA
+
+# C08_MESSAGGERO_LEGGE cam=messaggero
+Legge in piedi, muovendo le labbra. A metà si siede.
+messaggero| Io conosco questa donna. Mi teneva il pane da parte.
+Infila il foglio nella giacca, non nella borsa.
+>C08_PARTENZA
+
+# C08_MESSAGGERO_RICETTE cam=messaggero
+messaggero| Ricettari.
+ilenne| Ne volete uno? Zuppa di cardi.
+Se ne va con la zuppa di cardi.
+>C08_PARTENZA
+
+# C08_MESSAGGERO_FOGLIO cam=messaggero
+Scrive qualcosa sul modulo, lo piega, lo appende al battente. *Visitato.* Tornerà, e non da solo.
+>C08_PARTENZA
+
+# C08_PARTENZA cam=ilenne
++quest:diario=chiusa;if:flag:settimane>=4?set:vaeron_primo;rest:lungo
+{flag:settimane>=1} Oltre il lago c’è una linea di fumo. Non viene da un camino. Le due corone hanno smesso di scriversi.
+{!flag:settimane>=1} Ripartite dopo una notte. Ilenne non insiste. Mette del pane in un vecchio frontespizio.
+{flag:settimane>=4} Sulla strada delle valli, da tre giorni, passano carri coperti con un solo stemma. Vanno all’Anello. Vanno più in fretta di voi.
+Ilenne incolla sulla copertina una striscia di carta, e ci scrive i vostri nomi.
+{present:aldren;present:myros;present:vala;present:jhoren} Aldren. Myros. Vala. Jhoren.
+{!present:aldren} Accanto a quello di Aldren lascia uno spazio, largo quanto un dito.
+{!present:myros} Accanto a quello di Myros lascia uno spazio, largo quanto un dito.
+{!present:vala} Accanto a quello di Vala lascia uno spazio, largo quanto un dito.
+{!present:jhoren} Accanto a quello di Jhoren lascia uno spazio, largo quanto un dito.
+ilenne| Tornate, e venite a correggerlo da voi.
++goto:pianura@strada
+>C09_ARRIVO

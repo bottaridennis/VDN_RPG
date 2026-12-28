@@ -1,0 +1,211 @@
+{
+ "id": "sala_ardesia",
+ "name": "La sala dell’ardesia",
+ "subtitle": "Sotto la biblioteca",
+ "chapter": 7,
+ "music": "capitolo-07",
+ "ambience": [
+  "profondo"
+ ],
+ "theme": "ardesia",
+ "intro": "C07_ARDESIA",
+ "grid": [
+  "################################",
+  "################################",
+  "################################",
+  "################################",
+  "################################",
+  "####ttttt..tttttttt..tb.tttt####",
+  "####t.tttt.ttttt...tttbttttt####",
+  "####t.tttt.tttt....tttbttttt####",
+  "####.ttt..ttttttttttttb...tt####",
+  "####ttttttttttttttttttbtt.tt####",
+  "####t...ttttttt.ttttttbttttt####",
+  "####t..tttttttttttttttsttttt####",
+  "####t..tttttttttttttttsttttt####",
+  "####tttttttt...tttttttsttttt####",
+  "####tttttttt...tttttttbttttt####",
+  "####tttt..ttttttt.tt..b..ttt####",
+  "####ttttttttttttt.ttttb..ttt####",
+  "####t.ttttttttttt.ttttb..ttt####",
+  "####ttttttttt.ttt.ttttbttttt####",
+  "####ttttttttt.ttttttttbttttt####",
+  "#############.tttt##############",
+  "#############ttttt##############",
+  "#############tt.tt##############",
+  "#############tt...##############",
+  "#############tt.tt##############",
+  "################################"
+ ],
+ "elev": [
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000"
+ ],
+ "spawns": {
+  "scala": { "x": 15, "z": 23, "rot": 3.14 }
+ },
+ "entities": [
+  { "id": "lastra7", "kind": "oggetto", "x": 13, "z": 13, "label": "La lastra d’ardesia", "node": "C07_LASTRA", "r": 2 },
+  { "id": "mappa7", "kind": "oggetto", "x": 21, "z": 12, "label": "Oltre la seconda grata", "node": "C07_MAPPA", "r": 1.9 },
+  {
+   "id": "serev_arriva",
+   "kind": "innesco",
+   "x": 15,
+   "z": 19,
+   "r": 3.2,
+   "node": "C07_SEREV_ARRIVA",
+   "once": true,
+   "if": [
+    "!flag:serev_finito",
+    {
+     "any": [
+      "done:C07_LASTRA",
+      "done:C07_MAPPA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serev",
+   "kind": "npc",
+   "model": "serev",
+   "x": 15,
+   "z": 22,
+   "node": "C07_SEREV",
+   "rot": 3.14,
+   "label": "Il maestro Serev",
+   "if": [
+    "done:C07_SEREV_ARRIVA",
+    "!flag:serev_finito"
+   ],
+   "r": 2.2
+  },
+  {
+   "id": "aster",
+   "kind": "npc",
+   "model": "aster",
+   "x": 17,
+   "z": 21,
+   "node": "C07_SEREV",
+   "rot": 3,
+   "label": "La guardia",
+   "if": [
+    "done:C07_SEREV_ARRIVA",
+    "!flag:serev_finito",
+    "!flag:aster_via",
+    "!flag:aster_convinta"
+   ]
+  },
+  {
+   "id": "scala_su",
+   "kind": "uscita",
+   "x": 15,
+   "z": 24,
+   "label": "Risalire",
+   "node": "C07_ARDESIA_ESCI",
+   "r": 1.2,
+   "if": [
+    "!done:C07_SEREV_ARRIVA"
+   ]
+  }
+ ],
+ "props": [
+  { "m": "lastra_ardesia", "x": 13, "z": 11, "s": 1, "r": 0, "solid": 1.6 },
+  {
+   "m": "grata",
+   "x": 22,
+   "z": 12,
+   "s": 1,
+   "r": 1.57,
+   "if": [
+    "!flag:grata7"
+   ]
+  },
+  {
+   "m": "pozza",
+   "x": 22,
+   "z": 11,
+   "s": 0.3,
+   "r": 0,
+   "solid": 0.5,
+   "if": [
+    "!flag:grata7"
+   ]
+  },
+  {
+   "m": "pozza",
+   "x": 22,
+   "z": 12,
+   "s": 0.3,
+   "r": 0,
+   "solid": 0.5,
+   "if": [
+    "!flag:grata7"
+   ]
+  },
+  {
+   "m": "pozza",
+   "x": 22,
+   "z": 13,
+   "s": 0.3,
+   "r": 0,
+   "solid": 0.5,
+   "if": [
+    "!flag:grata7"
+   ]
+  },
+  { "m": "scrivania", "x": 25.4, "z": 12, "s": 1, "r": 1.57, "solid": 0.8 },
+  {
+   "m": "mappa_tavolo",
+   "x": 25.4,
+   "z": 12,
+   "s": 1,
+   "r": 1.57,
+   "y": 0.8,
+   "if": [
+    "!item:mappa_membranacea"
+   ]
+  },
+  { "m": "scaffale", "x": 25, "z": 6, "s": 1, "r": 0, "solid": 0.5, "v": 3 },
+  { "m": "scaffale", "x": 25, "z": 18.6, "s": 1, "r": 3.14, "solid": 0.5, "v": 4 },
+  { "m": "sedia", "x": 17.4, "z": 9, "s": 1, "r": 0.4 },
+  { "m": "candelabro", "x": 8, "z": 9, "s": 1, "r": 0, "solid": 0.4 },
+  { "m": "candelabro", "x": 18.6, "z": 16, "s": 1, "r": 0, "solid": 0.4 },
+  { "m": "scaffale", "x": 5, "z": 8, "s": 1, "r": 1.57, "solid": 0.5, "v": 1 },
+  { "m": "scaffale", "x": 5, "z": 16, "s": 1, "r": 1.57, "solid": 0.5, "v": 6 },
+  { "m": "pozza", "x": 9, "z": 17, "s": 1, "r": 0 },
+  { "m": "torcia_muro", "x": 10, "z": 4.4, "s": 1, "r": 0 },
+  { "m": "torcia_muro", "x": 18, "z": 4.4, "s": 1, "r": 0 }
+ ],
+ "lights": [
+  { "x": 13, "z": 11, "y": 3, "color": "#8fb4d8", "int": 12, "dist": 9, "flicker": false },
+  { "x": 8, "z": 9.4, "y": 2, "color": "#ffb060", "int": 9, "dist": 8, "flicker": true },
+  { "x": 18.6, "z": 15.6, "y": 2, "color": "#ffb060", "int": 9, "dist": 8, "flicker": true },
+  { "x": 25, "z": 12, "y": 2, "color": "#ffc070", "int": 8, "dist": 7, "flicker": true },
+  { "x": 15, "z": 22, "y": 2.4, "color": "#9fc0c8", "int": 5, "dist": 6, "flicker": false }
+ ]
+}

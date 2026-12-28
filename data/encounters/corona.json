@@ -1,0 +1,3 @@
+{"id":"corona","name":"Quelli che contano le pietre","map":"sala_cuore","objective":"Impedisci che portino via il cuore","objectiveText":"Sono persone. In mischia i colpi sono non letali, se non scegli altrimenti. Se due di loro cadono, l’ultimo si arrende.",
+"enemies":[{"def":"rilevatrice","x":17,"z":11},{"def":"guardia_corona","x":14,"z":12},{"def":"guardia_corona","x":14,"z":18}],"party":[{"x":9,"z":13},{"x":8,"z":15},{"x":7,"z":12},{"x":7,"z":14}],
+"goal":{"type":"sconfiggi"},"retreat":{"label":"Ritirarsi nel cunicolo","next":"C03_AGENTI_RITIRATA"},"onWin":"C03_AGENTI_VINTI","onLose":"C03_AGENTI_PERSI","onSurrender":"C03_AGENTI_RESA"}
