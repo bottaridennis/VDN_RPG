@@ -13,7 +13,7 @@
     "test": "vitest run",
     "grafo": "vite-node tools/graph.ts",
     "preview": "vite preview",
-    "build": "tsc --noEmit && vite-node tools/validate.ts && vite build",
+    "build": "tsc --noEmit && vite-node tools/validate.ts && vite build && node tools/pagine.mjs",
     "e2e": "node tests/e2e/run.mjs",
     "pc": "npm run build && node tools/package-pc.mjs"
   },

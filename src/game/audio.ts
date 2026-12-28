@@ -1,4 +1,5 @@
 /** Musica originale del romanzo (file) + effetti e ambienti sintetizzati sul momento. */
+import { ASSETS } from '../ui/dom';
 export interface Volumes { master: number; music: number; sfx: number; voice: number }
 const TRACKS: Record<string, string> = { 'tema-principale': 'tema-principale.mp3', 'capitolo-01': 'capitolo-01.mp3', 'capitolo-02': 'capitolo-02.mp3', 'capitolo-03': 'capitolo-03.mp3', 'capitolo-04': 'capitolo-04.mp3', 'capitolo-05': 'capitolo-05.mp3', 'capitolo-06': 'capitolo-06.mp3', 'capitolo-07': 'capitolo-07.mp3', 'capitolo-08': 'capitolo-08.mp3', 'capitolo-09': 'capitolo-09.mp3', 'capitolo-10': 'capitolo-10.mp3', 'capitolo-11': 'capitolo-11.mp3', 'capitolo-12': 'capitolo-12.mp3' };
 export class Sound {
@@ -10,7 +11,7 @@ export class Sound {
   set(v: Volumes) { this.v = v; this.tick(); }
   music(id: string) {
     this.track = id; if (!TRACKS[id]) return; for (const [k, t] of this.els) t.to = k === id ? 1 : 0;
-    if (!this.els.has(id)) { const el = new Audio(`./assets/music/${TRACKS[id]}`); el.loop = true; el.volume = 0; el.preload = 'auto'; this.els.set(id, { el, k: 0, to: 1 }); }
+    if (!this.els.has(id)) { const el = new Audio(`${ASSETS}/music/${TRACKS[id]}`); el.loop = true; el.volume = 0; el.preload = 'auto'; this.els.set(id, { el, k: 0, to: 1 }); }
     const t = this.els.get(id)!; if (t.el.paused) void t.el.play().catch(() => {});
   }
   private tick() { const now = performance.now(), dt = Math.min(0.3, (now - this.last) / 1000); this.last = now; for (const t of this.els.values()) { t.k += Math.sign(t.to - t.k) * Math.min(Math.abs(t.to - t.k), dt / 2.4); t.el.volume = Math.max(0, Math.min(1, t.k * this.v.music * this.v.master * this.duck)); if (t.k <= 0 && t.to === 0 && !t.el.paused) t.el.pause(); } if (this.out) this.out.gain.value = this.v.sfx * this.v.master; }

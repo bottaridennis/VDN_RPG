@@ -22,7 +22,7 @@ La storia si gioca dal primo passo ai titoli. Il romanzo ha dodici capitoli: dop
 
 - `npm test`: 66 prove. Fra queste, un percorso per ciascuno dei quattro finali e per ciascuna persona che può restare; il Cuore già in mano a Vaeron; la catena spezzata senza testimoni; l'accordo con Ruel e Vaeron senza scontri; ogni personaggio assente in tutti i nodi dal VII in poi; stesso seme e stesse scelte, stessi tiri.
 - `tools/campione.ts`: 246 partite casuali dal capitolo I a un finale, nessun blocco. Il caso raggiunge cinque finali su sei; il sesto chiede preparazione ed è coperto da un percorso dedicato.
-- `npm run e2e`: 17 scenari nella build, fra cui una partita unica dal primo passo ai titoli.
+- `npm run e2e`: 18 scenari nella build, fra cui una partita unica dal primo passo ai titoli e l'apertura come su GitHub Pages.
 - App Linux avviata e provata. App Windows costruita con lo stesso contenuto ma **mai eseguita su Windows**.
 - Controller provato con un dispositivo simulato, non con uno fisico.
 - Grafica: 16 inquadrature uguali prima e dopo, 37 mappe aperte tre volte in Alta e in Bassa senza errori né crescita della memoria, sette scontri guardati. Provata **solo con rendering software**: la fluidità su schede reali, compresi i 60 FPS, è da misurare.
