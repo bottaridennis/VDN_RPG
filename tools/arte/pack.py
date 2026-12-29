@@ -16,4 +16,4 @@ def pack(name, items, extra=None, dst=None):
         if 'P' in m: a = m['P'].min(0); b = np.maximum(m['P'].max(0) - a, 1e-6); head[k] |= dict(o=put(np.round((m['P'] - a) / b * 65535).astype('<u2')), ol=[round(float(x), 4) for x in a], os=[round(float(x), 4) for x in b])
         if 'S' in m: head[k] |= dict(y=put(np.round(np.clip(m['S'], 0, 1) * 255).astype('u1')))
     h = json.dumps(dict(m=head, x=extra or {}), separators=(',', ':')).encode(); h += b' ' * (-(len(h) + 4) % 4); f = Path(dst) if dst else DST / f'{name}.bin'; f.parent.mkdir(parents=True, exist_ok=True)
-    raw = len(h).to_bytes(4, 'little') + h + b''.join(buf); f.write_bytes(gzip.compress(raw, 9)); print(name, len(items), 'reti', len(raw) // 1024, 'KB ->', f.stat().st_size // 1024, 'KB')
+    raw = len(h).to_bytes(4, 'little') + h + b''.join(buf); f.write_bytes(gzip.compress(raw, 9, mtime=0)); print(name, len(items), 'reti', len(raw) // 1024, 'KB ->', f.stat().st_size // 1024, 'KB')

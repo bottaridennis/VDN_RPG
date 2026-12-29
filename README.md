@@ -2,13 +2,13 @@
 
 GDR a diramazioni dal romanzo di Dennis Bottari. La storia si gioca per intero: **dodici capitoli e un epilogo**, con più finali. Che cosa è stato verificato e che cosa no è scritto in `docs/STATO.md`.
 
-La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e animazioni dei personaggi (`docs/INTERFACCIA.md`); la 1.3 porta nuovi personaggi, movimenti e vegetazione, adattati da pacchetti CC0 di Quaternius (`docs/MODELLI.md`). Le partite delle versioni precedenti proseguono.
+La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e animazioni dei personaggi (`docs/INTERFACCIA.md`); la 1.3 porta nuovi personaggi, movimenti e vegetazione, adattati da pacchetti CC0 di Quaternius; la 1.4 fa lo stesso con case, arredi e altri movimenti (`docs/MODELLI.md`). Le partite delle versioni precedenti proseguono.
 
 ## Giocare
 
 - **Windows (ferma alla 1.2):** estrai lo ZIP e apri `Le Valli di Nebbia.exe`. L'eseguibile non è firmato: al primo avvio Windows può chiedere conferma (Ulteriori informazioni → Esegui comunque).
 - **Browser:** estrai lo ZIP web e apri `index.html` (Chrome, Edge o Firefox recenti, con WebGL 2). Non serve internet.
-- **GitHub Pages:** con «Deploy from a branch», ramo `main`, cartella `/ (root)`, la pagina del sito apre direttamente il gioco. Il primo caricamento scarica circa 11 MB, poi musica e immagini quando servono.
+- **GitHub Pages:** con «Deploy from a branch», ramo `main`, cartella `/ (root)`, la pagina del sito apre direttamente il gioco. Il primo caricamento scarica circa 13 MB, poi musica e immagini quando servono.
 - Se il gioco non è fluido: Impostazioni → Qualità → Media o Bassa.
 - F11 schermo intero (versione PC). I comandi completi sono in Impostazioni.
 
@@ -33,8 +33,7 @@ Node 22 o successivo.
     node tools/mappe-memoria.mjs alta             # cambi mappa: errori shader e memoria
     python3 tools/arte/texture.py                 # rigenera le texture (numpy, scipy, Pillow)
     python3 tools/arte/personaggi.py              # rigenera armature, vesti e armi (anche scikit-image e bpy)
-    python3 tools/arte/pacchetti.py <cartella>    # personaggi e animazioni dai pacchetti di Quaternius
-    python3 tools/arte/natura.py <cartella>       # vegetazione e rocce dai pacchetti di Quaternius
+    python3 -I tools/arte/pacchetti.py, natura.py, edifici.py   # personaggi, vegetazione, edifici e arredi dai pacchetti di Quaternius (cartelle da indicare: docs/MODELLI.md)
     python3 tools/arte/ambiente.py                # rigenera i modelli d'ambiente
     python3 tools/arte/ui.py                      # rigenera pergamena e cuoio dell'interfaccia
     node tools/busti.mjs                          # rigenera i 51 ritratti dai modelli 3D (dopo la build)

@@ -4,7 +4,7 @@ Trama, regole, collisioni, salvataggi e comandi sono quelli della 1.1. Sono camb
 
 ## Animazioni dei personaggi
 
-Dalla 1.3 passo, corsa, attese, guardia, un colpo di spada e reazioni usano clip adattate dalla Universal Animation Library: vedi [MODELLI.md](MODELLI.md). Qui sotto la situazione della 1.2.
+Dalla 1.3 passo, corsa, attese, guardia, un colpo di spada e reazioni usano clip adattate dalla Universal Animation Library; la 1.4 ne aggiunge altre: vedi [MODELLI.md](MODELLI.md). Qui sotto la situazione della 1.2.
 
 **Che cosa non andava.** Le pose nascevano da onde sinusoidali: i piedi scivolavano, i colpi non avevano preparazione né peso, ogni arma si muoveva allo stesso modo, nei dialoghi i volti erano fermi.
 

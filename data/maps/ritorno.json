@@ -158,7 +158,10 @@
   { "m": "albero_rosso", "x": 10.93, "z": 10.97, "s": 1.29, "r": 3.97, "solid": 0.4 },
   { "m": "albero_rosso", "x": 35.88, "z": 33.93, "s": 1.17, "r": 0.91, "solid": 0.4 },
   { "m": "albero_rosso", "x": 18.38, "z": 10.69, "s": 1.16, "r": 1.69, "solid": 0.4 },
-  { "m": "albero_rosso", "x": 12.77, "z": 4.69, "s": 1.02, "r": 2.19, "solid": 0.4 }
+  { "m": "albero_rosso", "x": 12.77, "z": 4.69, "s": 1.02, "r": 2.19, "solid": 0.4 },
+  { "m": "vasi", "x": 23.4, "z": 7.4, "s": 1, "r": 0, "solid": 0.4, "v": 1 },
+  { "m": "incudine", "x": 20.6, "z": 7.6, "s": 1, "r": 0.5, "solid": 0.4 },
+  { "m": "botte_supporto", "x": 14.6, "z": 12.6, "s": 1, "r": 1, "solid": 0.6 }
  ],
  "lights": [
   { "x": 26, "z": 10.6, "y": 2, "color": "#ffb060", "int": 5, "dist": 6, "flicker": true },

@@ -1,6 +1,6 @@
 """Porta nel gioco i pacchetti CC0 di Quaternius (corpi, abiti, animazioni) sullo scheletro del gioco e vi riadatta i moduli scolpiti qui.
-Uso: python3 tools/arte/pacchetti.py <cartella con i pacchetti estratti>
-Cerca da sé, a qualunque profondità: «Universal Base Characters», «Modular Character Outfits - Fantasy» (parte Legacy: è quella che combacia con i corpi) e «Universal Animation Library»."""
+Uso: python3 -I tools/arte/pacchetti.py <cartella con i pacchetti estratti> <cartella dell’Universal Animation Library 2>
+Cerca da sé, a qualunque profondità: «Universal Base Characters», «Modular Character Outfits - Fantasy» (parte Legacy: è quella che combacia con i corpi) e «Universal Animation Library»; dalla seconda cartella «UAL2_Standard.glb»."""
 import sys, json, gzip, math, numpy as np
 from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from gltf import Gltf, quat
 from PIL import Image, ImageDraw; from scipy.spatial import cKDTree; from scipy import ndimage; import scipy.sparse as sp, scipy.sparse.csgraph as cg
@@ -167,22 +167,28 @@ SOLO_M = {'corazza', 'braccio_piastre', 'schinieri', 'gonna_piastre', 'croce', '
 NON_USATI = set('busto_camicia busto_giacca c_guanti_f ch_lunghi ch_rasati_f cintura_donna_f cintura_doppia gonna_corta gonna_corta_f mantella_f r_busto_f r_cappuccio r_cappuccio_f r_cinghia2_f r_cinghia_f r_gambe_f r_maniche_f r_spallaccio r_spallaccio_f r_stivali_f zaino_f'.split())
 SOLO_F = {'gonna_vala', 'mantello_vala', 'mantella_vala', 'lenti', 'scialle', 'grembiule', 'cintura_donna'}
 # --- animazioni ---
-FPS = 24; CLIP = {'Idle_Loop': 'attesa', 'Idle_Talking_Loop': 'parla', 'Walk_Loop': 'passo', 'Walk_Formal_Loop': 'passo2', 'Jog_Fwd_Loop': 'corsa', 'Sprint_Loop': 'scatto', 'Sword_Idle': 'guardia', 'Sword_Attack': 'colpo', 'Spell_Simple_Enter': 'magia_a', 'Spell_Simple_Idle_Loop': 'magia_b', 'Spell_Simple_Shoot': 'magia_c', 'Spell_Simple_Exit': 'magia_d', 'Hit_Chest': 'petto', 'Hit_Head': 'testa', 'Death01': 'cade', 'Interact': 'usa', 'PickUp_Table': 'prende', 'Fixing_Kneeling': 'ginocchio', 'Sitting_Idle_Loop': 'seduto', 'Sitting_Talking_Loop': 'seduto_parla', 'Sitting_Enter': 'siede', 'Sitting_Exit': 'si_alza', 'Crouch_Idle_Loop': 'accucciato', 'Idle_Torch_Loop': 'torcia', 'Punch_Cross': 'pugno', 'Roll': 'capriola'}
+FPS = 24; CLIP = {'Idle_Loop': 'attesa', 'Idle_Talking_Loop': 'parla', 'Walk_Loop': 'passo', 'Walk_Formal_Loop': 'passo2', 'Jog_Fwd_Loop': 'corsa', 'Sword_Idle': 'guardia', 'Sword_Attack': 'colpo', 'Spell_Simple_Enter': 'magia_a', 'Spell_Simple_Shoot': 'magia_c', 'Spell_Simple_Exit': 'magia_d', 'Hit_Chest': 'petto', 'Hit_Head': 'testa', 'Death01': 'cade', 'Interact': 'usa', 'Fixing_Kneeling': 'ginocchio', 'Sitting_Idle_Loop': 'seduto', 'Sitting_Talking_Loop': 'seduto_parla'}
 def aq(R):
     """Matrici -> quaternioni, con segno continuo nel tempo."""
     from scipy.spatial.transform import Rotation as Ro; q = Ro.from_matrix(R).as_quat()
     for i in range(1, len(q)):
         if q[i] @ q[i - 1] < 0: q[i] = -q[i]
     return q if q[0, 3] >= 0 else -q
-def animazioni(g, s):
-    mb = g.bind(); k = SC * (s.j['hips'][1] / SC) / mb['pelvis'][1, 3]; head, buf, o = {}, [], 0; nb = [n for n in NOMI if n in DA]; print('  scala bacino', round(k, 3))
+CLIP2 = {'Sword_Regular_A': 'taglio_a', 'Sword_Regular_A_Rec': 'taglio_a2', 'Sword_Regular_B': 'taglio_b', 'Sword_Regular_B_Rec': 'taglio_b2', 'Sword_Regular_C': 'taglio_c', 'Sword_Block': 'blocca', 'Hit_Knockback': 'sbalzo', 'LayToIdle': 'rialza', 'Idle_FoldArms_Loop': 'braccia', 'Zombie_Idle_Loop': 'vuoto', 'Zombie_Walk_Fwd_Loop': 'vuoto_passo', 'Zombie_Scratch': 'vuoto_colpo', 'Chest_Open': 'apre', 'Sword_Dash': 'slancio', 'Farm_Harvest': 'raccolto'}
+def animazioni(G2, s):
+    """Registrazioni dei due pacchetti (stesso scheletro, stessa posa di riposo) riportate sullo scheletro del gioco."""
+    head, buf, o = {}, [], 0
+    for g, CL in G2: o, nb = _animazioni(g, s, CL, head, buf, o)
+    h = json.dumps(dict(ossa=nb, clip=head), separators=(',', ':')).encode(); h += b' ' * (-(len(h) + 4) % 4); raw = len(h).to_bytes(4, 'little') + h + b''.join(buf); p = ROOT / 'src/assets/arte/animazioni.bin'; p.write_bytes(gzip.compress(raw, 9, mtime=0)); print('animazioni', len(head), len(raw) // 1024, 'KB ->', p.stat().st_size // 1024, 'KB')
+def _animazioni(g, s, CLIP, head, buf, o):
+    mb = g.bind(); k = SC * (s.j['hips'][1] / SC) / mb['pelvis'][1, 3]; nb = [n for n in NOMI if n in DA]; print('  scala bacino', round(k, 3))
     for a in g.j['animations']:
         if a['name'] not in CLIP: continue
         d, R, P = g.clip(a, FPS); G = {n: R[DA[n]] @ Scheletro.rif[n].T for n in nb}
         for k2 in 'LR':  # seconda falange: media con la terza
             for b, q in (('idB', 'index_03'), ('fiB', 'middle_03')): x = R[f'{q}_{k2.lower()}'] @ Scheletro.rif[b + k2].T; u, _, v = np.linalg.svd(G[b + k2] * .6 + x * .4); G[b + k2] = u @ v
         q = np.stack([aq(np.einsum('nji,njk->nik', G[PADRE[n]], G[n]) if PADRE[n] else G[n]) for n in nb], 1); hip = P['pelvis'] * k - A([0, s.P['hips'][1], 0]); hip[:, 2] -= mb['pelvis'][2, 3] * k; n = len(q); e = {}
-        if a['name'] in ('Walk_Loop', 'Walk_Formal_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop'):
+        if a['name'] in ('Zombie_Walk_Fwd_Loop', 'Walk_Loop', 'Walk_Formal_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop'):
             v = []; ap = {}
             for k2 in 'LR':
                 l = k2.lower(); t = np.stack([P[f'foot_{l}'], P[f'ball_{l}']], 1) * k; y = np.minimum(t[:, 0, 1] - mb['foot_l'][1, 3] * k, t[:, 1, 1] - mb['ball_l'][1, 3] * k); vz = np.gradient(t[:, 1, 2], d / (n - 1)); giu = (y < y.min() + .022) & (vz < 0); v += list(-vz[giu]); ap[k2] = giu
@@ -191,8 +197,8 @@ def animazioni(g, s):
                 gi = ap[k2][:-1]; st = [i for i in range(len(gi)) if gi[i] and not gi[i - 1]]; best = max(((i, next((z for z in range(1, len(gi)) if not gi[(i + z) % len(gi)]), len(gi))) for i in st), key=lambda x: x[1]) if st else (0, 1); e[k2] = [round(best[0] / (n - 1), 3), round(best[1] / (n - 1), 3)]
             print('  ', CLIP[a['name']], 'durata', round(d, 2), e)
         dat = np.concatenate([np.round(q.reshape(n, -1) * 32767), np.round(hip * 20000)], 1).astype('<i2').tobytes(); head[CLIP[a['name']]] = dict(n=n, d=round(d, 3), o=o, **e); buf.append(dat); o += len(dat)
-    h = json.dumps(dict(ossa=nb, clip=head), separators=(',', ':')).encode(); h += b' ' * (-(len(h) + 4) % 4); raw = len(h).to_bytes(4, 'little') + h + b''.join(buf); p = ROOT / 'src/assets/arte/animazioni.bin'; p.write_bytes(gzip.compress(raw, 9)); print('animazioni', len(head), len(raw) // 1024, 'KB ->', p.stat().st_size // 1024, 'KB')
-def main(d):
+    return o, nb
+def main(d, d2):
     trova = lambda n, *no: next(p for p in sorted(Path(d).rglob(n)) if not any(x in str(p) for x in no)); vec, ossa, SLOT, pv = leggi(ROOT / 'art/modelli/moduli.bin'); sl = {n: i for i, n in enumerate(SLOT)}; leg = lambda n: next(p for p in Path(d).rglob(n) if 'Legacy' in str(p) and 'Outfits' in str(p)); out = {}; tex = {'Peasant': [], 'Ranger': []}; pelle, capelli = [], []; SK = {}
     Pn = lambda n: next(p for p in sorted(Path(d).rglob(n)) if 'Unreal' not in str(p))
     piedi = lambda V: V
@@ -276,5 +282,5 @@ def main(d):
             m['V'] = V + D[i0]
     for n in ARMI:
         for l in ('', '_b'): out[n + l] = vec[n + l]
-    from pack import pack; pack('personaggi', {k: v for k, v in out.items() if k.removesuffix('_b') not in NON_USATI}, dict(ossa={k: s.esporta() for k, s in SK.items()}, occhio={k: [round(float(x), 5) for x in s.occ] for k, s in SK.items()}, slot=SLOT)); animazioni(Gltf(trova('UAL1_Standard.glb')), SK['M'])
-if __name__ == '__main__' and len(sys.argv) > 1: main(sys.argv[1])
+    from pack import pack; pack('personaggi', {k: v for k, v in out.items() if k.removesuffix('_b') not in NON_USATI}, dict(ossa={k: s.esporta() for k, s in SK.items()}, occhio={k: [round(float(x), 5) for x in s.occ] for k, s in SK.items()}, slot=SLOT)); animazioni([(Gltf(trova('UAL1_Standard.glb')), CLIP), (Gltf(next(Path(d2).rglob('UAL2_Standard.glb'))), CLIP2)], SK['M'])
+if __name__ == '__main__' and len(sys.argv) > 2: main(*sys.argv[1:3])
