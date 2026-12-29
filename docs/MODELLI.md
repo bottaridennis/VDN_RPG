@@ -41,9 +41,33 @@ Immagini: [`confronto/personaggi-1.2-1.3.jpg`](confronto/personaggi-1.2-1.3.jpg)
 
 Immagini: [`confronto/villaggio-1.3-1.4.jpg`](confronto/villaggio-1.3-1.4.jpg), [`confronto/animazioni-1.4.jpg`](confronto/animazioni-1.4.jpg).
 
+## Passo e corsa (1.4.1)
+
+**Che cosa non andava.** Le ginocchia restavano piegate in avanti e la camminata andava a scatti, per quattro ragioni diverse:
+
+- la falcata della registrazione veniva compressa a metà nella corsa e allungata di un quarto nel passo, senza adattare bacino e quota dei piedi: gambe rannicchiate da una parte, ginocchio a fine corsa dall'altra;
+- la corsa registrata è uno scatto lento e molto rimbalzato: alla cadenza del gioco la gamba dietro restava ferma e poi partiva di colpo;
+- quando ci si fermava o si ripartiva con un piede in aria, il punto di partenza del passo era letto nel riferimento sbagliato e il piede finiva lontano dal corpo per qualche fotogramma;
+- in svolta la velocità percepita crollava per un istante.
+
+**Che cosa cambia.** La falcata resta quella delle registrazioni e con la velocità varia quanto a lungo il piede sta a terra. Il tempo del volo è ridistribuito secondo quanto la gamba si muove. Il busto è più eretto e la gamba posteriore si distende; se arriva a fine corsa si stacca prima il tallone. Nelle svolte secche il piede d'appoggio fa un passo di correzione. Capofila e compagni si fermano in un paio di decimi di secondo invece che di netto.
+
+| Percorso di prova con svolte, arresti e ripartenze, 60 Hz | 1.4 | 1.4.1 |
+|---|---|---|
+| Fotogrammi con il ginocchio a fine corsa | 4–13% | 0% |
+| Strappo del bacino fra due fotogrammi, massimo (m/s) | 1,5–2,9 | 0,4–0,5 |
+
+| Corsa di Myros a 3,5 m/s | 1.4 | 1.4.1 |
+|---|---|---|
+| Quanto la coscia arriva dietro la verticale | 7° | 28° |
+| Oscillazione verticale del bacino | 15 cm | 4 cm |
+| Velocità massima della coscia | 926 °/s | 688 °/s |
+
+Provato anche a 30 e 144 Hz e con fotogrammi irregolari. Immagine: [`confronto/camminata-1.4.1.jpg`](confronto/camminata-1.4.1.jpg).
+
 ## Misure
 
-Slittamento del piede d'appoggio, a velocità costante: 0,05 m/s nel passo (1,4 m/s), 0,085–0,096 m/s nella corsa.
+Slittamento del piede d'appoggio in rettilineo: 0,01 m/s nel passo (1,4 m/s), al massimo 0,04 m/s nella corsa, 0,01 m/s nello scatto in combattimento. Con una svolta di 90° quasi ogni secondo: 0,07–0,17 m/s nella corsa (erano 0,17–0,35).
 
 Stesse inquadrature, una build alla volta, 1280×720. **La macchina di prova non ha scheda grafica**: i millisecondi servono solo a confrontare le due versioni; i 60 FPS non sono stati misurati.
 
@@ -66,7 +90,7 @@ Dalla 1.3 alla 1.4 il costo resta quello: le case nuove hanno più dettaglio, ma
 
 ## Verifiche
 
-- `npm test`: 66 prove su 66. `npm run e2e`: 18 scenari su 18, compresa la partita intera e l'apertura come su GitHub Pages.
+- `npm test`: 68 prove su 68. `npm run e2e`: 18 scenari su 18, compresa la partita intera e l'apertura come su GitHub Pages.
 - 51 personaggi guardati uno per uno; pose da fermo, passo, corsa, seduto, in ginocchio, a terra e colpi di ogni arma.
 - Cambi di mappa: geometrie e texture stabili dal secondo giro in Alta e in Bassa (`tools/mappe-memoria.mjs`).
 - 1.4: case, torri, arredi e 17 mappe riguardati nelle inquadrature di gioco; colpi, parata, cadute e rialzate guardati fotogramma per fotogramma e, in uno scontro vero, la sequenza critico, caduta, cura.
@@ -76,7 +100,7 @@ Dalla 1.3 alla 1.4 il costo resta quello: le case nuove hanno più dettaglio, ma
 
 - Lievi compenetrazioni fra stoffe in alcune pose estreme.
 - La bocca si muove nei dialoghi ma non segue le sillabe.
-- Nello scatto in combattimento i piedi scivolano ancora un poco.
+- Nelle svolte secche di corsa il piede d'appoggio scivola ancora un poco.
 - I bambini usano il corpo adulto ridotto, coperto da uno scialle: il pacchetto non ha corpi infantili.
 
 ## Rigenerare

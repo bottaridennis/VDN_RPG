@@ -135,41 +135,67 @@ export function limb(origin: THREE.Vector3, target: THREE.Vector3, front: THREE.
   Y.set(0, -a - b * Math.cos(th), -b * Math.sin(th)).normalize(); Z.crossVectors(EX, Y); M2.makeBasis(EX, Y, Z).transpose(); out.setFromRotationMatrix(M1.multiply(M2)); return th;
 }
 
-interface Foot { /** avampiede nel mondo */ p: THREE.Vector3; yaw: number; /** avanzamento del passo, −1 se piantato */ s: number; d: number; from: THREE.Vector3; fy: number; pitch: number; h: number }
-const foot = (): Foot => ({ p: new THREE.Vector3(), yaw: 0, s: -1, d: 0.3, from: new THREE.Vector3(), fy: 0, pitch: 0, h: 0 });
+interface Foot { /** avampiede nel mondo */ p: THREE.Vector3; yaw: number; /** avanzamento del passo, −1 se piantato */ s: number; d: number; from: THREE.Vector3; fy: number; pitch: number; h: number; /** inizio effettivo del volo, scarti di quota e beccheggio da riassorbire */ e: number; oh: number; op: number; /** passo di correzione in corso (0–1), −1 se non serve */ fix: number; /** quanto dell’appoggio è trascorso */ q: number }
+const foot = (): Foot => ({ p: new THREE.Vector3(), yaw: 0, s: -1, d: 0.3, from: new THREE.Vector3(), fy: 0, pitch: 0, h: 0, e: 0, oh: 0, op: 0, fix: -1, q: 0.5 });
 const ang = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), sm = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 type Pair<T> = Record<Side, T>;
 /** Passo: le animazioni dicono dove va il piede in volo; l’avampiede d’appoggio resta fermo nel mondo finché non si stacca. Da fermi i piedi si spostano solo quando il corpo lo chiede. */
 export class Gait {
-  L = foot(); R = foot(); phase = 0; w = 0; v = new THREE.Vector3(); speed = 0; run = 0; acc = 0; ready = false; /** lunghezza del ciclo di due passi */ len = 1; private last = new THREE.Vector3(); private go = false; /** pendenza sotto i piedi */ drop = 0; /** piede atterrato in questo fotogramma */ landed?: Side; /** scarto avanti/indietro dei piedi, per le braccia */ swing = 0;
+  L = foot(); R = foot(); phase = 0; w = 0; v = new THREE.Vector3(); speed = 0; run = 0; acc = 0; ready = false; /** lunghezza del ciclo di due passi */ len = 1; private last = new THREE.Vector3(); private go = false; private halt = 0; private head = 0; private lag = 0; /** parte del ciclo in cui ogni piede è a terra */ duty = 0.62; /** pendenza sotto i piedi */ drop = 0; /** piede atterrato in questo fotogramma */ landed?: Side; /** scarto avanti/indietro dei piedi, per le braccia */ swing = 0;
   static ground: (x: number, z: number) => number = () => 0;
+  /** Tratto percorso dal piede a terra nelle registrazioni di passo e corsa (m, a statura 1), e quanto lo si allunga al passo. */
+  static reach(run: number) { return 0.7 + 0.156 * run; }
+  static stretch(run: number) { return 1.12 - 0.1 * run; }
+  /** Riallinea una registrazione: `w` è la parte di ciclo in cui il piede vi sta a terra, `d` quella voluta. Appoggio su appoggio, volo su volo, con velocità continua nei passaggi. */
+  static warp(p: number, w: number, d: number) { if (p < d) return p / d * w; const e = (p - d) / (1 - d), s = Math.min(3, w / d * (1 - d) / (1 - w)), a = (5 - s) / 4; return w + (1 - w) * (a * e - (a - s) / 10 * ((2 * e - 1) ** 5 + 1)); }
+  get moving() { return this.go; }
   snap(at: THREE.Vector3, yaw: number, rest: Pair<Sole>, k: number) { for (const s of ['L', 'R'] as const) { const f = this[s]; this.home(f.p, at, yaw, rest[s], k); f.yaw = yaw + rest[s].yaw; f.s = -1; f.pitch = f.h = 0; } this.last.copy(at); this.v.set(0, 0, 0); this.speed = 0; this.w = 0; this.ready = true; }
   private home(o: THREE.Vector3, at: THREE.Vector3, yaw: number, r: Sole, k: number) { const c = Math.cos(yaw), s = Math.sin(yaw); o.set(at.x + (r.x * c + r.z * s) * k, 0, at.z + (r.z * c - r.x * s) * k); o.y = Gait.ground(o.x, o.z); return o; }
   /** Velocità, corsa e fase del ciclo. `k`: statura. `short`: passo raccolto (vesti lunghe). */
   advance(dt: number, at: THREE.Vector3, k: number, short: number) {
     if (this.last.distanceToSquared(at) > 1.7) this.ready = false; if (!this.ready) { this.last.copy(at); this.v.set(0, 0, 0); }
-    const inv = 1 / Math.max(dt, 1e-3), dx = (at.x - this.last.x) * inv, dz = (at.z - this.last.z) * inv; this.last.copy(at); const q = Math.min(1, dt * 16), old = this.speed; this.v.x += (dx - this.v.x) * q; this.v.z += (dz - this.v.z) * q; const raw = Math.hypot(dx, dz); if (raw < 0.02) this.v.multiplyScalar(Math.max(0, 1 - dt * 14)); this.speed = this.v.length(); const sp = this.speed; this.acc += ((this.speed - old) * inv - this.acc) * Math.min(1, dt * 8);
-    this.go = sp > 0.35 && raw > 0.02; this.w += ((this.go ? 1 : 0) - this.w) * Math.min(1, dt * 10); this.run += (sm(1.5, 2.9, sp) - this.run) * Math.min(1, dt * 8); this.len = (0.72 + 0.5 * sp) * k * short;
-    if (this.go) { if (this.L.s < 0 && this.R.s < 0 && this.w < 0.25) this.phase = this.L.p.distanceToSquared(at) > this.R.p.distanceToSquared(at) ? 0.56 : 0.06; this.phase = (this.phase + dt * sp / this.len) % 1; }
+    const inv = 1 / Math.max(dt, 1e-3), dx = (at.x - this.last.x) * inv, dz = (at.z - this.last.z) * inv; this.last.copy(at); const old = this.speed, raw = Math.hypot(dx, dz);
+    // la velocità è un modulo e una direzione: in svolta la corsa gira senza rallentare
+    this.speed += (raw - this.speed) * Math.min(1, dt * (raw < 0.02 ? 24 : 16)); if (raw > 0.02) { const h = Math.atan2(dx, dz); this.head = old < 0.1 ? h : this.head + ang(h - this.head) * Math.min(1, dt * 14); } const sp = this.speed; this.v.set(Math.sin(this.head) * sp, 0, Math.cos(this.head) * sp); this.acc += ((this.speed - old) * inv - this.acc) * Math.min(1, dt * 8);
+    this.halt = raw < 0.02 ? this.halt + dt : 0; const was = this.go; this.go = sp > (was ? 0.2 : 0.35) && this.halt < 0.05; this.w += ((this.go ? 1 : 0) - this.w) * Math.min(1, dt * 10);
+    if (sp > 0.05) this.len = Math.max(0.4, sp / (1.42 * (1 - Math.exp(-1.15 * sp / k)))) * short; this.run += (sm(1.3, 4.3, sp / k) - this.run) * Math.min(1, dt * 10);
+    if (this.go !== was) this.shift(at, k); if (this.go) this.phase = (this.phase + dt * sp / this.len * (1 + Math.max(-0.2, Math.min(1.2, (this.lag - 0.05 * Math.sign(this.lag)) * 5 / k)))) % 1;
+  }
+  /** Partenza e arresto: il volo in corso cambia riferimento (corpo o mondo) senza che il piede si sposti; si parte dalla gamba rimasta indietro, a metà del suo passo. */
+  private shift(at: THREE.Vector3, k: number) {
+    const { L, R } = this, sp = this.speed || 1, fw = (f: Foot) => ((f.p.x - at.x) * this.v.x + (f.p.z - at.z) * this.v.z) / sp; this.lag = 0;
+    if (!this.go) { for (const f of [L, R]) if (f.s >= 0) { f.s = 0; f.d = 0.22; f.from.set(f.p.x, f.h, f.p.z); f.fy = f.yaw; f.op = f.pitch; } return; }
+    if (this.w < 0.5) { const up = L.s >= 0 ? L : R.s >= 0 ? R : fw(L) <= fw(R) ? L : R, down = up === L ? R : L; this.phase = ((down === L ? 0 : 0.5) + this.duty * Math.max(0.2, Math.min(0.5, 0.5 - fw(down) / (0.75 * k)))) % 1; }
+    for (const f of [L, R]) { f.s = -1; f.oh = f.h; f.op = f.pitch; f.e = -1; f.fix = -1; }
   }
   /** `rest`: dove vuole i piedi la posa da fermo; `cyc`: dove li porta il ciclo di passo, con la falcata `stride`; `win`: finestre d’appoggio. */
   place(dt: number, at: THREE.Vector3, yaw: number, rest: Pair<Sole>, cyc: Pair<Sole>, win: Pair<[number, number]>, stride: number, k: number, quick: boolean) {
     this.landed = undefined; if (!this.ready) { this.snap(at, yaw, rest, k); return; } const sp = this.speed;
     if (this.go) {
-      const ux = this.v.x / sp, uz = this.v.z / sp, side = Math.cos(yaw), sz = -Math.sin(yaw);
+      const ux = this.v.x / sp, uz = this.v.z / sp, side = Math.cos(yaw), sz = -Math.sin(yaw), fade = Math.exp(-dt * 16); let lag = 0, n = 0;
       for (const s of ['L', 'R'] as const) {
-        const f = this[s], c = cyc[s], [a, d] = win[s], p = (this.phase - a + 1) % 1, tx = at.x + ux * c.z * stride * k + side * c.x * k, tz = at.z + uz * c.z * stride * k + sz * c.x * k, ty = Math.max(0, c.h) * k;
-        if (p < d) { if (f.s >= 0) { f.s = -1; f.p.y = Gait.ground(f.p.x, f.p.z); this.landed = s; } const q = Math.min(1, dt * 20); f.h += (0 - f.h) * q; f.pitch += (c.pitch - f.pitch) * Math.min(1, dt * 24); }
-        else {
-          const e = (p - d) / (1 - d); if (f.s < 0) { f.from.set(f.p.x - tx, f.h - ty, f.p.z - tz); f.fy = ang(f.yaw - yaw - c.yaw); } f.s = e; const m = 1 - sm(0, 0.85, e);
-          f.p.x = tx + f.from.x * m; f.p.z = tz + f.from.z * m; f.p.y = Gait.ground(f.p.x, f.p.z); f.h = Math.max(0, ty + f.from.y * m) * sm(1.02, 0.9, e); f.yaw = yaw + c.yaw + f.fy * m; f.pitch += (c.pitch - f.pitch) * Math.min(1, dt * 24);
+        const f = this[s], c = cyc[s], [a, d] = win[s], p = (this.phase - a + 1) % 1, z = c.z * stride * k, tx = at.x + ux * z + side * c.x * k, tz = at.z + uz * z + sz * c.x * k, ty = Math.max(0, c.h) * k; if (f.e < 0) { f.e = 0; f.oh -= ty; f.op -= c.pitch; } f.oh *= fade; f.op *= fade;
+        let hop = 0; f.q = p / d; if (p < d) {
+          if (f.s >= 0) { f.s = -1; this.landed = s; }
+          // il corpo se n’è andato altrove (svolta secca): il piede si stacca e si riposa dove dovrebbe essere
+          const off = Math.hypot(f.p.x - tx, f.p.z - tz); if (f.fix < 0 && off > 0.24 * k && (d - p) * this.len / sp > 0.09) { f.fix = 0; f.from.set(f.p.x - tx, 0, f.p.z - tz); f.fy = ang(f.yaw - yaw - c.yaw); }
+          if (f.fix >= 0) { f.fix = Math.min(1, f.fix + dt / 0.11); const m = 1 - sm(0, 1, f.fix); hop = Math.sin(Math.PI * f.fix) * 0.05 * k; f.p.x = tx + f.from.x * m; f.p.z = tz + f.from.z * m; f.yaw = yaw + c.yaw + f.fy * m; if (f.fix >= 1) f.fix = -1; }
+          else { lag += z - (f.p.x - at.x) * ux - (f.p.z - at.z) * uz; n++; }
+          f.p.y = Gait.ground(f.p.x, f.p.z);
         }
+        else {
+          const e = (p - d) / (1 - d); if (f.s < 0) { if (f.fix >= 0) f.oh += Math.sin(Math.PI * f.fix) * 0.05 * k; f.fix = -1; f.from.set(f.p.x - tx, 0, f.p.z - tz); f.fy = ang(f.yaw - yaw - c.yaw); f.e = e; } f.s = e; const m = 1 - sm(f.e, Math.min(1, Math.max(0.85, f.e + 0.4)), e);
+          f.p.x = tx + f.from.x * m; f.p.z = tz + f.from.z * m; f.p.y = Gait.ground(f.p.x, f.p.z); f.yaw = yaw + c.yaw + f.fy * m;
+        }
+        f.h = Math.max(0, ty + f.oh) + hop; f.pitch = c.pitch + f.op;
       }
+      // il piede a terra è rimasto indietro (svolta, scatto): il passo dopo arriva prima
+      this.lag += ((n ? lag / n : 0) - this.lag) * Math.min(1, dt * 20);
     } else {
       for (const s of ['L', 'R'] as const) {
         const f = this[s], o = this[s === 'L' ? 'R' : 'L'], r = rest[s], t = this.home(TMP, at, yaw, r, k), err = Math.hypot(t.x - f.p.x, t.z - f.p.z), ey = Math.abs(ang(yaw + r.yaw - f.yaw));
-        if (f.s < 0) { f.pitch += (0 - f.pitch) * Math.min(1, dt * 14); f.h += (0 - f.h) * Math.min(1, dt * 14); if ((err > (quick ? 0.07 : 0.12) || ey > 0.55) && (o.s < 0 || o.s > 0.55 || err > 0.45)) { f.s = 0; f.d = quick ? 0.15 : 0.3; f.from.copy(f.p); f.fy = f.yaw; } }
-        if (f.s >= 0) { f.s = Math.min(1, f.s + dt / f.d); const m = f.s * f.s * (3 - 2 * f.s); f.p.x = f.from.x + (t.x - f.from.x) * m; f.p.z = f.from.z + (t.z - f.from.z) * m; f.p.y = Gait.ground(f.p.x, f.p.z); const a = Math.sin(Math.PI * f.s); f.h = a * Math.min(0.09, 0.03 + err * 0.12 + f.from.distanceTo(t) * 0.1); f.pitch = 0.3 * a * (1 - f.s); f.yaw = f.fy + ang(yaw + r.yaw - f.fy) * m; if (f.s >= 1) { f.s = -1; f.h = 0; this.landed = s; } }
+        f.q = 0.6; if (f.s < 0) { f.pitch += (0 - f.pitch) * Math.min(1, dt * 14); f.h += (0 - f.h) * Math.min(1, dt * 14); if ((err > (quick ? 0.07 : 0.12) || ey > 0.55) && (o.s < 0 || o.s > 0.55 || err > 0.45)) { f.s = 0; f.d = quick ? 0.15 : 0.3; f.from.set(f.p.x, f.h, f.p.z); f.fy = f.yaw; f.op = f.pitch; } }
+        if (f.s >= 0) { f.s = Math.min(1, f.s + dt / f.d); const m = f.s * f.s * (3 - 2 * f.s); f.p.x = f.from.x + (t.x - f.from.x) * m; f.p.z = f.from.z + (t.z - f.from.z) * m; f.p.y = Gait.ground(f.p.x, f.p.z); const a = Math.sin(Math.PI * f.s); f.h = f.from.y * (1 - m) + a * Math.min(0.09, 0.03 + err * 0.12 + Math.hypot(f.from.x - t.x, f.from.z - t.z) * 0.1); f.pitch = f.op * (1 - m) + 0.3 * a * (1 - f.s); f.yaw = f.fy + ang(yaw + r.yaw - f.fy) * m; if (f.s >= 1) { f.s = -1; f.h = 0; this.landed = s; } }
       }
     }
     const c = Math.cos(yaw), s = Math.sin(yaw), fw = (f: Foot) => (f.p.x - at.x) * s + (f.p.z - at.z) * c; this.swing += ((fw(this.L) - fw(this.R)) - this.swing) * Math.min(1, dt * 22);

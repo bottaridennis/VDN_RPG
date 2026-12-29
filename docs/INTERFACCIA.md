@@ -4,7 +4,7 @@ Trama, regole, collisioni, salvataggi e comandi sono quelli della 1.1. Sono camb
 
 ## Animazioni dei personaggi
 
-Dalla 1.3 passo, corsa, attese, guardia, un colpo di spada e reazioni usano clip adattate dalla Universal Animation Library; la 1.4 ne aggiunge altre: vedi [MODELLI.md](MODELLI.md). Qui sotto la situazione della 1.2.
+Dalla 1.3 passo, corsa, attese, guardia, un colpo di spada e reazioni usano clip adattate dalla Universal Animation Library; la 1.4 ne aggiunge altre; la 1.4.1 corregge passo e corsa: vedi [MODELLI.md](MODELLI.md). Qui sotto la situazione della 1.2.
 
 **Che cosa non andava.** Le pose nascevano da onde sinusoidali: i piedi scivolavano, i colpi non avevano preparazione né peso, ogni arma si muoveva allo stesso modo, nei dialoghi i volti erano fermi.
 
@@ -23,7 +23,7 @@ Slittamento medio del piede d'appoggio, in metri al secondo, misurato a velocit�
 | corsa in esplorazione | 3,5 | 0,122 |
 | scatto in combattimento | 5,2 | 0,522 |
 
-Nello scatto lo slittamento c'è ancora e si può notare da vicino.
+Nella 1.2 lo slittamento dello scatto si poteva notare da vicino. I valori attuali sono in [MODELLI.md](MODELLI.md).
 
 ## Interfaccia
 
