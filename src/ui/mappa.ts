@@ -18,7 +18,13 @@ export function chart(l: Level, k: number): HTMLCanvasElement {
   }
   g.putImageData(im, 0, 0); if (cache.size > 6) cache.delete(cache.keys().next().value!); cache.set(key, c); return c;
 }
-export interface Mark { x: number; z: number; exit?: boolean; foe?: boolean }
-/** Segni sulla carta: rombo rosso l’avversario, verde il passaggio, oro ciò che si può esaminare. */
-export function mark(g: CanvasRenderingContext2D, m: Mark, x: number, y: number, r: number) { g.save(); g.translate(x, y); g.beginPath(); if (m.foe) { g.moveTo(0, -r * 1.3); g.lineTo(r * 1.1, 0); g.lineTo(0, r * 1.3); g.lineTo(-r * 1.1, 0); g.closePath(); } else g.arc(0, 0, r, 0, 7); g.fillStyle = m.foe ? '#b01f2e' : m.exit ? '#1f8a5c' : '#e0a02c'; g.fill(); g.lineWidth = Math.max(1.2, r * 0.32); g.strokeStyle = '#2a1a0c'; g.stroke(); g.restore(); }
+export interface Mark { x: number; z: number; exit?: boolean; foe?: boolean; person?: boolean; seen?: boolean }
+/** Segni sulla carta, con le sagome del gioco: rombo rosso l’avversario, tondo chiaro la persona, rombo d’oro la cosa, arco verde il passaggio. Ciò che è già visto sbiadisce. */
+export function mark(g: CanvasRenderingContext2D, m: Mark, x: number, y: number, r: number) {
+  g.save(); g.translate(x, y); if (m.seen) g.globalAlpha = 0.5; g.beginPath();
+  if (m.exit) { g.moveTo(-r, r); g.lineTo(-r, -r * 0.2); g.quadraticCurveTo(-r * 0.8, -r, 0, -r * 1.5); g.quadraticCurveTo(r * 0.8, -r, r, -r * 0.2); g.lineTo(r, r); g.closePath(); }
+  else if (m.person) g.arc(0, 0, r, 0, 7);
+  else { const k = m.foe ? 1 : 0.95; g.moveTo(0, -r * 1.3 * k); g.lineTo(r * 1.1 * k, 0); g.lineTo(0, r * 1.3 * k); g.lineTo(-r * 1.1 * k, 0); g.closePath(); }
+  g.fillStyle = m.foe ? '#b01f2e' : m.exit ? '#1f8a5c' : m.person ? '#f6e7bf' : '#e0a02c'; g.fill(); g.lineWidth = Math.max(1.2, r * 0.32); g.strokeStyle = '#2a1a0c'; g.stroke(); g.restore();
+}
 export function arrow(g: CanvasRenderingContext2D, k: number) { g.beginPath(); g.moveTo(0, 8 * k); g.lineTo(5 * k, -5.5 * k); g.lineTo(0, -2.5 * k); g.lineTo(-5 * k, -5.5 * k); g.closePath(); g.fillStyle = '#fff8e6'; g.fill(); g.lineWidth = 1.6 * k; g.strokeStyle = '#2a1a0c'; g.stroke(); }

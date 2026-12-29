@@ -90,10 +90,28 @@
    "r": 2.2,
    "if": [
     "heart:sala_cuore"
+   ],
+   "segno": [
+    16,
+    15,
+    2.1
    ]
   },
   { "id": "voci", "kind": "oggetto", "x": 10, "z": 13, "label": "Le pergamene sospese", "node": "C11_PERGAMENE", "r": 2.2 },
-  { "id": "pozzo11", "kind": "oggetto", "x": 22, "z": 18, "label": "L’orlo del pozzo", "node": "C11_POZZO", "r": 2 },
+  {
+   "id": "pozzo11",
+   "kind": "oggetto",
+   "x": 22,
+   "z": 18,
+   "label": "L’orlo del pozzo",
+   "node": "C11_POZZO",
+   "r": 2,
+   "segno": [
+    23.5,
+    18.7,
+    0.9
+   ]
+  },
   {
    "id": "legato_aldren",
    "kind": "npc",
@@ -140,8 +158,8 @@
    "id": "legato_jhoren",
    "kind": "npc",
    "model": "jhoren",
-   "x": 19,
-   "z": 23,
+   "x": 20,
+   "z": 24,
    "node": "C11_LEGATO",
    "rot": 3,
    "label": "Qualcuno, legato",
@@ -150,7 +168,20 @@
     "status:jhoren=prigioniero"
    ]
   },
-  { "id": "nord", "kind": "uscita", "x": 16, "z": 1, "label": "Il corridoio a nord", "node": "C11_SOGLIA", "r": 1.6 }
+  {
+   "id": "nord",
+   "kind": "uscita",
+   "x": 16,
+   "z": 1,
+   "label": "Il corridoio a nord",
+   "node": "C11_SOGLIA",
+   "r": 1.6,
+   "segno": [
+    16,
+    0.4,
+    1.8
+   ]
+  }
  ],
  "props": [
   {
@@ -161,7 +192,8 @@
    "r": 0,
    "if": [
     "heart:sala_cuore"
-   ]
+   ],
+   "v": 0
   },
   { "m": "pergamene", "x": 9, "z": 11, "s": 1, "r": 0, "v": 0 },
   { "m": "pergamene", "x": 11, "z": 17, "s": 1, "r": 1, "v": 1 },
@@ -170,17 +202,18 @@
   { "m": "pergamene", "x": 13, "z": 9, "s": 1, "r": 4, "v": 4 },
   { "m": "pergamene", "x": 17, "z": 21, "s": 1, "r": 5, "v": 5 },
   { "m": "pergamene", "x": 24, "z": 15, "s": 1, "r": 6, "v": 6 },
-  { "m": "pozzo", "x": 25, "z": 19, "s": 0.7, "r": 0 },
-  { "m": "pilastro_radice", "x": 18.35, "z": 22.92, "s": 1.3, "r": 1.3071666666666666, "v": 2, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 13.69, "z": 22.92, "s": 1, "r": 1.83075, "v": 3, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 9.65, "z": 20.81, "s": 1.15, "r": 2.354333333333333, "v": 4, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 7.31, "z": 17.14, "s": 1.3, "r": 2.8779166666666667, "v": 5, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 7.3, "z": 12.89, "s": 1, "r": 3.4015000000000004, "v": 6, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 9.62, "z": 9.21, "s": 1.15, "r": 3.925083333333334, "v": 7, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 13.65, "z": 7.08, "s": 1.3, "r": 4.448666666666666, "v": 8, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 18.31, "z": 7.08, "s": 1, "r": 4.97225, "v": 9, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 22.35, "z": 9.19, "s": 1.15, "r": 5.495833333333334, "v": 10, "solid": 0.7 },
-  { "m": "pilastro_radice", "x": 24.69, "z": 12.86, "s": 1.3, "r": 6.019416666666666, "v": 11, "solid": 0.7 }
+  { "m": "pozzo", "x": 25, "z": 19, "s": 0.7, "r": 0, "v": 2 },
+  { "m": "pilastro_radice", "x": 18.35, "z": 22.92, "s": 1.3, "r": 1.3071666666666666, "v": 2, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 13.69, "z": 22.92, "s": 1, "r": 1.83075, "v": 3, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 9.65, "z": 20.81, "s": 1.15, "r": 2.354333333333333, "v": 4, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 7.31, "z": 17.14, "s": 1.3, "r": 2.8779166666666667, "v": 5, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 7.3, "z": 12.89, "s": 1, "r": 3.4015000000000004, "v": 6, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 9.62, "z": 9.21, "s": 1.15, "r": 3.925083333333334, "v": 7, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 13.65, "z": 7.08, "s": 1.3, "r": 4.448666666666666, "v": 8, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 18.31, "z": 7.08, "s": 1, "r": 4.97225, "v": 9, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 22.35, "z": 9.19, "s": 1.15, "r": 5.495833333333334, "v": 10, "solid": 1.5 },
+  { "m": "pilastro_radice", "x": 24.69, "z": 12.86, "s": 1.3, "r": 6.019416666666666, "v": 11, "solid": 1.5 },
+  { "m": "varco_roccia", "x": 16, "z": 0, "s": 1, "r": 0, "v": 1 }
  ],
  "lights": [
   { "x": 16, "z": 15, "y": 3.4, "color": "#63e0b0", "int": 24, "dist": 15, "flicker": false },

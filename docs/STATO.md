@@ -18,21 +18,23 @@ La storia si gioca dal primo passo ai titoli. Il romanzo ha dodici capitoli: dop
 - Interfaccia e animazioni rifatte nella 1.2: passo con piedi piantati, colpi diversi per arma, gesti, sguardo e labbra; barra d'azione con icone, ritratti, diario come libro, carta a inchiostro. Dettagli in `INTERFACCIA.md`.
 - Personaggi, animazioni e vegetazione rifatti nella 1.3 a partire da quattro pacchetti CC0 di Quaternius, adattati allo scheletro, ai colori e alle armature del gioco. Dettagli e licenze in `MODELLI.md`.
 - Case, torri, arredi e una parte dei movimenti rifatti nella 1.4 con altri tre pacchetti CC0; oggetti aggiunti a 17 mappe, stessi percorsi. Passo e corsa corretti nella 1.4.1.
+- Luoghi riordinati nella 1.5: ogni uscita è una porta, una scala, un varco o un confine; case girate verso le strade; oggetti raggruppati per uso; segnali con tre sagome diverse, attaccati alla cosa a cui si riferiscono. Dettagli in `MAPPE.md`.
 - Tutti i tredici brani originali; effetti e ambienti sintetizzati.
 
 ## Verificato
 
-- `npm test`: 68 prove. Fra queste, un percorso per ciascuno dei quattro finali e per ciascuna persona che può restare; il Cuore già in mano a Vaeron; la catena spezzata senza testimoni; l'accordo con Ruel e Vaeron senza scontri; ogni personaggio assente in tutti i nodi dal VII in poi; stesso seme e stesse scelte, stessi tiri.
+- `npm test`: 75 prove. Fra queste, un percorso per ciascuno dei quattro finali e per ciascuna persona che può restare; il Cuore già in mano a Vaeron; la catena spezzata senza testimoni; l'accordo con Ruel e Vaeron senza scontri; ogni personaggio assente in tutti i nodi dal VII in poi; stesso seme e stesse scelte, stessi tiri.
 - `tools/campione.ts`: 246 partite casuali dal capitolo I a un finale, nessun blocco. Il caso raggiunge cinque finali su sei; il sesto chiede preparazione ed è coperto da un percorso dedicato.
-- `npm run e2e`: 18 scenari nella build, fra cui una partita unica dal primo passo ai titoli e l'apertura come su GitHub Pages.
-- Le app per computer sono ferme alla 1.2: la 1.3, la 1.4 e la 1.4.1 sono preparate solo per il web (GitHub Pages). Della 1.2, l'app Linux è stata avviata e provata; quella Windows costruita ma **mai eseguita su Windows**.
+- Disposizione: un controllo automatico su tutte le mappe cerca oggetti compenetrati, attraversabili o appesi nel vuoto, uscite senza passaggio e segnali senza cosa. Sulla 1.4.1 ne trova 157, sulla 1.5 nessuno. Le due discese a spirale non le misura: sono state guardate a mano.
+- `npm run e2e`: 19 scenari nella build, fra cui una partita unica dal primo passo ai titoli e l'apertura come su GitHub Pages.
+- Le app per computer sono ferme alla 1.2: le versioni dalla 1.3 alla 1.5 sono preparate solo per il web (GitHub Pages). Della 1.2, l'app Linux è stata avviata e provata; quella Windows costruita ma **mai eseguita su Windows**.
 - Controller provato con un dispositivo simulato, non con uno fisico.
 - Grafica: 16 inquadrature uguali prima e dopo, 37 mappe aperte tre volte in Alta e in Bassa senza errori né crescita della memoria, sette scontri guardati. Provata **solo con rendering software**: la fluidità su schede reali, compresi i 60 FPS, è da misurare.
 
 ## Da fare
 
-- Costruire le app per computer della 1.4.
-- Misurare la 1.4 su PC con scheda grafica e regolare i preset di conseguenza. La Alta è molto più pesante della 1.0.
+- Costruire le app per computer della 1.5.
+- Misurare la 1.5 su PC con scheda grafica e regolare i preset di conseguenza. La Alta è molto più pesante della 1.0.
 - La bocca si muove nei dialoghi ma non segue le sillabe; nelle svolte secche di corsa il piede d'appoggio scivola ancora un poco.
 - Provarlo con persone vere: durata, difficoltà e ritmo sono stati controllati da partite automatiche, non da giocatori.
 - Voci registrate: il volume c'è, le registrazioni no.

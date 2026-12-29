@@ -176,10 +176,11 @@ export class Stage {
     const g = new THREE.Group(), m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op * 0.55, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }))); const l = new THREE.BufferGeometry(); l.setAttribute('position', new THREE.Float32BufferAttribute(e, 3)); g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color, transparent: true, opacity: Math.min(1, op * 4) }))); this.ov.set(key, g); this.overlay.add(g);
   }
   dots(key: string, pts: { x: number; z: number }[], color: string) { this.clearOverlay(key); if (pts.length < 2) return; const k = new Kit(); pts.forEach((p, i) => { if (i) k.cyl(i === pts.length - 1 ? 0.19 : 0.075, i === pts.length - 1 ? 0.19 : 0.075, 0.02, color, { at: [p.x, this.y(p.x, p.z) + 0.07, p.z] }, 'glow', 10); }); const g = k.build(); this.ov.set(key, g); this.overlay.add(g); }
-  /** Rombi sospesi sopra ciò che si può esaminare. */
-  markers(es: { id: string; x: number; z: number; h: number; near: boolean; exit: boolean }[]) {
-    const want = new Set(es.map(e => 'm:' + e.id)); for (const k of [...this.ov.keys()]) if (k.startsWith('m:') && !want.has(k)) this.clearOverlay(k);
-    for (const e of es) { let o = this.ov.get('m:' + e.id); if (!o) { o = new Kit().add(new THREE.OctahedronGeometry(0.09), e.exit ? '#9fe8c8' : '#ffd78a', { s: [0.8, 1.35, 0.8] }, 'glow').build(); this.ov.set('m:' + e.id, o); this.overlay.add(o); } o.position.set(e.x, this.y(e.x, e.z) + e.h + (this.still ? 0 : Math.sin(this.t * 2 + e.x) * 0.05), e.z); o.rotation.y = this.t; o.scale.setScalar(e.near ? 1.7 : 1); }
+  private spotKey = '';
+  /** Anello tenue a terra dove si interagisce, adagiato sul terreno. */
+  spot(e?: { x: number; z: number; r: number; color: string }) {
+    const key = e ? [e.x, e.z, e.r, e.color].join() : ''; if (key !== this.spotKey || (e && !this.ov.has('spot'))) { this.spotKey = key; this.clearOverlay('spot'); if (e) { const g = new THREE.RingGeometry(e.r * 0.72, e.r, 48, 2), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = e.x + P.getX(i), z = e.z + P.getY(i); P.setXYZ(i, x, this.terrain!.at(x, z) + 0.07, z); } const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: e.color, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3 })); m.renderOrder = 3; this.ov.set('spot', m); this.overlay.add(m); } }
+    const o = this.ov.get('spot') as THREE.Mesh | undefined; if (o) (o.material as THREE.MeshBasicMaterial).opacity = this.still ? 0.42 : 0.38 + Math.sin(this.t * 2.6) * 0.1;
   }
 
   // --- effetti ---

@@ -19,14 +19,72 @@
   }
  },
  "entities": [
-  { "id": "nicchia", "kind": "oggetto", "x": 0, "z": 0, "label": "Esaminare la nicchia", "node": "C01_NICCHIA", "phi": 2.4, "off": 1.2, "r": 1.8 },
-  { "id": "frana", "kind": "oggetto", "x": 0, "z": 0, "label": "Affrontare il lastrone", "node": "C01_FRANA", "phi": 5.2, "r": 2.6 },
+  {
+   "id": "nicchia",
+   "kind": "oggetto",
+   "x": 0,
+   "z": 0,
+   "label": "Esaminare la nicchia",
+   "node": "C01_NICCHIA",
+   "phi": 2.4,
+   "off": 1.2,
+   "r": 1.8,
+   "segno": [
+    2.4,
+    1.9,
+    1.5
+   ]
+  },
+  {
+   "id": "frana",
+   "kind": "oggetto",
+   "x": 0,
+   "z": 0,
+   "label": "Affrontare il lastrone",
+   "node": "C01_FRANA",
+   "phi": 5.2,
+   "r": 2.6,
+   "segno": [
+    5.35,
+    0,
+    1.7
+   ]
+  },
   { "id": "eco", "kind": "innesco", "x": 0, "z": 0, "r": 1.9, "node": "C01_ECO", "once": true, "phi": 8.6 },
-  { "id": "riposo", "kind": "oggetto", "x": 0, "z": 0, "label": "Sedersi al riparo", "node": "C01_RIPOSO", "phi": 11.4, "off": 0.9, "r": 1.7 },
-  { "id": "fondo", "kind": "uscita", "x": 0, "z": 0, "phi": 14.6, "r": 1.7, "label": "Entrare nella sala cava", "node": "C01_ENTRA_SALA" }
+  {
+   "id": "riposo",
+   "kind": "oggetto",
+   "x": 0,
+   "z": 0,
+   "label": "Sedersi al riparo",
+   "node": "C01_RIPOSO",
+   "phi": 11.4,
+   "off": 0.9,
+   "r": 1.7,
+   "segno": [
+    11.4,
+    1,
+    0.9
+   ]
+  },
+  {
+   "id": "fondo",
+   "kind": "uscita",
+   "x": 0,
+   "z": 0,
+   "phi": 14.6,
+   "r": 1.7,
+   "label": "Entrare nella sala cava",
+   "node": "C01_ENTRA_SALA",
+   "segno": [
+    14.8,
+    0,
+    1.9
+   ]
+  }
  ],
  "props": [
-  { "m": "nicchia", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 2.4, "off": 2.1 },
+  { "m": "nicchia", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 2.4, "off": 2.1, "v": 0 },
   {
    "m": "lastrone",
    "x": 0,
@@ -37,7 +95,8 @@
    "solid": 1.9,
    "if": [
     "!flag:frana_superata"
-   ]
+   ],
+   "v": 1
   },
   {
    "m": "passerella",
@@ -49,7 +108,8 @@
    "if": [
     "flag:frana_superata",
     "!flag:corda_frana"
-   ]
+   ],
+   "v": 2
   },
   {
    "m": "corda_tesa",
@@ -60,14 +120,16 @@
    "phi": 5.35,
    "if": [
     "flag:corda_frana"
-   ]
+   ],
+   "v": 3
   },
-  { "m": "portale", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 14.8 },
-  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 0.6, "off": 1.7 },
-  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 3.6, "off": 1.7 },
-  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 6.7, "off": 1.7 },
-  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 9.6, "off": 1.7 },
-  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 12.4, "off": 1.7 }
+  { "m": "portale", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 14.8, "v": 4 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 0.6, "off": 1.7, "v": 5 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 3.6, "off": 1.7, "v": 0 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 6.7, "off": 1.7, "v": 1 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 9.6, "off": 1.7, "v": 2 },
+  { "m": "torcia_muro", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 12.4, "off": 1.7, "v": 3 },
+  { "m": "pietra_bassa", "x": 0, "z": 0, "s": 1, "r": 0, "phi": 11.4, "off": 1, "v": 0 }
  ],
  "lights": [
   { "x": 0, "z": 0, "y": 1.8, "color": "#ff9a4a", "int": 9, "dist": 9, "flicker": true, "phi": 0.6, "off": 1.2 },
