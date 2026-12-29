@@ -136,13 +136,14 @@ Pages serve i file così come sono, senza compilarli. `index.html` nella radice 
 | `src/render/surface.ts` | materiali PBR, texture del terreno, muschio, acqua, vento, nebbia; variante leggera per la Bassa |
 | `src/render/arte.ts` | carica texture e modelli inclusi nella build |
 | `src/render/characters.ts` | personaggi, scheletro, due livelli di dettaglio |
+| `src/render/clips.ts` | clip di animazione: lettura, miscela, appoggio dei piedi |
 | `src/render/motion.ts` | pose chiave, gesti, passo con piedi piantati |
 | `src/render/terrain.ts`, `props.ts`, `kit.ts`, `dress.ts` | terreno, oggetti, unione delle reti, vegetazione e arredo |
 | `src/render/stage.ts`, `themes.ts`, `post.ts` | scena, luci e ombre; atmosfera di ogni luogo; post-produzione |
 | `art/` | texture e modelli generati, usati dalla build |
 | `tools/arte/`, `tools/busti.mjs` | sorgenti che li rigenerano; ritratti dai modelli del gioco |
 
-Interfaccia e animazioni in dettaglio: [INTERFACCIA.md](INTERFACCIA.md).
+Interfaccia e animazioni in dettaglio: [INTERFACCIA.md](INTERFACCIA.md). Origine e adattamento dei modelli: [MODELLI.md](MODELLI.md).
 
 La scena legge lo stato e non lo modifica: collisioni e regole stanno in `src/core`.
 

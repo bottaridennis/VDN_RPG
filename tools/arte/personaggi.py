@@ -312,5 +312,5 @@ def export():
             for k, b in enumerate(BONES):
                 g = ob.vertex_groups.new(name=b); idx = np.nonzero(W[:, k] > .004)[0]
                 for i in idx: g.add([int(i)], float(W[i, k]), 'REPLACE')
-    from pack import pack; pack('personaggi', packed, dict(ossa=[[n, p, list(a)] for n, (p, a) in BONES.items()], slot=SLOTS)); print('moduli', len(MODS), 'triangoli', tot); out = ROOT / 'art/modelli/personaggi.glb'; bpy.ops.export_scene.gltf(filepath=str(out), export_format='GLB', export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_materials='NONE', export_animations=False, export_texcoords=False, export_yup=True, export_skins=True); print(out.stat().st_size // 1024, 'KB')
+    from pack import pack; pack('personaggi', packed, dict(ossa=[[n, p, list(a)] for n, (p, a) in BONES.items()], slot=SLOTS), ROOT / 'art/modelli/moduli.bin'); print('moduli', len(MODS), 'triangoli', tot); out = ROOT / 'art/modelli/personaggi.glb'; bpy.ops.export_scene.gltf(filepath=str(out), export_format='GLB', export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_materials='NONE', export_animations=False, export_texcoords=False, export_yup=True, export_skins=True); print(out.stat().st_size // 1024, 'KB')
 if __name__ == '__main__': export()

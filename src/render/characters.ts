@@ -1,17 +1,20 @@
 import * as THREE from 'three';
 import { Kit, net, type V3 } from './kit';
-import { LAYER, bones as BONES, people, slots as SLOTS } from './arte';
+import { LAYER, bones as BONES, eyes, motions, people, slots as SLOTS, tracks, type Sex } from './arte';
+import { Stance, sole, step as solePos } from './clips';
 import { U, surface } from './surface';
 import { CLIPS, GESTURES, Gait, curve, limb, pose as clipPose, type Bone, type Clip, type Side } from './motion';
 
 export type Anim = 'attacco' | 'lancio' | 'colpito' | 'interagisci' | 'cadi' | 'alzati' | 'para' | 'schiva' | 'sguaina';
 export type Pose = 'libero' | 'guardia' | 'ginocchio' | 'seduto' | 'terra' | 'svanito';
 
+/** Tratti che deformano la testa comune: larghezza, mascella, lunghezza, naso, arcata, zigomi, orecchie, mento. */
+export interface Face { w: number; jaw: number; len: number; nose: number; brow: number; cheek: number; ear: number; chin: number }
 interface Look {
   skin: string; hair: string; hairStyle: 'corti' | 'lunghi' | 'spettinati' | 'raccolti' | 'nessuno' | 'elmo' | 'cappello'; beard?: string; eyes: string; brow?: string;
   torso: string; trim: string; arms: string; hands: string; legs: string; boots: string; belt: string;
   armor?: boolean; worn?: boolean; robe?: string; tabard?: string; cape?: string; capeTrim?: string; hood?: string; pack?: boolean; glasses?: boolean; lens?: boolean; shawl?: string;
-  weapon?: 'spada' | 'spadone' | 'bastone' | 'pugnale' | 'mazza' | 'bastone_pastore' | 'libro' | 'arco' | 'lancia'; height?: number; bulk?: number; ghost?: boolean; tatters?: boolean; ribbon?: boolean; /** fascia al braccio, croce sul petto, occhio coperto, maschera senza volto */ band?: string; cross?: string; patch?: boolean; blind?: boolean;
+  weapon?: 'spada' | 'spadone' | 'bastone' | 'pugnale' | 'mazza' | 'bastone_pastore' | 'libro' | 'arco' | 'lancia'; height?: number; bulk?: number; /** corpo femminile; tratti del volto oltre a quelli ricavati dal nome */ fem?: boolean; face?: Partial<Face>; ghost?: boolean; tatters?: boolean; ribbon?: boolean; /** fascia al braccio, croce sul petto, occhio coperto, maschera senza volto */ band?: string; cross?: string; patch?: boolean; blind?: boolean;
 }
 export const LOOKS: Record<string, Look> = {
   aldren: { skin: '#b98a66', hair: '#33261d', hairStyle: 'corti', beard: '#3a2a20', eyes: '#3a4a50', torso: '#6b6660', trim: '#4a3a2c', arms: '#5a5650', hands: '#a87a58', legs: '#3a332d', boots: '#3b2a1e', belt: '#5a3c24', armor: true, worn: true, cape: '#2e241f', hood: '#33281f', weapon: 'spadone', bulk: 1.08, height: 1.03 },
@@ -71,40 +74,76 @@ export const LOOKS: Record<string, Look> = {
 const STAFF = new Set<string>(['bastone', 'bastone_pastore', 'lancia', 'arco']);
 export const quality = { lod: false };
 const lum = (c: string) => { const k = new THREE.Color(c).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace); return k.l; };
-/** Dal ritratto ai moduli: quali pezzi scolpiti compongono questa figura. */
+/** Donne: chi porta capelli lunghi o raccolti, salvo dove l’aspetto dice altro. */
+const isF = (model: string, k: Look) => k.fem ?? (model === 'vala' || k.hairStyle === 'lunghi' || k.hairStyle === 'raccolti');
+const seedOf = (m: string) => [...m].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7), HERO = ['aldren', 'myros', 'vala', 'jhoren'];
+/** Dal ritratto ai moduli: quali pezzi compongono questa figura. */
 function outfit(model: string, k: Look): string[] {
-  const fem = model === 'vala' || k.hairStyle === 'lunghi' || k.hairStyle === 'raccolti', child = (k.height ?? 1) < 0.7, grey = lum(k.hair) > 0.52, own = ['aldren', 'myros', 'vala', 'jhoren'].includes(model), seed = [...model].reduce((a, c) => a + c.charCodeAt(0), 0), m: string[] = [], old = grey && !own;
+  const fem = isF(model, k), f = fem ? '_f' : '', child = (k.height ?? 1) < 0.7, seed = seedOf(model), m: string[] = [], bare = k.hands === k.skin, face = () => m.push('testa' + f, 'occhi' + f, 'ciglia' + f);
+  // testa
   if (model === 'portatore') m.push('elmo_chiuso'); else if (k.blind) m.push('maschera');
   else {
-    m.push('testa_' + (own ? model : model === 'doppio' ? 'myros' : child ? 'bimba' : fem ? (old ? 'vecchia' : 'donna') : old ? 'vecchio' : seed % 3 === 0 ? 'aldren' : 'uomo'));
-    if (k.hairStyle === 'elmo') m.push('elmo'); else m.push('capelli_' + (own ? model : model === 'doppio' ? 'myros' : k.hairStyle === 'cappello' ? 'corti' : k.hairStyle === 'corti' && seed % 2 ? 'aldren' : k.hairStyle)); if (k.hairStyle === 'cappello') m.push('cappello');
-    if (k.beard) m.push(model === 'pastore' || model === 'vecchio' || model === 'serev' ? 'barba_lunga' : model === 'aldren' || (!old && seed % 2) ? 'barba_corta' : 'barba_piena');
+    face(); const h = k.hairStyle; if (h === 'elmo') m.push('elmo'); else if (h === 'cappello') m.push('ch_rasati' + f, 'cappello');
+    else if (fem) m.push(h === 'raccolti' ? (child ? 'ch_crocchie_f' : 'ch_crocchia_f') : h === 'corti' ? 'ch_rasati_f' : 'ch_lunghi_f'); else m.push(h === 'spettinati' || model === 'myros' || (h === 'corti' && seed % 3 !== 0 && model !== 'aldren') ? 'ch_riga' : h === 'lunghi' ? 'ch_lunghi' : 'ch_rasati');
+    if (k.beard) m.push('ch_barba');
   }
-  if (k.glasses) m.push('occhiali'); if (k.lens) m.push('lenti'); if (k.patch) m.push('benda');
-  const jacket = !k.armor && !fem && !k.robe && (k.pack || seed % 2 === 1 || model === 'viandante');
-  if (k.armor) m.push(k.worn ? 'corazza_usata' : 'corazza', k.worn ? 'braccio_usato' : 'braccio_piastre', k.worn ? 'schinieri_usati' : 'schinieri');
-  else { m.push(fem ? 'busto_donna' : jacket ? 'busto_giacca' : 'busto_camicia', k.robe && (model === 'vala' || !fem || k.cape) ? 'manica_larga' : 'manica', 'calzoni', child ? 'scarpe' : 'stivali'); if (!k.robe && !jacket) m.push('gonna_corta'); }
-  m.push(k.hands === k.skin ? 'mani' : 'guanti', fem && !k.armor ? 'cintura_donna' : 'cintura'); if (model === 'aldren') m.push('cintura_doppia');
-  if (k.robe) m.push(model === 'vala' ? 'gonna_vala' : 'gonna_lunga'); if (model === 'myros') m.push('gonna_piastre'); else if (k.tabard) m.push('sopravveste'); if (k.cross) m.push('croce'); if (k.band) m.push('fascia'); if (model === 'fornaia' || model === 'ilenne') m.push('grembiule'); if (k.shawl) m.push('scialle'); if (k.pack) m.push('zaino');
-  if (['pastore', 'viandante', 'messaggero', 'edran', 'rilevatrice'].includes(model)) m.push('borsa');
-  if (k.cape) m.push(model === 'vala' ? 'mantello_vala' : model === 'aldren' || k.tatters ? 'mantello_lacero' : 'mantello', model === 'vala' ? 'mantella_vala' : model === 'aldren' ? 'mantella_corta' : k.hood ? 'mantella' : 'cappuccio_mantello', ...(k.hood ? ['cappuccio_giu'] : [])); else if (k.hood) m.push('mantella', 'cappuccio_giu');
+  if (k.glasses) m.push('occhiali' + f); if (k.lens) m.push('lenti_f'); if (k.patch) m.push('benda');
+  // busto e braccia
+  const scout = !k.armor && !k.robe && !child && (k.pack || model === 'edran' || model === 'viandante' || seed % 4 === 1);
+  if (k.armor) { m.push(k.worn ? 'corazza_usata' + f : 'corazza', k.worn ? 'braccio_usato' + f : 'braccio_piastre', k.worn ? 'schinieri_usati' + f : 'schinieri', bare ? 'mani' + f : 'r_guanti' + f); if (!bare) m.push('dita' + f); }
+  else {
+    m.push((scout ? 'r_busto' : 'c_busto') + f, (scout ? 'r_gambe' : 'c_gambe') + f, (scout ? 'r_stivali' : 'c_stivali') + f);
+    if (k.robe && (model === 'vala' || !fem || k.cape)) m.push('manica_larga' + f, bare ? 'mani' + f : 'r_guanti' + f, ...(bare ? [] : ['dita' + f]));
+    else { m.push((scout ? 'r_maniche' : 'c_maniche') + f); if (bare) m.push('avambracci' + f); else m.push('r_guanti' + f, 'dita' + f, 'r_bracciali' + f); }
+  }
+  if (k.armor) m.push('cintura' + f); if (model === 'aldren') m.push('r_cinghia2'); if (scout) m.push('r_cinghia' + f);
+  if (k.robe) m.push(model === 'vala' ? 'gonna_vala_f' : 'gonna_lunga' + f); if (model === 'myros') m.push('gonna_piastre'); else if (k.tabard) m.push('sopravveste' + f); if (k.cross) m.push('croce'); if (k.band) m.push('fascia'); if (model === 'fornaia' || model === 'ilenne') m.push('grembiule_f'); if (k.shawl || child && fem) m.push(fem ? 'scialle_f' : 'mantella'); if (k.pack) m.push('zaino');
+  if (['pastore', 'viandante', 'messaggero', 'edran', 'rilevatrice'].includes(model)) m.push('borsa' + f);
+  if (k.cape) m.push(model === 'vala' ? 'mantello_vala_f' : model === 'aldren' || k.tatters ? 'mantello_lacero' : 'mantello' + f, model === 'vala' ? 'mantella_vala_f' : model === 'aldren' ? 'mantella_corta' : k.hood ? 'mantella' + f : 'cappuccio_mantello' + f, ...(k.hood ? ['cappuccio_giu' + f] : [])); else if (k.hood) m.push('mantella' + f, 'cappuccio_giu' + f);
   return m;
 }
-/** Tinta e materiale di ogni pezzo secondo l’aspetto del personaggio. */
-function dye(model: string, k: Look, mod: string): Record<string, [string, number]> {
-  const L = LAYER, plate = k.armor && !['croce', 'fascia', 'sopravveste'].includes(mod), cloth = L.tessuto, steel = model === 'portatore' ? '#8d9a94' : model === 'doppio' ? '#4a4f5e' : '#c9d0d6', gold = k.capeTrim ?? (model === 'vala' ? k.trim : k.cape ?? k.trim);
-  const sk = new THREE.Color(k.skin).lerp(new THREE.Color('#d8c4b4'), 0.2).getStyle(); return { pelle: [sk, L.pelle], capelli: [k.hair, L.liscio], barba: [k.beard ?? k.hair, L.liscio], occhio: [model === 'doppio' ? '#050505' : '#e6ddd0', L.liscio], iride: [k.eyes, L.liscio], busto: [k.torso, plate ? L.metallo : cloth], finitura: mod === 'croce' ? [k.cross ?? '#a02c2c', cloth] : mod === 'fascia' ? [k.band ?? k.trim, cloth] : mod === 'zaino' ? ['#8c7446', cloth] : [k.trim, plate ? L.metallo : cloth], braccia: [k.arms, plate && !k.worn ? L.metallo : cloth], mani: [k.hands === k.skin ? sk : k.hands, k.hands === k.skin ? L.pelle : L.cuoio], gambe: [k.legs, cloth], stivali: [k.boots, L.cuoio], cintura: [k.belt, L.cuoio], veste: [k.robe ?? k.torso, cloth], sopravveste: [k.tabard ?? k.torso, cloth], mantello: [k.cape ?? '#333', cloth], bordo: [gold, cloth], cappuccio: [k.hood ?? k.cape ?? '#333', cloth], scialle: [k.shawl ?? k.trim, cloth], acciaio: mod === 'elmo' ? ['#8a8982', L.metallo] : [steel, L.metallo], ottone: [mod === 'lenti' ? '#c9a45e' : '#a8854a', L.metallo], scuro: ['#1c1815', mod === 'occhiali' ? L.metallo : cloth], legno: ['#7a5636', L.legno], cuoio: [mod === 'zaino' ? '#6d5530' : mod === 'cappello' ? '#665840' : '#5a4030', L.cuoio], chiaro: ['#d8cfb8', cloth], luce: ['#8fc8ff', L.luce], camicia: ['#cbbf9e', cloth] };
+/** Volto di ciascuno: i protagonisti sono scelti a mano, gli altri variano in modo stabile col nome. */
+const FACES: Record<string, Partial<Face>> = { aldren: { w: 0.02, jaw: 0.07, nose: 0.7, brow: 1, cheek: -1, len: 0.3 }, myros: { w: 0, jaw: 0.05, nose: 0.1, brow: 0.2, cheek: 0.1, chin: 0.6 }, vala: { w: -0.02, jaw: -0.04, nose: -0.2, cheek: 0.3, len: 0.1 }, jhoren: { w: -0.04, jaw: -0.07, nose: 0.5, len: 0.5, ear: 0.9, cheek: -0.4, chin: -0.2 }, doppio: { w: 0, jaw: 0.05, nose: 0.1, brow: 0.2, cheek: -0.7, chin: 0.6 } };
+function faceOf(model: string, k: Look): Face {
+  let r = seedOf(model); const n = (a: number) => { r = (r * 137 + 911) % 9973; return ((r % 200) / 100 - 1) * a; }, old = lum(k.hair) > 0.52, child = (k.height ?? 1) < 0.7, f: Face = { w: n(0.045), jaw: n(0.07), len: n(0.7), nose: n(0.8), brow: n(0.7), cheek: n(0.7), ear: n(0.8), chin: n(0.6) };
+  if (old && !HERO.includes(model)) { f.cheek -= 1; f.nose += 0.7; f.brow += 0.5; f.ear += 0.6; } if (child) { f.w += 0.05; f.len = -0.9; f.nose = -0.8; f.cheek = 0.9; f.jaw = -0.03; f.brow = -0.5; } return { ...f, ...FACES[model], ...k.face };
 }
-const NECK = 1.19;
+const MOUTH = { M: 1.349, F: 1.3156 };
+/** Deforma testa, capelli, sopracciglia e barba con gli stessi tratti: ogni pezzo resta al suo posto. */
+function warp(pos: Float32Array, sex: Sex, f: Face, hair: string) {
+  const [, ey, ez] = eyes[sex], my = MOUTH[sex], g = (x: number, y: number, z: number, cx: number, cy: number, cz: number, r: number) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / (r * r)), ny = ey + (my - ey) * 0.56;
+  for (let i = 0; i < pos.length; i += 3) {
+    let x = pos[i], y = pos[i + 1], z = pos[i + 2]; const up = smooth(my - 0.075, my - 0.03, y), low = smooth(ey - 0.008, my - 0.012, y) * up, ax = Math.abs(x), sx = Math.sign(x);
+    if (hair === 'ruffle') { const q = Math.sin(x * 97 + y * 41) * Math.cos(z * 83 - y * 59), l = 0.006 + 0.011 * Math.max(0, q); x += x * 7 * l * up; y += l * 0.9 + q * 0.004; z += (z - 0.01) * 7 * l; }
+    const n = f.nose * g(ax * 1.1, y, z, 0, ny, ez + 0.035, 0.021), c = f.cheek * g(ax, y, z, 0.043, my + 0.026, ez - 0.004, 0.024), b = f.brow * g(ax * 0.7, y, z, 0.018, ey + 0.021, ez + 0.012, 0.019), h = f.chin * g(ax, y, z, 0, my - 0.032, ez + 0.012, 0.022), e = f.ear * smooth(0.062, 0.078, ax) * g(0, y, 0, 0, ey - 0.012, 0, 0.034);
+    x *= 1 + f.w * up + f.jaw * low; z += n * 0.0085 + b * 0.0045 + h * 0.006 + c * 0.003; y += -n * 0.002 - f.len * 0.0075 * low - b * 0.0012; x += sx * (c * 0.0055 + e * 0.007); z -= e * 0.003;
+    pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
+  }
+}
+/** Incarnato: la pittura del pacchetto è neutra e più chiara del materiale proiettato, quindi la tinta scende e perde giallo. */
+const skinTone = (k: Look, paint: boolean) => { const c = new THREE.Color(k.skin).lerp(new THREE.Color('#d8c4b4'), paint ? 0.12 : 0.2); return paint ? `#${c.multiply(new THREE.Color(0.86, 0.755, 0.79)).getHexString()}` : c.getStyle(); };
+/** Tinta e materiale di ogni pezzo secondo l’aspetto del personaggio. */
+function dye(model: string, k: Look, mod: string, paint: boolean): Record<string, [string, number]> {
+  const L = LAYER, plateLayer = k.worn ? L.metallo : L.lucido, plate = k.armor && !paint && !['croce', 'fascia', 'sopravveste'].includes(mod), cloth = L.tessuto, steel = model === 'portatore' ? '#8d9a94' : model === 'doppio' ? '#4a4f5e' : '#c9d0d6', gold = k.capeTrim ?? (model === 'vala' ? k.trim : k.cape ?? k.trim);
+  const sk = skinTone(k, paint); return { pelle: [sk, L.pelle], capelli: [k.hair, L.liscio], barba: [k.beard ?? k.hair, L.liscio], occhio: [model === 'doppio' ? '#050505' : '#e6ddd0', L.liscio], iride: [k.eyes, L.liscio], busto: [k.torso, plate ? plateLayer : cloth], finitura: mod === 'croce' ? [k.cross ?? '#a02c2c', cloth] : mod === 'fascia' ? [k.band ?? k.trim, cloth] : mod === 'zaino' ? ['#8c7446', cloth] : [k.trim, plate ? plateLayer : cloth], braccia: [k.arms, plate && !k.worn ? plateLayer : cloth], mani: [k.hands === k.skin ? sk : k.hands, k.hands === k.skin ? L.pelle : L.cuoio], gambe: [k.legs, cloth], stivali: [k.boots, L.cuoio], cintura: [k.belt, L.cuoio], veste: [k.robe ?? k.torso, cloth], sopravveste: [k.tabard ?? k.torso, cloth], mantello: [k.cape ?? '#333', cloth], bordo: [gold, cloth], cappuccio: [k.hood ?? k.cape ?? '#333', cloth], scialle: [k.shawl ?? k.trim, cloth], acciaio: mod === 'elmo' ? ['#8a8982', L.metallo] : [steel, paint || k.worn ? L.metallo : L.lucido], ottone: [mod === 'lenti' ? '#c9a45e' : '#a8854a', L.metallo], scuro: ['#1c1815', mod === 'occhiali' ? L.metallo : cloth], legno: ['#7a5636', L.legno], cuoio: [mod === 'zaino' ? '#6d5530' : mod === 'cappello' ? '#665840' : '#5a4030', L.cuoio], chiaro: ['#d8cfb8', cloth], luce: ['#8fc8ff', L.luce], camicia: [paint && k.trim !== k.torso && lum(k.trim) > 0.55 ? k.trim : '#b8aa8a', cloth] };
+}
 const enc = (x: number) => Math.min(255, Math.sqrt(Math.max(0, x) / 1.4) * 255), geoCache = new Map<string, THREE.BufferGeometry>();
 /** Fonde i moduli in una sola rete con pelle: una chiamata di disegno per personaggio. */
 function weave(model: string, k: Look, mods: string[], lod: boolean): THREE.BufferGeometry {
-  const key = model + mods.join() + lod, hit = geoCache.get(key); if (hit) return hit; const ns = mods.map(m => people.get(lod ? m + '_b' : m) ?? (() => { throw new Error('Modulo mancante: ' + m); })()), n = ns.reduce((a, q) => a + q.pos.length / 3, 0), t = ns.reduce((a, q) => a + q.idx.length, 0);
+  const key = model + mods.join() + lod, hit = geoCache.get(key); if (hit) return hit; const ns = mods.map(m => people.get(lod ? m + '_b' : m) ?? (() => { throw new Error('Modulo mancante: ' + m); })()), n = ns.reduce((a, q) => a + q.pos.length / 3, 0), t = ns.reduce((a, q) => a + q.idx.length, 0), sex: Sex = isF(model, k) ? 'F' : 'M', face = faceOf(model, k), [, ey, ez] = eyes[sex], my = MOUTH[sex];
   const pos = new Float32Array(n * 3), aP = new Float32Array(n * 3), N = new Int8Array(n * 4), C = new Uint8Array(n * 4), S = new Uint8Array(n * 4), J = new Uint8Array(n * 4), W = new Uint8Array(n * 4), I = new Uint32Array(t); let o = 0, io = 0; const c = new THREE.Color();
   ns.forEach((q, mi) => {
-    const d = dye(model, k, mods[mi]), tab = SLOTS.map(s => { const [h, l] = d[s]; c.set(h); return [c.r * 1.6, c.g * 1.6, c.b * 1.6, l]; }), m = q.pos.length / 3; pos.set(q.pos, o * 3); J.set(q.J!, o * 4); W.set(q.W!, o * 4);
-    for (let i = 0; i < m; i++) { const s = tab[q.q[i]], j = (o + i) * 4; for (let a = 0; a < 3; a++) { aP[(o + i) * 3 + a] = q.pos[i * 3 + a] * 1.55 + mi * 0.37; N[j + a] = q.nor[i * 3 + a]; C[j + a] = enc(q.col[i * 3 + a] / 255 * s[a]); } C[j + 3] = 255; S[j] = s[3]; if (s[3] === LAYER.luce) S[j + 2] = 255; }
-    if (mods[mi].startsWith('testa_') || mods[mi].startsWith('barba')) for (let i = 0; i < m; i++) { const j = (o + i) * 4, n = SLOTS[q.q[i]], x = q.pos[i * 3], y = q.pos[i * 3 + 1] - NECK, z = q.pos[i * 3 + 2]; if ((n === 'occhio' || n === 'iride' || n === 'scuro') && Math.abs(y - 0.124) < 0.02 && z > 0.06) S[j + 1] = 1 + Math.round(Math.min(1, Math.max(0, (y - 0.108) / 0.032)) * 254); else if (n === 'pelle' || n === 'barba') S[j + 3] = Math.round(255 * smooth(0.0705, 0.066, y) * smooth(0.015, 0.06, z) * (n === 'barba' ? smooth(-0.2, -0.02, y) : 1) * (1 - smooth(0.035, 0.07, Math.abs(x)))); }
+    const mod = mods[mi], base = mod.replace(/_f$/, ''), paint = !!q.U, d = dye(model, k, base, paint), tab = SLOTS.map(s => { const [h, l] = d[s]; c.set(h); return [c.r * 1.6, c.g * 1.6, c.b * 1.6, l]; }), m = q.pos.length / 3, head = base === 'testa' || base === 'occhi' || base === 'ciglia' || base.startsWith('ch_'); let P = q.pos;
+    if (head) { P = P.slice(); if (base !== 'occhi') warp(P, sex, face, base === 'ch_riga' && k.hairStyle === 'spettinati' ? 'ruffle' : ''); }
+    else if (base === 'benda') warp(P = P.slice(), sex, face, '');
+    else if (sex === 'F' && (base === 'c_busto' || base === 'scialle') && (k.height ?? 1) < 0.7) { P = P.slice(); for (let i = 0; i < P.length; i += 3) { const y = P[i + 1], b = smooth(0.93, 1.0, y) * smooth(1.21, 1.15, y), w = smooth(0.8, 0.9, y) * smooth(1.06, 0.96, y); if (P[i + 2] > 0.05) P[i + 2] = 0.05 + (P[i + 2] - 0.05) * (1 - 0.8 * b); P[i] *= 1 + 0.14 * w; } }
+    pos.set(P, o * 3); if (q.J) { J.set(q.J, o * 4); W.set(q.W!, o * 4); }
+    for (let i = 0; i < m; i++) {
+      const s = tab[q.q[i]], j = (o + i) * 4, v = (o + i) * 3; for (let a = 0; a < 3; a++) { N[j + a] = q.nor[i * 3 + a]; C[j + a] = enc(q.col[i * 3 + a] / 255 * s[a]); } C[j + 3] = 255;
+      if (paint) { aP[v] = q.U![i * 2] / 65535; aP[v + 1] = q.U![i * 2 + 1] / 65535; S[j] = 40 + q.layer! + (q.metal?.[i] ? 8 : 0); } else { const R = q.rest ?? q.pos; for (let a = 0; a < 3; a++) aP[v + a] = R[i * 3 + a] * 1.55 + mi * 0.37; S[j] = s[3]; if (s[3] === LAYER.luce) S[j + 2] = 255; }
+      if (base === 'occhi') S[j + 1] = 1 + Math.round(Math.min(1, Math.max(0, (P[i * 3 + 1] - ey + 0.0085) / 0.017)) * 254);
+      else if (base === 'testa' || base === 'ch_barba') { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2]; S[j + 3] = Math.round(255 * smooth(my + 0.0012, my - 0.004, y) * smooth(ez - 0.045, ez - 0.005, z) * (1 - smooth(0.026, 0.055, Math.abs(x))) * (1 - 0.6 * smooth(my - 0.03, my - 0.07, y))); }
+    }
     for (let i = 0; i < q.idx.length; i++) I[io + i] = q.idx[i] + o; o += m; io += q.idx.length;
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('aP', new THREE.BufferAttribute(aP, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 4)); g.setAttribute('skinIndex', new THREE.BufferAttribute(J, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4, true)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.8, 0), 1.6); geoCache.set(key, g); return g;
@@ -112,8 +151,13 @@ function weave(model: string, k: Look, mods: string[], lod: boolean): THREE.Buff
 const skinMat = () => { const un = { uDis: { value: 0 }, uHit: { value: 0 }, uGlow: { value: new THREE.Color('#9fd0ff') }, uFace: { value: new THREE.Vector2() }, uLid: { value: new THREE.Color('#a08070') } }; return { un, m: surface({ skin: true, extra: un }, { side: THREE.DoubleSide }) }; };
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Colpi per arma: due varianti alternate dove il gesto lo consente. */
-const BLOWS: Record<string, string[]> = { spada: ['fendente', 'traverso'], mazza: ['fendente', 'traverso'], pugnale: ['affondo', 'traverso'], spadone: ['spadone', 'spadone2'], lancia: ['picca'], bastone: ['asta'], bastone_pastore: ['asta'], arco: ['arco'] };
+const BLOWS: Record<string, string[]> = { spada: ['colpo', 'traverso'], mazza: ['colpo', 'fendente'], pugnale: ['affondo', 'traverso'], spadone: ['spadone', 'spadone2'], lancia: ['picca'], bastone: ['asta'], bastone_pastore: ['asta'], arco: ['arco'] };
 const SWAY: Record<string, string[]> = { aldren: ['orizzonte', 'spalla', 'bracciale'], myros: ['bracciale', 'spalla', 'orizzonte'], vala: ['occhiali', 'orizzonte', 'annuisce'], jhoren: ['orizzonte', 'annuisce', 'occhiali'], '': ['orizzonte', 'spalla', 'bracciale', 'orizzonte'] }, TALK = ['palmo', 'indica', 'petto', 'spalle', 'due_mani', 'palmo', 'annuisce', 'nega'];
+/** Gruppi di ossa che le pose a mano possono prendere in carico. */
+type Group = 'hips' | 'torso' | 'head' | 'armL' | 'armR'; const GROUPS: Group[] = ['hips', 'torso', 'head', 'armL', 'armR'];
+const IDX = new Map<string, number>(), idx = (n: string) => { let i = IDX.get(n); if (i === undefined) { i = tracks.indexOf(n); IDX.set(n, i); } return i; };
+/** Mano chiusa sull’impugnatura: rotazioni attorno all’asse avanti, verso il palmo. */
+const FIST: [string, number, number][] = [['idA', 1.25, 0], ['idB', 1.55, 0], ['fiA', 1.35, 0], ['fiB', 1.6, 0], ['thA', 0.55, 0.5], ['thB', 0.7, 0]];
 const RIGHT: ReadonlySet<Bone> = new Set<Bone>(['armR', 'foreR', 'handR']), ARMS: ReadonlySet<Bone> = new Set<Bone>(['armR', 'foreR', 'handR', 'armL', 'foreL', 'handL']);
 const TIP: Record<string, [number, number]> = { spada: [0.3, 0.8], spadone: [0.35, 1.0], pugnale: [0.1, 0.3], mazza: [0.25, 0.47], lancia: [0.7, 1.0], bastone: [0.55, 0.85], bastone_pastore: [0.55, 0.85] };
 const QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), QC = new THREE.Quaternion(), QH = new THREE.Quaternion(), QF = new THREE.Quaternion(), MB = new THREE.Matrix4(), MI = new THREE.Matrix4(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3a = new THREE.Vector3(), V4a = new THREE.Vector3(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), EU = new THREE.Euler();
@@ -133,14 +177,14 @@ export class Character {
   root = new THREE.Group(); body = new THREE.Group(); b = {} as Record<Bone, THREE.Bone>; hand!: THREE.Group; off!: THREE.Group; weapon?: THREE.Group; un: ReturnType<typeof skinMat>['un']; mat: THREE.Material;
   pose: Pose = 'libero'; speed = 0; t = Math.random() * 10; look: Look; oneShot?: { a: Anim; c: Clip; t: number; d: number; done?: () => void; hit?: () => void; fired?: boolean };
   target = { x: 0, z: 0 }; yaw = 0; tint = 0; talking = false; dissolve = 0; /** punto del mondo che sta guardando */ gaze?: THREE.Vector3; /** fermo immagine all’impatto, in secondi */ hold = 0; gait = new Gait(); opacity = 1; drawn = false; onStep?: (s: Side) => void;
-  private cur: Partial<Record<Bone, V3>> = {}; private vel: Partial<Record<Bone, V3>> = {}; private lift = 0; private off3: V3 = [0, 0, 0]; private prevYaw = 0; private turn = 0; private halo?: THREE.Mesh; private blob: THREE.Mesh; private far!: THREE.SkinnedMesh; private near?: THREE.SkinnedMesh; private kh = 1; private ik = 1; private two = 0; private fall = 0; private fallV = 0; private gy = 0; private gp = 0; private glance = 0; private glanceT = 0; private blink = rnd(0.5, 4); private mouth = 0; private mouthTo = 0; private mouthT = 0; private ges?: { c: Clip; t: number; w: number }; private gesT = rnd(3, 11); private blow = 0; private trail?: Trail; private cloak = [0, 1, 2].map(() => ({ x: 0, z: 0, vx: 0, vz: 0 }));
+  private A = new Stance(); private B = new Stance(); private O = new Stance(); private base: Record<string, number> = {}; private down = 0; private kneel = 0; private wp: Record<Group, number> = { hips: 0, torso: 0, head: 0, armL: 0, armR: 0 }; private hold2 = { L: 0, R: 0 }; private rest = { L: sole(), R: sole() }; private cyc = { L: sole(), R: sole() }; private stride = 1; private calm = 1; /** mento alzato: le registrazioni guardano un poco a terra */ private up = 0.2; private strap = 0; private ballY?: number; private lean = 0; sex: Sex; private cur: Partial<Record<Bone, V3>> = {}; private vel: Partial<Record<Bone, V3>> = {}; private off3: V3 = [0, 0, 0]; private prevYaw = 0; private turn = 0; private halo?: THREE.Mesh; private blob: THREE.Mesh; private far!: THREE.SkinnedMesh; private near?: THREE.SkinnedMesh; private kh = 1; private ik = 1; private two = 0; private fall = 0; private gy = 0; private gp = 0; private glance = 0; private glanceT = 0; private blink = rnd(0.5, 4); private mouth = 0; private mouthTo = 0; private mouthT = 0; private ges?: { c: Clip; t: number; w: number }; private gesT = rnd(3, 11); private blow = 0; private trail?: Trail; private cloak = [0, 1, 2].map(() => ({ x: 0, z: 0, vx: 0, vz: 0 }));
 
   constructor(public model: string) {
     const k = this.look = LOOKS[model] ?? LOOKS.guardia, s = skinMat(); this.un = s.un; this.mat = s.m; this.root.add(this.body);
-    const list = BONES.map(([n, , at]) => { const b = new THREE.Bone(); b.name = n; b.rotation.order = 'YXZ'; b.position.set(...at); this.b[n as Bone] = b; return b; }); BONES.forEach(([n, par, at], i) => { if (!par) { this.body.add(list[i]); return; } const p = BONES.find(q => q[0] === par)![2]; list[i].position.set(at[0] - p[0], at[1] - p[1], at[2] - p[2]); this.b[par as Bone].add(list[i]); void n; });
-    this.body.updateWorldMatrix(true, true); this.far = this.shape(new THREE.Skeleton(list), true);
+    const sex = this.sex = isF(model, k) ? 'F' : 'M', def = BONES[sex], list = def.map(([n, , at]) => { const b = new THREE.Bone(); b.name = n; b.rotation.order = 'YXZ'; b.position.set(...at); this.b[n as Bone] = b; return b; }); def.forEach(([, par], i) => { (par ? this.b[par as Bone] : this.body).add(list[i]); });
+    this.body.updateWorldMatrix(true, true); this.far = this.shape(new THREE.Skeleton(list, def.map(d => new THREE.Matrix4().set(...(d[3] as [number, number, number, number, number, number, number, number, number, number, number, number]), 0, 0, 0, 1))), true);
     for (const q of ['L', 'R'] as const) { const h = new THREE.Group(); h.position.set(q === 'L' ? -0.016 : -0.016, -0.066, 0.004); this.b[`hand${q}`].add(h); if (q === 'L') this.off = h; else { h.position.x = 0.016; this.hand = h; } }
-    this.un.uLid.value.set(new THREE.Color(k.skin).lerp(new THREE.Color('#d8c4b4'), 0.2)).multiplyScalar(1.15); this.arm(); const kh = this.kh = (k.height ?? 1) * 0.965, kb = Math.pow(k.bulk ?? 1, 0.8); this.body.scale.set(kh * kb, kh, kh * kb); if (kh < 0.7) this.b.head.scale.setScalar(1.32); else this.b.head.scale.setScalar(1.09);
+    this.un.uLid.value.set(skinTone(k, true)).multiplyScalar(0.85); this.arm(); const kh = this.kh = (k.height ?? 1) * 0.965, kb = Math.pow(k.bulk ?? 1, 0.8); this.body.scale.set(kh * kb, kh, kh * kb); if (kh < 0.7) this.b.head.scale.setScalar(1.3); else this.b.head.scale.setScalar(1.05);
     this.blob = new THREE.Mesh(BLOB, blobMat); this.blob.rotation.x = -Math.PI / 2; this.blob.position.y = 0.03; this.blob.scale.setScalar(0.62 * kb); this.blob.renderOrder = 1; this.root.add(this.blob);
   }
   /** Rete del corpo con volume di ingombro fisso: fuori campo non viene disegnata, né nella scena né nelle ombre. */
@@ -150,18 +194,18 @@ export class Character {
   private piece(mod: string) { const q = new THREE.Mesh(weave(this.model, this.look, [mod], false), this.mat); q.castShadow = q.receiveShadow = true; const g = new THREE.Group(); g.add(q); return g; }
   private arm() {
     const k = this.look; if (k.weapon) { this.weapon = this.piece(k.weapon); if (k.weapon === 'libro') { this.off.add(this.weapon); this.weapon.position.set(-0.02, -0.02, 0.06); this.weapon.rotation.set(1.25, 0, 0.2); } else this.hand.add(this.weapon); this.stow(); }
-    if (this.model === 'jhoren') { const c = new Kit(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; c.tube([[Math.cos(a) * 0.055, -0.07, Math.sin(a) * 0.055], [Math.cos(a) * 0.058, 0.04, Math.sin(a) * 0.058], [Math.cos(a) * 0.03, 0.09, Math.sin(a) * 0.03], [0, 0.105, 0]], 0.0035, '#b08a48', 'metal', 5); } c.cyl(0.06, 0.063, 0.014, '#8a6a34', { at: [0, -0.075, 0] }, 'metal', 14).torus(0.057, 0.004, '#b08a48', { at: [0, 0.03, 0], rot: [1.571, 0, 0] }, 'metal').torus(0.018, 0.004, '#b08a48', { at: [0, 0.122, 0] }, 'metal'); const g = c.build(); g.position.set(0.2, 0.04, -0.2); g.name = 'gabbia'; this.b.torso.add(g); }
-    if (this.model === 'aldren') { const c = new Kit().ico(0.055, '#b5a68a', { at: [0, -0.02, 0], s: [1, 1.15, 0.9], m: LAYER.tessuto }).cyl(0.03, 0.016, 0.045, '#a39377', { at: [0, 0.05, 0], m: LAYER.tessuto }); const g = c.build(); g.position.set(0.17, 0.02, 0.1); g.name = 'sacchetto'; g.visible = false; this.b.hips.add(g); }
+    if (this.model === 'jhoren') { const c = new Kit(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; c.tube([[Math.cos(a) * 0.055, -0.07, Math.sin(a) * 0.055], [Math.cos(a) * 0.058, 0.04, Math.sin(a) * 0.058], [Math.cos(a) * 0.03, 0.09, Math.sin(a) * 0.03], [0, 0.105, 0]], 0.0035, '#b08a48', 'metal', 5); } c.cyl(0.06, 0.063, 0.014, '#8a6a34', { at: [0, -0.075, 0] }, 'metal', 14).torus(0.057, 0.004, '#b08a48', { at: [0, 0.03, 0], rot: [1.571, 0, 0] }, 'metal').torus(0.018, 0.004, '#b08a48', { at: [0, 0.122, 0] }, 'metal'); const g = c.build(); g.position.set(0.185, -0.27, -0.25); g.name = 'gabbia'; this.b.torso.add(g); }
+    if (this.model === 'aldren') { const c = new Kit().ico(0.055, '#b5a68a', { at: [0, -0.02, 0], s: [1, 1.15, 0.9], m: LAYER.tessuto }).cyl(0.03, 0.016, 0.045, '#a39377', { at: [0, 0.05, 0], m: LAYER.tessuto }); const g = c.build(); g.position.set(0.16, -0.08, 0.1); g.name = 'sacchetto'; g.visible = false; this.b.hips.add(g); }
   }
   /** Arma al fianco, sulla schiena o in pugno. */
   stow(out = false) {
     const w = this.weapon, k = this.look.weapon; if (!w || k === 'libro') return; if (STAFF.has(k!)) { w.position.set(0, 0, 0); w.rotation.set(0, 0, 0); return; }
     this.drawn = out || this.model === 'portatore'; if (this.drawn) { this.hand.add(w); w.position.set(0, 0, 0.004); w.rotation.set(1.35, 0, 0); }
-    else if (k === 'spadone') { this.b.torso.add(w); w.position.set(0.17, 0.4, this.look.cape ? -0.21 : -0.16); w.rotation.set(0.04, 0, Math.PI - 0.5); }
-    else { this.b.hips.add(w); w.position.set(0.205, 0.09, 0.03); w.rotation.set(Math.PI + 0.5, 0, 0.1); }
+    else if (k === 'spadone') { this.b.torso.add(w); w.position.set(0.155, 0.08, this.look.cape ? -0.235 : -0.2); w.rotation.set(0.04, 0, Math.PI - 0.5); }
+    else { this.b.hips.add(w); w.position.set(this.look.armor ? 0.2 : 0.175, 0.02, 0.03); w.rotation.set(Math.PI + 0.5, 0, 0.1); }
   }
   play(a: Anim, d?: number, hit?: () => void): Promise<void> {
-    this.oneShot?.done?.(); if (a === 'colpito') this.un.uHit.value = 1; const W = this.look.weapon ?? '', set = a === 'attacco' ? BLOWS[W] ?? ['affondo'] : a === 'lancio' ? [STAFF.has(W) && W !== 'arco' ? 'lancio_asta' : 'lancio'] : a === 'sguaina' ? [W === 'spadone' ? 'sguaina_schiena' : 'sguaina'] : [a]; const c = CLIPS[set[a === 'attacco' ? this.blow++ % set.length : 0]]; this.trail?.clear();
+    this.oneShot?.done?.(); if (a === 'colpito') this.un.uHit.value = 1; const W = this.look.weapon ?? '', set = a === 'attacco' ? BLOWS[W] ?? ['affondo'] : a === 'lancio' ? [STAFF.has(W) && W !== 'arco' ? 'lancio_asta' : 'lancio'] : a === 'colpito' ? ['colpito', 'colpito2'] : a === 'sguaina' ? [W === 'spadone' ? 'sguaina_schiena' : 'sguaina'] : [a]; const c = CLIPS[set[this.blow++ % set.length]]; this.trail?.clear();
     return new Promise(r => { this.oneShot = { a, c, t: 0, d: d ?? c.d, done: r, hit }; });
   }
   /** Estrae l’arma con il gesto; chi ha un’asta in mano è già pronto. */
@@ -175,87 +219,99 @@ export class Character {
   }
   update(dt: number) {
     this.detail(); if (this.hold > 0) { this.hold -= dt; return; }
-    this.t += dt; const t = this.t, W = this.look.weapon, staff = STAFF.has(W!), book = W === 'libro', G = this.gait, kh = this.kh, o = this.oneShot;
+    this.t += dt; const t = this.t, W = this.look.weapon, staff = STAFF.has(W!), book = W === 'libro', G = this.gait, kh = this.kh, o = this.oneShot, straps = this.model === 'jhoren';
     const dy = arc(this.yaw - this.root.rotation.y); this.root.rotation.y += dy * Math.min(1, dt * 10); const yaw = this.root.rotation.y; this.turn += (arc(yaw - this.prevYaw) / Math.max(dt, 0.001) - this.turn) * Math.min(1, dt * 12); this.prevYaw = yaw;
-    const P: Partial<Record<Bone, V3>> = {}, set = (b: Bone, x: number, y = 0, z = 0) => { P[b] = [x, y, z]; }, add = (b: Bone, x: number, y = 0, z = 0) => { const q = P[b] ??= [0, 0, 0]; q[0] += x; q[1] += y; q[2] += z; };
-    const legs = this.pose === 'libero' || this.pose === 'guardia' || this.pose === 'svanito', guard = this.pose === 'guardia', body: V3 = [0, 0, 0], step: Record<Side, [number, number]> = { L: [0, 0], R: [0, 0] };
-    // riposo: respiro nel petto, il peso passa da un’anca all’altra
-    const br = Math.sin(t * 1.55), sh = Math.sin(t * 0.33 + this.look.skin.length * 1.7), hip = sh * sh * sh * 0.6 + sh * 0.4, w = G.w, run = G.run, sw = G.swing; let lift = -0.012;
-    set('hips', 0, hip * 0.04, hip * 0.055); set('torso', 0.02 + br * 0.018, -hip * 0.05, -hip * 0.075); set('head', -br * 0.012, 0, hip * 0.03); body[0] += hip * 0.028; body[1] -= Math.abs(hip) * 0.006;
-    set('armL', 0.05 - br * 0.014, 0, 0.1 + br * 0.012); set('armR', 0.05 - br * 0.014, 0, -0.1 - br * 0.012); set('foreL', -0.24); set('foreR', -0.24); set('handL', 0.05, 0, 0.05); set('handR', 0.05, 0, -0.05);
-    if (this.model === 'jhoren') { set('armL', -0.42, 0, 0.2); set('foreL', -2.0, 0.1, -0.5); set('armR', -0.42, 0, -0.2); set('foreR', -2.0, -0.1, 0.5); }
-    if (staff) { set('armR', -0.5, 0, -0.2); set('foreR', -0.8 + br * 0.02, 0, 0); }
-    if (book) { set('armL', -0.5, 0, 0.1); set('foreL', -1.2, -0.2, 0); set('armR', -0.5, 0, -0.1); set('foreR', -1.25 + Math.sin(t * 6) * 0.04 * (Math.sin(t * 0.7) > 0 ? 1 : 0), 0.5, 0); set('head', 0.25); }
-    if (guard) {
-      const bo = Math.sin(t * 2.6); lift = -0.075 + bo * 0.008; set('hips', 0.02, -0.4, 0); set('torso', 0.16 + br * 0.015, 0.16, 0); set('head', -0.12, 0.24, 0); body[0] = Math.sin(t * 1.3) * 0.012;
-      if (W === 'spadone') { set('armR', -0.72, 0, 0.16); set('foreR', -0.95 + bo * 0.02); set('handR', -0.1); set('armL', -0.9, 0, 0); set('foreL', -1.0); } else if (staff) { set('armR', -0.85, 0, -0.12); set('foreR', -0.75 + bo * 0.02); set('armL', -0.8, 0, 0.1); set('foreL', -1.2); } else if (!book) { set('armR', -0.55 - bo * 0.015, 0, -0.28); set('foreR', -1.15); set('handR', 0.05); set('armL', -0.75, 0, 0.12); set('foreL', -1.3 + bo * 0.02); }
+    const legs = this.pose === 'libero' || this.pose === 'guardia' || this.pose === 'svanito', guard = this.pose === 'guardia', robe = !!this.look.robe; G.advance(dt, this.root.position, kh, robe ? 0.74 : 1);
+    // ---- registrazioni: posa da fermo, ciclo di passo, azione ----
+    const st = this.pose === 'terra' ? 'cade' : this.pose === 'ginocchio' ? 'ginocchio' : this.pose === 'seduto' ? (this.talking ? 'seduto_parla' : 'seduto') : guard && !book ? 'guardia' : this.talking ? 'parla' : 'attesa', B = this.base, first = !Object.keys(B).length;
+    this.down = this.pose === 'terra' ? Math.min(1, this.down + dt / 1.7) : 0; this.kneel = this.pose === 'ginocchio' ? Math.min(1, this.kneel + dt / 0.9) : 0; if (first && this.pose === 'terra') this.down = 1; B[st] ??= 0; const A = this.A.clear(); let tot = 0;
+    for (const n in B) { B[n] = first ? 1 : clamp(B[n] + (n === st ? dt : -dt) / (st === 'cade' ? 0.12 : st === 'parla' || n === 'parla' ? 0.5 : 0.3), 0, 1); tot += B[n]; if (!B[n] && n !== st) delete B[n]; }
+    for (const n in B) { const m = motions.get(n)!, w = smooth(0, 1, B[n] / Math.max(1, tot)); A.add(n, n === 'cade' ? this.down : n === 'ginocchio' ? KNEEL[0] + (KNEEL[1] - KNEEL[0]) * (this.kneel < 1 ? 0 : 0.5 + 0.5 * Math.sin(t * 0.8)) : (t / m.d) % 1, w); } A.done();
+    let act = 0; if (o?.c.m) { const k = Math.min(1, o.t / o.d); act = smooth(0, 0.1, k) * smooth(1, 0.82, k); const L = o.c.m.map(q => motions.get(q[0])!.d * (q[2] - q[1])), sum = L.reduce((a, q) => a + q, 0); let u = k * sum, i = 0; while (i < L.length - 1 && u > L[i]) u -= L[i++]; const [n, a, z] = o.c.m[i]; this.O.clear().add(n, a + (z - a) * Math.min(1, u / L[i]), 1).done(); A.toward(this.O, act); }
+    const w = G.w, run = G.run; for (const s of ['L', 'R'] as const) solePos(A, this.sex, s, this.rest[s]);
+    // a riposo i piedi stanno più raccolti che nella registrazione, pensata per un combattente
+    const calm = this.calm += ((this.pose === 'libero' ? 1 - act : 0) - this.calm) * Math.min(1, dt * 6); for (const s of ['L', 'R'] as const) { const r = this.rest[s]; r.z = 0.02 + (r.z - 0.02) * (1 - 0.5 * calm); r.x *= 1 - 0.32 * calm; r.yaw *= 1 - 0.4 * calm; } A.hip[1] *= 1 - 0.6 * calm - (guard ? 0.32 * (1 - act) * (1 - calm) : 0);
+    const walk = robe && !guard ? 'passo2' : 'passo', mw = motions.get(walk)!, mr = motions.get('corsa')!, win = { L: [0, 0] as [number, number], R: [0, 0] as [number, number] }; if (w > 0.001) {
+      const C = this.B.clear().add(walk, G.phase, 1 - run).add('corsa', G.phase, run).done(); for (const s of ['L', 'R'] as const) { solePos(C, this.sex, s, this.cyc[s]); win[s][0] = mw[s]![0] + (mr[s]![0] - mw[s]![0]) * run; win[s][1] = mw[s]![1] + (mr[s]![1] - mw[s]![1]) * run; }
+      this.stride = G.len / kh / (mw.v! * mw.d + (mr.v! * mr.d - mw.v! * mw.d) * run); C.hip[1] *= 1 - run * 0.55 * (1 - Math.min(1, this.stride)); A.toward(C, w * (1 - act * 0.6));
     }
-    if (w > 0.02 && legs) {
-      const c1 = Math.cos(6.283 * (G.phase - 0.3)), amp = 0.75 + run * 0.35, mix = (b: Bone, x: number, y = 0, z = 0) => { const q = P[b] ??= [0, 0, 0]; q[0] += (x - q[0]) * w; q[1] += (y - q[1]) * w; q[2] += (z - q[2]) * w; }, up = (x: number) => Math.max(0, x);
-      mix('hips', 0.03 + run * 0.06, -sw * 0.28, c1 * 0.045 * (1 - run * 0.4)); mix('torso', 0.05 + run * 0.17 + clamp(G.acc * 0.02, -0.12, 0.14), sw * 0.5, -c1 * 0.05); mix('head', -0.05 - run * 0.16, -sw * 0.2, 0); body[0] += (c1 * 0.022 * (1 - run * 0.5) - body[0]) * w;
-      if (this.model !== 'jhoren' && !book && !(guard && W === 'spadone')) { mix('armL', 0.06 + sw * amp, 0, 0.1 + run * 0.05); mix('foreL', -0.3 - run * 1.05 - up(-sw) * 0.55); }
-      if (staff) { mix('armR', -0.55 + sw * -0.25, 0, -0.18); mix('foreR', -0.75 + sw * 0.2); } else if (this.model !== 'jhoren' && !book && !(guard && W === 'spadone')) { mix('armR', 0.06 - sw * amp, 0, -0.1 - run * 0.05); mix('foreR', -0.3 - run * 1.05 - up(sw) * 0.55); }
-      lift += G.bob - lift * w;
-    }
-    if (this.pose === 'ginocchio') { lift = -0.3; set('hips', 0); set('legL', -1.5, 0, 0.05); set('shinL', 1.5); set('legR', -0.05, 0, -0.05); set('shinR', 1.62); set('torso', 0.28 + br * 0.02, 0, 0); set('head', 0.42, 0, 0); set('armR', -0.5, 0, -0.1); set('foreR', -0.5); set('armL', -0.7, 0, 0.12); set('foreL', -0.5); }
-    if (this.pose === 'seduto') { lift = -0.32; set('hips', 0); set('legL', -1.5, 0, 0.12); set('shinL', 1.3); set('legR', -1.4, 0, -0.14); set('shinR', 1.15); set('torso', 0.12 + br * 0.02, 0, 0); set('armL', -0.6, 0, 0.12); set('foreL', -0.7); set('armR', -0.6, 0, -0.12); set('foreR', -0.7); }
-    if (this.pose === 'terra') { lift = 0.06 * smooth(0.5, 1, this.fall); set('hips', 0, 0.25, 0); set('torso', -0.05, 0.2, 0.1); set('armR', 0.12, 0, -0.75); set('foreR', -0.12); set('armL', 0.1, 0, 0.5); set('foreL', -0.25); set('legL', -0.45, 0, 0.12); set('shinL', 0.8); set('legR', 0.05, 0, -0.1); set('shinR', 0.15); set('head', 0.1, 0.5, 0.15); }
-    // sguardo: verso chi parla o ciò che interessa, con piccole deviazioni degli occhi
-    { this.glanceT -= dt; if (this.glanceT < 0) { this.glanceT = rnd(0.8, 3.2); this.glance = this.gaze ? rnd(-0.08, 0.08) : rnd(-0.3, 0.3); } let ty = this.glance * (1 - w), tp = 0; if (this.gaze && this.pose !== 'terra') { const dx = this.gaze.x - this.root.position.x, dz = this.gaze.z - this.root.position.z, d = Math.hypot(dx, dz), a = arc(Math.atan2(dx, dz) - yaw); if (d > 0.3 && Math.abs(a) < 2) { ty += clamp(a, -1.15, 1.15) * (1 - w * 0.5); tp = clamp(-(this.gaze.y - this.root.position.y - 1.45 * kh) / d, -0.4, 0.45); } } const q = Math.min(1, dt * 5), free = o ? 0.2 : 1; this.gy += (ty * free - this.gy) * q; this.gp += (tp * free - this.gp) * q; add('torso', 0, this.gy * 0.24); add('head', this.gp, this.gy * 0.7); if (this.talking) add('head', Math.sin(t * 4.1) * 0.03, Math.sin(t * 1.7) * 0.04, Math.sin(t * 2.3) * 0.025); }
+    // ---- pose a mano: armi in pugno, gesti, colpi che il pacchetto non ha ----
+    const P: Partial<Record<Bone, V3>> = {}, set = (b: Bone, x: number, y = 0, z = 0) => { P[b] = [x, y, z]; }, body: V3 = [0, 0, 0], step: Record<Side, [number, number]> = { L: [0, 0], R: [0, 0] }, wp: Record<Group, number> = { hips: 0, torso: 0, head: 0, armL: 0, armR: 0 }, want = (g: Group, k: number) => { wp[g] = Math.max(wp[g], k); };
+    const br = Math.sin(t * 1.55), sw = G.swing, ease = Math.min(1, dt * 9);
+    set('hips', 0); set('torso', 0.03 + br * 0.012); set('head', 0); set('armL', 0.05, 0, 0.1); set('armR', 0.05, 0, -0.1); set('foreL', -0.24); set('foreR', -0.24); set('handL', 0.05, 0, 0.05); set('handR', 0.05, 0, -0.05);
+    const busy = !!o || this.pose === 'terra', still = legs && !busy;
+    if (straps && !guard && this.pose !== 'seduto') { set('armL', -0.62, 0, 0.2); set('foreL', -2.05, 0.1, -0.4); set('armR', -0.62, 0, -0.2); set('foreR', -2.05, -0.1, 0.4); if (still && w < 0.95 || still && G.speed < 2.6) { want('armL', 1); want('armR', 1); } }
+    if (staff && this.pose !== 'terra') { set('armR', -0.5 + sw * -0.22 * w, 0, -0.18); set('foreR', -0.85 + sw * 0.18 * w); if (guard) { set('armR', -0.85, 0, -0.12); set('foreR', -0.75 + Math.sin(t * 2.6) * 0.02); set('armL', -0.8, 0, 0.1); set('foreL', -1.2); } want('armR', 1); }
+    if (book) { set('armL', -0.5, 0, 0.1); set('foreL', -1.2, -0.2); set('armR', -0.5, 0, -0.1); set('foreR', -1.25 + Math.sin(t * 6) * 0.04 * (Math.sin(t * 0.7) > 0 ? 1 : 0), 0.5); set('head', 0.25); if (this.pose !== 'terra') { want('armL', 1); want('armR', o?.c.m ? 0 : 1); want('head', this.talking || o ? 0.2 : 0.7); } }
+    if (guard && W === 'spadone') { const bo = Math.sin(t * 2.6); set('armR', -0.72, 0, 0.16); set('foreR', -1.0 + bo * 0.02); set('handR', -0.1); set('armL', -0.9); set('foreL', -1.0); if (this.drawn) want('armR', 1); }
     // gesti
-    this.gesT -= dt; if (this.gesT < 0) { const idle = !o && this.pose === 'libero' && w < 0.05; if (idle && this.talking) { this.gesture(TALK[Math.floor(Math.random() * TALK.length)]); this.gesT = this.ges!.c.d + rnd(0.1, 0.9); } else { if (idle && !this.ges) { const l = SWAY[this.model] ?? SWAY['']; this.gesture(this.gaze ? 'annuisce' : l[Math.floor(Math.random() * l.length)]); } this.gesT = rnd(5, 14); } }
-    const g = this.ges; if (g) { g.t += dt; if (o || w > 0.1 || this.pose !== 'libero') g.w -= dt * 6; if (g.t >= g.c.d || g.w <= 0) this.ges = undefined; else clipPose(g.c, g.t / g.c.d, P, body, step, g.w, book ? ARMS : staff ? RIGHT : null); }
+    this.gesT -= dt; if (this.gesT < 0) { const idle = !o && this.pose === 'libero' && w < 0.05; if (idle && this.talking) { this.gesture(TALK[Math.floor(Math.random() * TALK.length)]); this.gesT = this.ges!.c.d + rnd(1.2, 3.4); } else { if (idle && !this.ges) { const l = SWAY[this.model] ?? SWAY['']; this.gesture(this.gaze ? 'annuisce' : l[Math.floor(Math.random() * l.length)]); } this.gesT = rnd(6, 15); } }
+    const g = this.ges; if (g) { g.t += dt; if (o || w > 0.1 || this.pose !== 'libero') g.w -= dt * 6; if (g.t >= g.c.d || g.w <= 0) this.ges = undefined; else { const free = book ? ARMS : staff ? RIGHT : null, e = g.w * smooth(0, 0.28, g.t) * smooth(g.c.d, g.c.d - 0.35, g.t); clipPose(g.c, g.t / g.c.d, P, body, step, g.w, free); for (const n of GROUPS) if (!free?.has(n as Bone) && g.c.keys.some(q => q.p?.[n as Bone])) want(n, e); } }
     // azione
-    let tilt = 0, wantTwo = guard && this.drawn && W === 'spadone' && (!o || o.a === 'attacco') ? 1 : 0;
+    let tilt = 0, wantTwo = guard && this.drawn && W === 'spadone' && (!o || o.a === 'attacco') ? 1 : 0, fresh = false;
     if (o) {
       o.t += dt; const k = Math.min(1, o.t / o.d); if (k >= o.c.hit && !o.fired) { o.fired = true; o.hit?.(); }
-      if (this.pose !== 'terra' || o.a === 'cadi') clipPose(o.c, k, P, body, step); if (o.c.two && k > 0.05 && k < 0.95) wantTwo = 1; if (o.c.tilt) tilt = curve(o.c.tilt, k);
+      if (this.pose !== 'terra') { clipPose(o.c, k, P, body, step); if (!o.c.m && o.c.keys.length) { const e = smooth(0, 0.1, k) * smooth(1, 0.78, k); for (const n of GROUPS) want(n, e); fresh = true; } } if (o.c.two && k > 0.05 && k < 0.95) wantTwo = 1; if (o.c.tilt) tilt = curve(o.c.tilt, k);
       if (k >= 1) { this.oneShot = undefined; o.done?.(); }
     }
-    // piedi
-    const rest = REST[guard ? 'guardia' : 'libero'], R2 = (s: Side): [number, number, number] => [(rest[s][0] + step[s][0]) * kh, (rest[s][1] + (s === 'L' ? 1 : -1) * step[s][1]) * kh, rest[s][2]]; const wasIk = this.ik; this.ik += ((legs ? 1 : 0) - this.ik) * Math.min(1, dt * 9); if (wasIk < 0.05 && legs) this.gait.ready = false;
-    G.update(dt, this.root.position, yaw, { L: R2('L'), R: R2('R') }, kh, this.look.robe ? 0.74 : 1, !!o); if (G.landed && w > 0.4) this.onStep?.(G.landed);
     // molle: passaggi morbidi con un filo di inerzia, più tese durante le azioni
-    const f = o ? 34 : 14, h = Math.min(dt, 0.02), steps = Math.max(1, Math.ceil(dt / 0.02));
-    for (const n in this.b) { if (n.startsWith('cape') || n.startsWith('foot')) continue; const q = P[n as Bone] ?? [0, 0, 0], c = (this.cur[n as Bone] ??= [...q]), u = (this.vel[n as Bone] ??= [0, 0, 0]); for (let s = 0; s < steps; s++) for (let i = 0; i < 3; i++) { u[i] += ((q[i] - c[i]) * f * f - u[i] * 2 * f * 0.86) * h; u[i] = clamp(u[i], -60, 60); c[i] += u[i] * h; } this.b[n as Bone].rotation.set(c[0], c[1], c[2]); }
-    for (const s of ['L', 'R'] as const) this.b[`foot${s}`].rotation.set(this.pose === 'terra' ? 0.4 : -((P[`leg${s}`]?.[0] ?? 0) + (P[`shin${s}`]?.[0] ?? 0)) * (this.pose === 'ginocchio' && s === 'R' ? -0.4 : 0.72), 0, 0);
-    if (this.weapon && staff && this.pose !== 'terra') { const g = this.weapon; g.parent!.updateWorldMatrix(true, false); g.parent!.getWorldQuaternion(QA).invert(); this.root.getWorldQuaternion(QB); g.quaternion.copy(QA.multiply(QB.multiply(QC.setFromEuler(EU.set(W === 'arco' ? 0 : tilt + 0.05 * (1 - w) + Math.min(0.16, G.speed * 0.04), 0, W === 'arco' && o ? 0 : guard ? 0.12 : 0))))); }
-    // corpo: affondo, quota, inclinazione nelle curve, caduta con rimbalzo
-    const e = Math.min(1, dt * (o ? 22 : 12)); this.lift += (lift - this.lift) * e; for (let i = 0; i < 3; i++) this.off3[i] += (body[i] - this.off3[i]) * Math.min(1, dt * (o ? 30 : 10));
-    if (this.pose === 'terra') { if (!o || o.a !== 'cadi' || o.t > 0.16) { this.fallV += 13 * dt; this.fall += this.fallV * dt; if (this.fall >= 1) { this.fall = 1; this.fallV = this.fallV > 1.2 ? -this.fallV * 0.2 : 0; } } } else { this.fallV = 0; this.fall += -this.fall * Math.min(1, dt * 7); }
-    this.body.position.set(this.off3[0], this.lift + this.off3[1] + (G.drop + (this.fall > 0.5 ? 0.02 : 0)) * (legs ? 1 : 0), this.off3[2]); this.body.rotation.set(-1.5 * this.fall, 0, clamp(-this.turn * G.speed * 0.011, -0.16, 0.16) * w);
-    if (this.ik > 0.01) this.stand(yaw);
+    const f = o ? 34 : 14, h = Math.min(dt, 0.02), steps = Math.max(1, Math.ceil(dt / 0.02)); for (const n in P) { const q = P[n as Bone]!, c = (this.cur[n as Bone] ??= [...q]), u = (this.vel[n as Bone] ??= [0, 0, 0]); for (let s = 0; s < steps; s++) for (let i = 0; i < 3; i++) { u[i] += ((q[i] - c[i]) * f * f - u[i] * 2 * f * 0.86) * h; u[i] = clamp(u[i], -60, 60); c[i] += u[i] * h; } }
+    for (const n of GROUPS) this.wp[n] += (wp[n] - this.wp[n]) * (fresh || wp[n] < this.wp[n] ? Math.min(1, dt * 26) : ease);
+    // ---- composizione ----
+    const q = A.q, put = (b: string) => { const i = idx(b) * 4; this.b[b as Bone].quaternion.set(q[i], q[i + 1], q[i + 2], q[i + 3]); }; for (const n of tracks) put(n);
+    const mixTo = (b: Bone, src: Bone, part: number, k: number) => { if (k < 0.002) return; const c = this.cur[src]!; QA.setFromEuler(EU.set(c[0], c[1], c[2], 'YXZ')); if (part < 1) QA.slerp(QI, 1 - part); this.b[b].quaternion.slerp(QA, k); }, v = this.wp;
+    mixTo('hips', 'hips', 1, v.hips); mixTo('spine1', 'torso', 0.3, v.torso); mixTo('spine2', 'torso', 0.35, v.torso); mixTo('torso', 'torso', 0.35, v.torso); mixTo('neck', 'head', 0.35, v.head); mixTo('head', 'head', 0.65, v.head);
+    for (const s of ['L', 'R'] as const) { const k = v[`arm${s}`]; if (k > 0.002) { this.b[`clav${s}`].quaternion.slerp(QI, k * 0.7); mixTo(`arm${s}`, `arm${s}`, 1, k); mixTo(`fore${s}`, `fore${s}`, 1, k); mixTo(`hand${s}`, `hand${s}`, 1, k); }
+      const gripped = s === 'R' ? (staff || (this.drawn && !!W) ? 1 : this.strap * k * 0.8) : book ? 0.6 : this.strap > 0.5 ? this.strap * k * 0.8 : Math.max(this.two, 0); this.hold2[s] += (gripped - this.hold2[s]) * ease; const hk = this.hold2[s]; if (hk > 0.01) for (const [n, z, y] of FIST) this.b[(n + s) as Bone].quaternion.slerp(QA.setFromEuler(EU.set(0, s === 'L' ? -y : y, s === 'L' ? -z : z, 'YXZ')), hk); }
+    // sguardo: verso chi parla o ciò che interessa, distribuito fra petto, collo e testa
+    { this.glanceT -= dt; if (this.glanceT < 0) { this.glanceT = rnd(0.8, 3.2); this.glance = this.gaze ? rnd(-0.08, 0.08) : rnd(-0.3, 0.3); } let ty = this.glance * (1 - w), tp = 0; if (this.gaze && this.pose !== 'terra') { const dx = this.gaze.x - this.root.position.x, dz = this.gaze.z - this.root.position.z, d = Math.hypot(dx, dz), a = arc(Math.atan2(dx, dz) - yaw); if (d > 0.3 && Math.abs(a) < 2) { ty += clamp(a, -1.15, 1.15) * (1 - w * 0.5); tp = clamp(-(this.gaze.y - this.root.position.y - 1.4 * kh) / d, -0.4, 0.45); } } const e = Math.min(1, dt * 5), free = o ? 0.2 : this.pose === 'terra' ? 0 : 1; this.gy += (ty * free - this.gy) * e; this.gp += (tp * free - this.gp) * e;
+      const nod = this.talking ? 1 : 0, look = (b: Bone, y: number, p: number, r = 0) => { this.b[b].quaternion.premultiply(QA.setFromEuler(EU.set(p, y, r, 'YXZ'))); }; look('spine2', this.gy * 0.22, 0); const su = (this.up += ((this.pose === 'terra' || this.pose === 'ginocchio' || book && !this.talking || o ? 0 : 0.2) - this.up) * e); look('neck', this.gy * 0.32, this.gp * 0.4 - su * 0.3); look('head', this.gy * 0.4 + nod * Math.sin(t * 1.7) * 0.03, this.gp * 0.6 - su * 0.7 + nod * Math.sin(t * 4.1) * 0.022, nod * Math.sin(t * 2.3) * 0.02); }
+    // corsa e curve: il corpo si piega nella direzione
+    this.lean += (clamp(G.acc * 0.012, -0.08, 0.1) * w - (st === 'guardia' ? 0.21 * (1 - act) * (1 - w * 0.5) : 0) - run * w * (robe ? 0.22 : 0.05) - this.lean) * Math.min(1, dt * 8); this.b.spine1.quaternion.premultiply(QA.setFromAxisAngle(AX, this.lean));
+    // ---- corpo: quota, affondo, ----
+    const e = Math.min(1, dt * (o ? 30 : 10)); for (let i = 0; i < 3; i++) this.off3[i] += (body[i] - this.off3[i]) * e; const wasIk = this.ik; this.ik = clamp(this.ik + (legs ? dt / 0.35 : -dt / (st === 'cade' ? 0.12 : 0.3)), 0, 1); if (first) this.ik = legs ? 1 : 0; if (wasIk < 0.05 && legs) G.ready = false;
+    const hip = BONES[this.sex][0][2], sc = this.body.scale; this.b.hips.position.set(hip[0] + A.hip[0], hip[1] + A.hip[1], hip[2] + A.hip[2] * (1 - w)); this.fall = st === 'cade' ? smooth(0.25, 0.85, this.down) : this.fall * (1 - Math.min(1, dt * 7));
+    this.body.position.set(this.off3[0], this.off3[1] + G.drop * (legs ? 1 : 0), this.off3[2]); this.body.rotation.set(0, 0, clamp(-this.turn * G.speed * 0.011, -0.16, 0.16) * w);
+    // piedi
+    for (const s of ['L', 'R'] as const) { this.rest[s].z += step[s][0]; this.rest[s].x += (s === 'L' ? 1 : -1) * step[s][1]; this.rest[s].x *= sc.x / sc.y; this.cyc[s].x *= sc.x / sc.y; } G.place(dt, this.root.position, yaw, this.rest, this.cyc, win, this.stride, kh, !!o); if (G.landed && w > 0.4) this.onStep?.(G.landed);
+    if (this.weapon && staff && this.pose !== 'terra') { const g = this.weapon; g.parent!.updateWorldMatrix(true, false); g.parent!.getWorldQuaternion(QA).invert(); this.root.getWorldQuaternion(QB); g.quaternion.copy(QA.multiply(QB.multiply(QC.setFromEuler(EU.set(W === 'arco' ? 0 : tilt + 0.05 * (1 - w) + Math.min(0.16, G.speed * 0.04), 0, W === 'arco' && o ? 0 : guard ? 0.12 : 0, 'YXZ'))))); }
+    if (this.ik > 0.01) this.stand();
     this.two += (wantTwo - this.two) * Math.min(1, dt * 12); if (this.two > 0.02 && this.weapon) this.grip(staff ? 0.32 : -0.12);
+    this.strap += ((straps && still && !guard && !this.ges ? 1 : 0) - this.strap) * Math.min(1, dt * 14); if (this.strap > 0.02 && v.armL > 0.02) { this.root.updateWorldMatrix(true, true); for (const s of ['L', 'R'] as const) { this.b.torso.localToWorld(V1.set(s === 'L' ? 0.1 : -0.1, -0.02, 0.115)); this.reach(s, v[`arm${s}`] * this.strap, 0.05); this.b[`hand${s}`].quaternion.slerp(QA.setFromEuler(EU.set(-0.1, 0, s === 'L' ? 0.25 : -0.25, 'YXZ')), v[`arm${s}`] * this.strap); } }
     if (o?.c.trail && this.weapon && TIP[W!]) { const k = o.t / o.d; if (k > o.c.trail[0] && k < o.c.trail[1]) { if (!this.trail) { this.trail = new Trail(); this.root.add(this.trail.mesh); } this.weapon.updateWorldMatrix(true, false); const l = TIP[W!]; this.trail.add(this.weapon.localToWorld(V1.set(0, l[0], 0)), this.weapon.localToWorld(V2.set(0, l[1], 0)), t); } } this.trail?.tick(t);
     if (this.look.cape) this.drape(dt, yaw);
     // volto: palpebre e labbra
     this.blink -= dt; if (this.blink < -0.17) this.blink = rnd(1.6, 5.2) * (Math.random() < 0.15 ? 0.1 : 1); const shut = this.pose === 'terra' ? 1 : this.blink < 0 ? Math.sin(Math.min(1, -this.blink / 0.17) * Math.PI) : 0; this.mouthT -= dt; if (this.mouthT < 0) { this.mouthT = rnd(0.07, 0.17); this.mouthTo = this.talking && Math.sin(t * 1.9) > -0.75 ? rnd(0.15, 1) : 0; } this.mouth += (this.mouthTo - this.mouth) * Math.min(1, dt * 20); this.un.uFace.value.set(Math.min(1, shut * 1.15), this.mouth);
     this.un.uHit.value = Math.max(0, this.un.uHit.value - dt * 3.4); this.dissolve = clamp(this.dissolve + (this.pose === 'svanito' ? dt / 1.1 : -dt / 0.7), 0, 1); this.un.uDis.value = this.dissolve; this.body.visible = this.dissolve < 0.995; this.blob.visible = this.dissolve < 0.4;
-    this.blob.position.x = this.off3[0]; if (this.halo?.visible) (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.65 + Math.sin(t * 4) * 0.2;
+    this.blob.position.x = this.off3[0] + A.hip[0] * kh; this.blob.position.z = A.hip[2] * kh * (1 - w); if (this.halo?.visible) (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.65 + Math.sin(t * 4) * 0.2;
   }
-  /** Gambe risolte dai piedi: caviglia sul punto d’appoggio, ginocchio nella direzione del piede. */
-  private stand(yaw: number) {
-    this.root.updateMatrix(); this.body.updateMatrix(); MB.multiplyMatrices(this.root.matrix, this.body.matrix); MI.copy(MB).invert(); const hips = this.b.hips; QH.copy(hips.quaternion).invert(); QA.copy(this.root.quaternion).multiply(this.body.quaternion).invert(); void yaw;
+  /** Gambe risolte dai piedi: l’avampiede sul punto d’appoggio, la caviglia dove la porta il beccheggio, il ginocchio nella direzione del piede. */
+  private stand() {
+    this.root.updateMatrix(); this.body.updateMatrix(); MB.multiplyMatrices(this.root.matrix, this.body.matrix); MI.copy(MB).invert(); const hips = this.b.hips; QH.copy(hips.quaternion).invert(); QA.copy(this.root.quaternion).multiply(this.body.quaternion).invert();
     for (const s of ['L', 'R'] as const) {
-      const f = this.gait[s], leg = this.b[`leg${s}`], shin = this.b[`shin${s}`], ft = this.b[`foot${s}`], up = Math.max(0, Math.sin(f.pitch)), toe = up * 0.1 * this.kh, fx = Math.sin(f.yaw), fz = Math.cos(f.yaw);
-      V1.set(f.p.x + fx * (1 - Math.cos(f.pitch)) * 0.1, f.p.y + f.h + 0.046 * this.kh + toe + Math.max(0, -f.pitch) * 0.05, f.p.z + fz * (1 - Math.cos(f.pitch)) * 0.1).applyMatrix4(MI).sub(hips.position).applyQuaternion(QH);
-      V2.set(fx, 0, fz).applyQuaternion(QA); V2.y *= 0.5; V2.z += 0.35; V2.normalize().applyQuaternion(QH); const th = limb(leg.position, V1, V2, -shin.position.y, -ft.position.y, 1, QB);
+      const f = this.gait[s], leg = this.b[`leg${s}`], shin = this.b[`shin${s}`], ft = this.b[`foot${s}`], toe = this.b[`toe${s}`], ball = this.ballY ??= BALL(this.sex);
+      QF.copy(QA).multiply(QB.setFromAxisAngle(AY, f.yaw)).multiply(QC.setFromAxisAngle(AX, f.pitch)); V1.set(f.p.x, f.p.y + f.h + ball * this.kh, f.p.z).applyMatrix4(MI).sub(V2.copy(toe.position).applyQuaternion(QF)).sub(hips.position).applyQuaternion(QH);
+      V2.set(Math.sin(f.yaw), 0, Math.cos(f.yaw)).applyQuaternion(QA); V2.y *= 0.5; V2.normalize().applyQuaternion(QH).multiplyScalar(0.3); V2.add(V3a.set(0, 0, 1).applyQuaternion(leg.quaternion)).normalize(); const th = limb(leg.position, V1, V2, -shin.position.y, -ft.position.y, 1, QB);
       leg.quaternion.slerp(QB, this.ik); shin.quaternion.slerp(QC.setFromAxisAngle(AX, th), this.ik);
-      QF.copy(QA).multiply(QB.setFromAxisAngle(AY, f.yaw)).multiply(QC.setFromAxisAngle(AX, f.pitch)); QC.copy(hips.quaternion).multiply(leg.quaternion).multiply(shin.quaternion).invert().multiply(QF); ft.quaternion.slerp(QC, this.ik);
+      QC.copy(hips.quaternion).multiply(leg.quaternion).multiply(shin.quaternion).invert().multiply(QF); ft.quaternion.slerp(QC, this.ik); if (f.s < 0) toe.quaternion.slerp(QC.setFromAxisAngle(AX, -Math.max(0, f.pitch)), this.ik);
     }
   }
-  /** Seconda mano sull’impugnatura. */
-  private grip(at: number) {
-    this.root.updateWorldMatrix(true, true); const T = this.b.torso, arm = this.b.armL, fore = this.b.foreL; T.worldToLocal(this.weapon!.localToWorld(V1.set(0, at, 0))); V3a.subVectors(arm.position, V1).normalize().multiplyScalar(0.055); V1.add(V3a); const th = limb(arm.position, V1, V4a.set(-0.5, 0.55, 0.65).normalize(), -fore.position.y, -this.b.handL.position.y, -1, QB); arm.quaternion.slerp(QB, this.two); fore.quaternion.slerp(QC.setFromAxisAngle(AX, th), this.two); this.b.handL.rotation.x += (0.3 - this.b.handL.rotation.x) * this.two;
+  /** Porta una mano su un punto del mondo (V1), gomito verso il basso e in fuori. */
+  private reach(s: Side, k: number, back: number) {
+    const C = this.b[`clav${s}`], arm = this.b[`arm${s}`], fore = this.b[`fore${s}`]; C.worldToLocal(V1); V3a.subVectors(arm.position, V1).normalize().multiplyScalar(back); V1.add(V3a); const th = limb(arm.position, V1, V4a.set(s === 'L' ? -0.5 : 0.5, 0.55, 0.65).normalize(), -fore.position.y, -this.b[`hand${s}`].position.y, -1, QB); arm.quaternion.slerp(QB, k); fore.quaternion.slerp(QC.setFromAxisAngle(AX, th), k);
   }
+  /** Seconda mano sull’impugnatura. */
+  private grip(at: number) { this.root.updateWorldMatrix(true, true); this.weapon!.localToWorld(V1.set(0, at, 0)); this.reach('L', this.two, 0.055); this.b.handL.quaternion.slerp(QA.setFromAxisAngle(AX, 0.3), this.two); }
+  /** Quanto il petto è piegato in avanti rispetto alla verticale. */
+  private pitch() { QA.copy(this.b.hips.quaternion).multiply(this.b.spine1.quaternion).multiply(this.b.spine2.quaternion).multiply(this.b.torso.quaternion); V1.set(0, 0, 1).applyQuaternion(QA); return Math.atan2(-V1.y, V1.z); }
   /** Mantello: tre lembi a pendolo, spinti da velocità, curve, vento e urti. */
   private drape(dt: number, yaw: number) {
-    const v = this.gait.v, s = Math.sin(yaw), c = Math.cos(yaw), fw = v.x * s + v.z * c, sd = v.x * c - v.z * s, g = U.wind.value, t = this.t, lie = this.fall, tx = this.cur.torso?.[0] ?? 0, hx = this.cur.hips?.[0] ?? 0, kn = this.pose === 'ginocchio' || this.pose === 'seduto' ? 0.3 : 0, n = Math.max(1, Math.ceil(dt / 0.02)), h = Math.min(dt / n, 0.03);
+    const v = this.gait.v, s = Math.sin(yaw), c = Math.cos(yaw), fw = v.x * s + v.z * c, sd = v.x * c - v.z * s, g = U.wind.value, t = this.t, lie = this.fall, tx = this.pitch(), hx = 0, kn = this.pose === 'ginocchio' || this.pose === 'seduto' ? 0.3 : 0, n = Math.max(1, Math.ceil(dt / 0.02)), h = Math.min(dt / n, 0.03);
     const K = [60, 38, 26], C = [9, 6, 4.4], gust = Math.sin(t * 1.3) * 0.5 + Math.sin(t * 2.9 + 1) * 0.3; for (let i = 0; i < 3; i++) { const q = this.cloak[i], X = [0.05 - (tx + hx) * 0.85, 0.02, -0.02][i] + clamp(fw, -1, 6) * [0.085, 0.06, 0.03][i] + (0.03 + 0.05 * gust) * g + Math.sin(t * 6.1 + i * 1.7) * 0.012 * Math.max(0, fw) + kn * i * 0.5 - this.gait.acc * 0.006, Zt = -clamp(sd, -2, 2) * 0.06 - this.turn * 0.022 + Math.sin(t * 1.7 + i * 1.1) * 0.03 * g; for (let j = 0; j < n; j++) { q.vx += ((X * (1 - lie) - q.x) * K[i] - q.vx * C[i]) * h; q.vz += ((Zt * (1 - lie) - q.z) * K[i] - q.vz * C[i]) * h; q.x += q.vx * h; q.z += q.vz * h; } q.x = clamp(q.x, i ? -0.12 : -tx * 0.9 - 0.02, 1.1); q.z = clamp(q.z, -0.4, 0.4); this.b[`cape${i + 1}` as Bone].rotation.set(q.x, q.z * 0.7, q.z); }
   }
 }
-/** Dove stanno i piedi a riposo: [avanti, lato, apertura]. */
-const REST: Record<string, Record<Side, [number, number, number]>> = { libero: { L: [0.03, 0.095, 0.16], R: [-0.02, -0.095, -0.2] }, guardia: { L: [0.19, 0.11, 0.05], R: [-0.19, -0.13, -0.6] } };
+/** Quota dell’avampiede a riposo e tratto dell’animazione in cui la figura resta inginocchiata. */
+const BALL = (x: Sex) => ['hips', 'legL', 'shinL', 'footL', 'toeL'].reduce((a, n) => a + BONES[x].find(b => b[0] === n)![2][1], 0), KNEEL: [number, number] = [0.45, 0.55], QI = new THREE.Quaternion();
 /** Ombra di contatto: presente a ogni qualità, ancora i piedi al suolo. */
 const BLOB = new THREE.PlaneGeometry(1, 1), blobMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, vertexShader: 'varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; void main(){ float r = dot(u, u); gl_FragColor = vec4(0., 0., 0., .5 * smoothstep(1., .05, r)); }' });
 

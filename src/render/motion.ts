@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import type { V3 } from './kit';
+import type { Sole } from './clips';
 
 /** Movimento dei personaggi: azioni a pose chiave, passo con piedi piantati, cinematica inversa. Non conosce rete né materiali. */
-export type Bone = 'hips' | 'torso' | 'head' | 'armL' | 'foreL' | 'handL' | 'armR' | 'foreR' | 'handR' | 'legL' | 'shinL' | 'footL' | 'legR' | 'shinR' | 'footR' | 'cape1' | 'cape2' | 'cape3';
+export type Bone = 'hips' | 'spine1' | 'spine2' | 'torso' | 'neck' | 'head' | 'clavL' | 'clavR' | 'toeL' | 'toeR' | 'thAL' | 'thBL' | 'idAL' | 'idBL' | 'fiAL' | 'fiBL' | 'thAR' | 'thBR' | 'idAR' | 'idBR' | 'fiAR' | 'fiBR' | 'armL' | 'foreL' | 'handL' | 'armR' | 'foreR' | 'handR' | 'legL' | 'shinL' | 'footL' | 'legR' | 'shinR' | 'footR' | 'cape1' | 'cape2' | 'cape3';
 export type Side = 'L' | 'R';
 type PoseMap = Partial<Record<Bone, V3>>;
 /** Andatura del tratto che porta alla chiave: morbida, che accelera (colpo), che frena (recupero). */
 type Ease = 's' | 'a' | 'd';
 interface Key { t: number; e?: Ease; p?: PoseMap; /** spostamento del corpo: destra, su, avanti */ b?: V3; /** passo del piede: [avanti, lato] */ L?: [number, number]; R?: [number, number] }
-export interface Clip { d: number; /** istante del contatto, 0–1 */ hit: number; keys: Key[]; /** finestra della scia dell’arma */ trail?: [number, number]; /** seconda mano sull’impugnatura */ two?: boolean; /** asta: inclinazione in avanti alle chiavi */ tilt?: [number, number][] }
+export interface Clip { d: number; /** istante del contatto, 0–1 */ hit: number; keys: Key[]; /** finestra della scia dell’arma */ trail?: [number, number]; /** seconda mano sull’impugnatura */ two?: boolean; /** asta: inclinazione in avanti alle chiavi */ tilt?: [number, number][]; /** animazioni registrate in sequenza: [nome, da, a] */ m?: [string, number, number][] }
 
 const v = (x: number, y = 0, z = 0): V3 => [x, y, z];
 export const CLIPS: Record<string, Clip> = {
@@ -54,18 +55,14 @@ export const CLIPS: Record<string, Clip> = {
     { t: 0.46, e: 'a', p: { hips: v(0.08, 0.35), torso: v(0.32, 0.4), head: v(-0.2, -0.6), armR: v(-1.05, 0, 0), foreR: v(-0.4) }, b: v(0, -0.12, 0.38), L: [0.5, 0] },
     { t: 0.6, e: 'd', p: { hips: v(0.08, 0.35), torso: v(0.33, 0.42), head: v(-0.2, -0.6), armR: v(-1.0, 0, 0), foreR: v(-0.45) }, b: v(0, -0.12, 0.38), L: [0.5, 0] },
     { t: 0.82, b: v(0, -0.03, 0.12), L: [0.18, 0] } ] },
-  arco: { d: 1.05, hit: 0.62, keys: [
-    { t: 0.22, p: { hips: v(0, -0.6), torso: v(0.05, -0.55), head: v(0, 1.0), armR: v(-1.3, 0, -0.35), foreR: v(-0.3), armL: v(-1.35, 0, -0.3), foreL: v(-0.9) } },
-    { t: 0.56, p: { hips: v(0, -0.7), torso: v(-0.04, -0.7), head: v(0, 1.25), armR: v(-1.5, 0, -0.75), foreR: v(-0.06), armL: v(-1.45, 0, 0.7), foreL: v(-2.05) }, b: v(0, 0, -0.05) },
-    { t: 0.64, e: 'a', p: { hips: v(0, -0.7), torso: v(-0.06, -0.74), head: v(0, 1.25), armR: v(-1.45, 0, -0.75), foreR: v(-0.1), armL: v(-1.2, 0, 1.25), foreL: v(-1.5) }, b: v(0, 0, -0.07) },
-    { t: 0.8, p: { hips: v(0, -0.6), torso: v(0, -0.6), head: v(0, 1.0), armR: v(-1.3, 0, -0.6), foreR: v(-0.2) } } ] },
+  // arco nella destra: fianco destro avanti, la sinistra tende fino alla guancia
+  arco: { d: 1.15, hit: 0.62, keys: [
+    { t: 0.22, p: { hips: v(0, 0.3), torso: v(0.05, 0.4), head: v(0, -0.65), armR: v(-1.15, 0, -0.85), foreR: v(-0.3), armL: v(-1.35, 0, -0.35), foreL: v(-0.7) } },
+    { t: 0.56, p: { hips: v(0, 0.55), torso: v(-0.03, 0.65), head: v(0, -1.1), armR: v(-0.35, 0, -1.45), foreR: v(-0.05), armL: v(-0.1, 0, 1.55), foreL: v(-2.3) }, b: v(0, 0, -0.05) },
+    { t: 0.64, e: 'a', p: { hips: v(0, 0.55), torso: v(-0.05, 0.7), head: v(0, -1.1), armR: v(-0.35, 0, -1.4), foreR: v(-0.1), armL: v(0.1, 0, 1.6), foreL: v(-1.7) }, b: v(0, 0, -0.07) },
+    { t: 0.8, p: { hips: v(0, 0.4), torso: v(0, 0.5), head: v(0, -0.85), armR: v(-0.45, 0, -1.2), foreR: v(-0.2) } } ] },
   // incantesimo: raccoglie, alza, spinge con entrambe le mani, assorbe il rinculo
-  lancio: { d: 1.12, hit: 0.56, keys: [
-    { t: 0.24, p: { hips: v(0.05, 0.1), torso: v(0.26, 0.12), head: v(0.2), armL: v(-0.75, 0, -0.25), foreL: v(-1.75, 0, -0.35), handL: v(0.3), armR: v(-0.75, 0, 0.25), foreR: v(-1.75, 0, 0.35), handR: v(0.3) }, b: v(0, -0.09, -0.02) },
-    { t: 0.46, p: { hips: v(-0.06, -0.2), torso: v(-0.22, -0.28), head: v(-0.12, 0.25), armL: v(-1.5, 0, 0.85), foreL: v(-1.0), handL: v(-0.5), armR: v(-1.9, 0, -0.75), foreR: v(-0.9), handR: v(-0.4) }, b: v(0, 0.03, -0.1) },
-    { t: 0.57, e: 'a', p: { hips: v(0.08, 0.2), torso: v(0.3, 0.22), head: v(-0.18, -0.2), armL: v(-1.5, 0, -0.05), foreL: v(-0.1), handL: v(-1.2), armR: v(-1.5, 0, 0.05), foreR: v(-0.12), handR: v(-1.0) }, b: v(0, -0.06, 0.22), L: [0.3, 0.02] },
-    { t: 0.74, e: 'd', p: { hips: v(0.02, 0.1), torso: v(0.12, 0.12), head: v(-0.08, -0.1), armL: v(-1.3, 0, 0.12), foreL: v(-0.35), handL: v(-0.9), armR: v(-1.3, 0, -0.12), foreR: v(-0.35), handR: v(-0.7) }, b: v(0, -0.03, 0.12), L: [0.3, 0.02] },
-    { t: 0.88, b: v(0, 0, 0.03), L: [0.08, 0] } ] },
+  lancio: { d: 1.3, hit: 0.5, m: [['magia_a', 0, 1], ['magia_c', 0, 1], ['magia_d', 0, 1]], keys: [] },
   // col bastone: lo alza, traccia, lo pianta a terra mentre l’altra mano indica
   lancio_asta: { d: 1.2, hit: 0.56, tilt: [[0, 0.05], [0.3, -0.25], [0.46, -0.35], [0.57, 0.3], [0.8, 0.2], [1, 0.05]], keys: [
     { t: 0.24, p: { hips: v(0.03, 0.15), torso: v(0.18, 0.2), head: v(0.15), armR: v(-0.9, 0, -0.1), foreR: v(-1.4), armL: v(-0.5, 0, -0.3), foreL: v(-1.7, 0, -0.4), handL: v(0.3) }, b: v(0, -0.07, 0) },
@@ -80,15 +77,13 @@ export const CLIPS: Record<string, Clip> = {
   schiva: { d: 0.6, hit: 0.3, keys: [
     { t: 0.3, e: 'd', p: { hips: v(-0.05, -0.3, -0.12), torso: v(-0.2, -0.45, -0.32), head: v(0.12, 0.5, 0.2), armL: v(-0.6, 0, 0.6), foreL: v(-1.1), armR: v(-0.3, 0, -0.75), foreR: v(-0.9) }, b: v(-0.2, -0.1, -0.12), R: [-0.08, 0.2] },
     { t: 0.55, p: { torso: v(-0.1, -0.35, -0.2), head: v(0.08, 0.35, 0.1) }, b: v(-0.18, -0.08, -0.1), R: [-0.06, 0.18] }, { t: 0.85, b: v(-0.04, -0.01, -0.02) } ] },
-  colpito: { d: 0.56, hit: 0.2, keys: [
-    { t: 0.14, e: 'a', p: { hips: v(-0.1, 0.1), torso: v(-0.34, 0.42, 0.1), head: v(-0.4, 0.35, 0.1), armL: v(-0.55, 0, 0.75), foreL: v(-0.9), armR: v(-0.35, 0, -0.7), foreR: v(-0.8) }, b: v(0, -0.04, -0.12) },
-    { t: 0.4, e: 'd', p: { hips: v(0.05, 0.05), torso: v(0.24, 0.22, 0.04), head: v(0.22, 0.1), armL: v(-0.6, 0, 0.35), foreL: v(-1.2), armR: v(-0.4, 0, -0.35), foreR: v(-1.0) }, b: v(0, -0.09, -0.16), R: [-0.22, 0.02] },
-    { t: 0.75, b: v(0, -0.02, -0.05), R: [-0.05, 0] } ] },
-  interagisci: { d: 1.05, hit: 0.45, keys: [
-    { t: 0.36, p: { hips: v(0.12, -0.1), torso: v(0.46, -0.2), head: v(0.2, 0.15), armR: v(-1.35, 0, 0.05), foreR: v(-0.35), handR: v(-0.3), armL: v(0.1, 0, 0.2), foreL: v(-0.5) }, b: v(0, -0.12, 0.08), L: [0.18, 0] },
-    { t: 0.62, p: { hips: v(0.12, -0.05), torso: v(0.44, -0.1), head: v(0.24, 0.05), armR: v(-1.25, 0, 0.1), foreR: v(-0.6), handR: v(0.3) }, b: v(0, -0.12, 0.07), L: [0.18, 0] }, { t: 0.85, b: v(0, -0.02, 0.02) } ] },
+  colpito: { d: 0.62, hit: 0.2, m: [['petto', 0, 1]], keys: [{ t: 0.3, b: v(0, -0.02, -0.12), R: [-0.2, 0.02] }, { t: 0.7, b: v(0, -0.02, -0.06), R: [-0.06, 0] }] },
+  colpito2: { d: 0.66, hit: 0.2, m: [['testa', 0, 1]], keys: [{ t: 0.3, b: v(0, -0.02, -0.14), R: [-0.2, 0.02] }, { t: 0.7, b: v(0, -0.02, -0.06), R: [-0.06, 0] }] },
+  colpo: { d: 1.05, hit: 0.42, trail: [0.3, 0.56], m: [['colpo', 0, 1]], keys: [{ t: 0.44, b: v(0, 0, 0.3) }, { t: 0.62, b: v(0, 0, 0.3) }] },
+  raccogli: { d: 0.9, hit: 0.5, m: [['prende', 0, 1]], keys: [] },
+  interagisci: { d: 1.25, hit: 0.45, m: [['usa', 0, 1]], keys: [] },
   alzati: { d: 0.95, hit: 0.5, keys: [{ t: 0.01, p: { torso: v(0.5), head: v(0.3), armL: v(-0.8, 0, 0.2), foreL: v(-0.4), armR: v(-0.7, 0, -0.2), foreR: v(-0.4) }, b: v(0, -0.32, 0) }, { t: 0.45, p: { torso: v(0.42), head: v(0.05), armL: v(-0.7, 0, 0.15), foreL: v(-0.7), armR: v(-0.5, 0, -0.2), foreR: v(-0.5) }, b: v(0, -0.2, 0.02) }] },
-  cadi: { d: 0.95, hit: 0.5, keys: [{ t: 0.2, p: { torso: v(-0.3, 0.4), head: v(-0.45, 0.2), armL: v(-0.9, 0, 0.8), armR: v(-0.8, 0, -0.9), foreL: v(-0.6), foreR: v(-0.6) }, b: v(0, -0.1, 0) }] },
+  cadi: { d: 1.05, hit: 0.5, keys: [] },
   sguaina: { d: 0.8, hit: 0.42, keys: [
     { t: 0.36, p: { hips: v(0, -0.15), torso: v(0.08, 0.3), head: v(0.12, -0.25), armR: v(-0.35, 0, -0.15), foreR: v(-1.25), armL: v(0.05, 0, 0.12), foreL: v(-0.5) } },
     { t: 0.62, p: { hips: v(0, 0.1), torso: v(-0.05, -0.25), head: v(-0.05, 0.2), armR: v(-1.9, 0, -0.6), foreR: v(-0.35), armL: v(-0.4, 0, 0.3), foreL: v(-0.8) } } ] },
@@ -137,39 +132,45 @@ export function limb(origin: THREE.Vector3, target: THREE.Vector3, front: THREE.
   Y.set(0, -a - b * Math.cos(th), -b * Math.sin(th)).normalize(); Z.crossVectors(EX, Y); M2.makeBasis(EX, Y, Z).transpose(); out.setFromRotationMatrix(M1.multiply(M2)); return th;
 }
 
-interface Foot { p: THREE.Vector3; yaw: number; /** avanzamento del passo, −1 se piantato */ s: number; d: number; from: THREE.Vector3; fy: number; pitch: number; h: number }
+interface Foot { /** avampiede nel mondo */ p: THREE.Vector3; yaw: number; /** avanzamento del passo, −1 se piantato */ s: number; d: number; from: THREE.Vector3; fy: number; pitch: number; h: number }
 const foot = (): Foot => ({ p: new THREE.Vector3(), yaw: 0, s: -1, d: 0.3, from: new THREE.Vector3(), fy: 0, pitch: 0, h: 0 });
 const ang = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), sm = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-/** Passo: il piede d’appoggio resta fermo nel mondo, l’altro vola verso il punto in cui servirà. Da fermi i piedi si spostano solo quando il corpo lo chiede. */
+type Pair<T> = Record<Side, T>;
+/** Passo: le animazioni dicono dove va il piede in volo; l’avampiede d’appoggio resta fermo nel mondo finché non si stacca. Da fermi i piedi si spostano solo quando il corpo lo chiede. */
 export class Gait {
-  L = foot(); R = foot(); phase = 0; w = 0; v = new THREE.Vector3(); speed = 0; run = 0; acc = 0; ready = false; private last = new THREE.Vector3(); /** quota del corpo e pendenza sotto i piedi */ bob = 0; drop = 0; /** piede atterrato in questo fotogramma */ landed?: Side; /** scarto avanti/indietro dei piedi, per le braccia */ swing = 0;
+  L = foot(); R = foot(); phase = 0; w = 0; v = new THREE.Vector3(); speed = 0; run = 0; acc = 0; ready = false; /** lunghezza del ciclo di due passi */ len = 1; private last = new THREE.Vector3(); private go = false; /** pendenza sotto i piedi */ drop = 0; /** piede atterrato in questo fotogramma */ landed?: Side; /** scarto avanti/indietro dei piedi, per le braccia */ swing = 0;
   static ground: (x: number, z: number) => number = () => 0;
-  snap(at: THREE.Vector3, yaw: number, rest: Record<Side, [number, number, number]>) { for (const s of ['L', 'R'] as const) { const f = this[s]; this.home(f.p, at, yaw, rest[s]); f.yaw = yaw + rest[s][2]; f.s = -1; f.pitch = f.h = 0; } this.last.copy(at); this.v.set(0, 0, 0); this.speed = 0; this.w = 0; this.ready = true; }
-  private home(o: THREE.Vector3, at: THREE.Vector3, yaw: number, r: [number, number, number]) { const c = Math.cos(yaw), s = Math.sin(yaw); o.set(at.x + r[1] * c + r[0] * s, 0, at.z - r[1] * s + r[0] * c); o.y = Gait.ground(o.x, o.z); return o; }
-  /** `rest`: per piede [avanti, lato, apertura]. `k`: statura. `short`: passo raccolto (vesti lunghe). */
-  update(dt: number, at: THREE.Vector3, yaw: number, rest: Record<Side, [number, number, number]>, k: number, short: number, quick: boolean) {
-    this.landed = undefined; if (!this.ready || this.last.distanceToSquared(at) > 1.7) { this.snap(at, yaw, rest); return; }
+  snap(at: THREE.Vector3, yaw: number, rest: Pair<Sole>, k: number) { for (const s of ['L', 'R'] as const) { const f = this[s]; this.home(f.p, at, yaw, rest[s], k); f.yaw = yaw + rest[s].yaw; f.s = -1; f.pitch = f.h = 0; } this.last.copy(at); this.v.set(0, 0, 0); this.speed = 0; this.w = 0; this.ready = true; }
+  private home(o: THREE.Vector3, at: THREE.Vector3, yaw: number, r: Sole, k: number) { const c = Math.cos(yaw), s = Math.sin(yaw); o.set(at.x + (r.x * c + r.z * s) * k, 0, at.z + (r.z * c - r.x * s) * k); o.y = Gait.ground(o.x, o.z); return o; }
+  /** Velocità, corsa e fase del ciclo. `k`: statura. `short`: passo raccolto (vesti lunghe). */
+  advance(dt: number, at: THREE.Vector3, k: number, short: number) {
+    if (this.last.distanceToSquared(at) > 1.7) this.ready = false; if (!this.ready) { this.last.copy(at); this.v.set(0, 0, 0); }
     const inv = 1 / Math.max(dt, 1e-3), dx = (at.x - this.last.x) * inv, dz = (at.z - this.last.z) * inv; this.last.copy(at); const q = Math.min(1, dt * 16), old = this.speed; this.v.x += (dx - this.v.x) * q; this.v.z += (dz - this.v.z) * q; const raw = Math.hypot(dx, dz); if (raw < 0.02) this.v.multiplyScalar(Math.max(0, 1 - dt * 14)); this.speed = this.v.length(); const sp = this.speed; this.acc += ((this.speed - old) * inv - this.acc) * Math.min(1, dt * 8);
-    const go = sp > 0.35 && raw > 0.02; this.w += ((go ? 1 : 0) - this.w) * Math.min(1, dt * 10); const run = this.run += (sm(1.9, 3.1, sp) - this.run) * Math.min(1, dt * 8);
-    const len = (0.56 + 0.33 * sp) * k * short, duty = 0.6 - 0.27 * run, rate = sp / len;
-    if (go) {
-      if (this.L.s < 0 && this.R.s < 0 && this.w < 0.25) this.phase = duty; this.phase = (this.phase + dt * rate) % 1; const ux = this.v.x / sp, uz = this.v.z / sp, side = Math.cos(yaw), sz = -Math.sin(yaw);
+    this.go = sp > 0.35 && raw > 0.02; this.w += ((this.go ? 1 : 0) - this.w) * Math.min(1, dt * 10); this.run += (sm(1.5, 2.9, sp) - this.run) * Math.min(1, dt * 8); this.len = (0.72 + 0.5 * sp) * k * short;
+    if (this.go) { if (this.L.s < 0 && this.R.s < 0 && this.w < 0.25) this.phase = this.L.p.distanceToSquared(at) > this.R.p.distanceToSquared(at) ? 0.56 : 0.06; this.phase = (this.phase + dt * sp / this.len) % 1; }
+  }
+  /** `rest`: dove vuole i piedi la posa da fermo; `cyc`: dove li porta il ciclo di passo, con la falcata `stride`; `win`: finestre d’appoggio. */
+  place(dt: number, at: THREE.Vector3, yaw: number, rest: Pair<Sole>, cyc: Pair<Sole>, win: Pair<[number, number]>, stride: number, k: number, quick: boolean) {
+    this.landed = undefined; if (!this.ready) { this.snap(at, yaw, rest, k); return; } const sp = this.speed;
+    if (this.go) {
+      const ux = this.v.x / sp, uz = this.v.z / sp, side = Math.cos(yaw), sz = -Math.sin(yaw);
       for (const s of ['L', 'R'] as const) {
-        const f = this[s], p = (this.phase + (s === 'L' ? 0 : 0.5)) % 1; if (p < duty) { if (f.s >= 0) { f.s = -1; f.h = 0; f.p.y = Gait.ground(f.p.x, f.p.z); this.landed = s; } const e = p / duty; f.pitch = e < 0.16 ? -0.24 * (1 - e / 0.16) * (1 - run * 0.6) : sm(0.5, 1, e) * (0.72 + run * 0.2); }
+        const f = this[s], c = cyc[s], [a, d] = win[s], p = (this.phase - a + 1) % 1, tx = at.x + ux * c.z * stride * k + side * c.x * k, tz = at.z + uz * c.z * stride * k + sz * c.x * k, ty = Math.max(0, c.h) * k;
+        if (p < d) { if (f.s >= 0) { f.s = -1; f.p.y = Gait.ground(f.p.x, f.p.z); this.landed = s; } const q = Math.min(1, dt * 20); f.h += (0 - f.h) * q; f.pitch += (c.pitch - f.pitch) * Math.min(1, dt * 24); }
         else {
-          const e = (p - duty) / (1 - duty); if (f.s < 0) { f.from.copy(f.p); f.fy = f.yaw; } f.s = e; const left = (1 - p) / rate, reach = duty * len * 0.5 + 0.015, lat = (s === 'L' ? 1 : -1) * (0.075 - run * 0.03) * k, tx = at.x + this.v.x * left + ux * reach + side * lat, tz = at.z + this.v.z * left + uz * reach + sz * lat, m = e * e * (3 - 2 * e);
-          f.p.x = f.from.x + (tx - f.from.x) * m; f.p.z = f.from.z + (tz - f.from.z) * m; const ty = Gait.ground(f.p.x, f.p.z); f.p.y = ty; f.h = Math.sin(Math.PI * Math.pow(e, 0.8)) * (0.075 + run * 0.17) * k; f.yaw = f.fy + ang(yaw + (s === 'L' ? 0.06 : -0.06) - f.fy) * m; f.pitch = (0.72 + run * 0.35) * (1 - sm(0, 0.55, e)) - 0.24 * sm(0.55, 1, e) * (1 - run * 0.6);
+          const e = (p - d) / (1 - d); if (f.s < 0) { f.from.set(f.p.x - tx, f.h - ty, f.p.z - tz); f.fy = ang(f.yaw - yaw - c.yaw); } f.s = e; const m = 1 - sm(0, 0.85, e);
+          f.p.x = tx + f.from.x * m; f.p.z = tz + f.from.z * m; f.p.y = Gait.ground(f.p.x, f.p.z); f.h = Math.max(0, ty + f.from.y * m) * sm(1.02, 0.9, e); f.yaw = yaw + c.yaw + f.fy * m; f.pitch += (c.pitch - f.pitch) * Math.min(1, dt * 24);
         }
       }
     } else {
       for (const s of ['L', 'R'] as const) {
-        const f = this[s], o = this[s === 'L' ? 'R' : 'L'], t = this.home(TMP, at, yaw, rest[s]), err = Math.hypot(t.x - f.p.x, t.z - f.p.z), ey = Math.abs(ang(yaw + rest[s][2] - f.yaw));
-        if (f.s < 0) { f.pitch += (0 - f.pitch) * Math.min(1, dt * 14); if ((err > (quick ? 0.07 : 0.13) || ey > 0.6) && (o.s < 0 || o.s > 0.55 || err > 0.45)) { f.s = 0; f.d = quick ? 0.15 : 0.3; f.from.copy(f.p); f.fy = f.yaw; } }
-        if (f.s >= 0) { f.s = Math.min(1, f.s + dt / f.d); const m = f.s * f.s * (3 - 2 * f.s); f.p.x = f.from.x + (t.x - f.from.x) * m; f.p.z = f.from.z + (t.z - f.from.z) * m; f.p.y = Gait.ground(f.p.x, f.p.z); const a = Math.sin(Math.PI * f.s); f.h = a * Math.min(0.09, 0.03 + err * 0.12 + f.from.distanceTo(t) * 0.1); f.pitch = 0.3 * a * (1 - f.s); f.yaw = f.fy + ang(yaw + rest[s][2] - f.fy) * m; if (f.s >= 1) { f.s = -1; f.h = 0; this.landed = s; } }
+        const f = this[s], o = this[s === 'L' ? 'R' : 'L'], r = rest[s], t = this.home(TMP, at, yaw, r, k), err = Math.hypot(t.x - f.p.x, t.z - f.p.z), ey = Math.abs(ang(yaw + r.yaw - f.yaw));
+        if (f.s < 0) { f.pitch += (0 - f.pitch) * Math.min(1, dt * 14); f.h += (0 - f.h) * Math.min(1, dt * 14); if ((err > (quick ? 0.07 : 0.12) || ey > 0.55) && (o.s < 0 || o.s > 0.55 || err > 0.45)) { f.s = 0; f.d = quick ? 0.15 : 0.3; f.from.copy(f.p); f.fy = f.yaw; } }
+        if (f.s >= 0) { f.s = Math.min(1, f.s + dt / f.d); const m = f.s * f.s * (3 - 2 * f.s); f.p.x = f.from.x + (t.x - f.from.x) * m; f.p.z = f.from.z + (t.z - f.from.z) * m; f.p.y = Gait.ground(f.p.x, f.p.z); const a = Math.sin(Math.PI * f.s); f.h = a * Math.min(0.09, 0.03 + err * 0.12 + f.from.distanceTo(t) * 0.1); f.pitch = 0.3 * a * (1 - f.s); f.yaw = f.fy + ang(yaw + r.yaw - f.fy) * m; if (f.s >= 1) { f.s = -1; f.h = 0; this.landed = s; } }
       }
     }
     const c = Math.cos(yaw), s = Math.sin(yaw), fw = (f: Foot) => (f.p.x - at.x) * s + (f.p.z - at.z) * c; this.swing += ((fw(this.L) - fw(this.R)) - this.swing) * Math.min(1, dt * 22);
-    const walk = -0.046 - 0.018 * Math.cos(12.566 * (this.phase - 0.05)), runs = -0.05 - 0.03 * Math.cos(12.566 * (this.phase - 0.165)); this.bob = this.w * (walk + (runs - walk) * run) * k; const low = Math.min(this.L.p.y, this.R.p.y) - at.y; this.drop += (Math.max(-0.22, Math.min(0, low * 0.85)) - this.drop) * Math.min(1, dt * 10);
+    const low = Math.min(this.L.p.y, this.R.p.y) - at.y; this.drop += (Math.max(-0.22, Math.min(0, low * 0.85)) - this.drop) * Math.min(1, dt * 10);
   }
 }
 const TMP = new THREE.Vector3();
