@@ -37,7 +37,7 @@ export class Game {
     this.apply(); this.bind(canvas); this.openTitle(); requestAnimationFrame(() => this.loop());
   }
   private q(): Quality { const q = this.set.quality; return { shadows: q !== 'bassa', post: q === 'alta' ? 2 : q === 'media' ? 1 : 0, scale: q === 'bassa' ? 0.75 : 1, grass: q === 'alta' ? 1 : q === 'media' ? 0.6 : 0.25 }; }
-  apply() { const s = this.set, r = document.documentElement; r.style.setProperty('--k', String(s.text)); r.classList.toggle('contrast', s.contrast); r.classList.toggle('still', s.still); this.sound.set(s.vol); this.stage.still = s.still; this.stage.flashOk = s.flash; const q = this.q(); if (q.post !== this.stage.q.post || q.shadows !== this.stage.q.shadows || q.scale !== this.stage.q.scale) this.stage.setQuality(q); saveSettings(s); }
+  apply() { const s = this.set, r = document.documentElement; r.style.setProperty('--k', String(s.text)); r.classList.toggle('contrast', s.contrast); r.classList.toggle('still', s.still); r.classList.toggle('punt', s.punt && !s.contrast); this.sound.set(s.vol); this.stage.still = s.still; this.stage.flashOk = s.flash; const q = this.q(); if (q.post !== this.stage.q.post || q.shadows !== this.stage.q.shadows || q.scale !== this.stage.q.scale) this.stage.setQuality(q); saveSettings(s); }
 
   // --- titolo e menu ---
   openTitle() {
@@ -46,7 +46,7 @@ export class Game {
     this.title = h('div', { class: 'title layer' }, img('00-cover', 'cover'), h('div', { class: 'shade' }), h('div', { class: 'nebbia' }), h('div', { class: 'menu' }, h('p', { class: 'by' }, 'Dal romanzo di Dennis Bottari'), h('h1', null, 'Le Valli', h('br'), 'di Nebbia'), h('p', { class: 'sub' }, 'Dodici capitoli e un epilogo'), h('i', { class: 'fregio' }), h('nav', null, latest ? b('Continua', () => this.load(latest)) : '', b('Nuova partita', () => void this.newRun()), b('Carica', () => this.openSaves('carica'), !latest), b('Impostazioni', () => this.openSettings())), h('p', { class: 'dim' }, 'Tastiera, mouse o controller. Le partite restano su questo dispositivo.')));
     this.title.dataset.z = '1'; document.getElementById('ui')!.append(this.title); (this.title.querySelector('nav button:not([disabled])') as HTMLElement).focus();
   }
-  async newRun(seed = randomSeed()) { if (this.store.list().some(x => x.slot === 'auto' && x.meta) && this.store.list().filter(x => x.meta).length === 1 && !(await confirmBox('Cominciare una nuova partita?', 'Il salvataggio automatico verrà sostituito. Per conservare quello attuale, caricalo e salvalo in uno slot, oppure esportalo.', 'Comincia'))) return; this.begin(newGame(seed)); await this.veil('Capitolo I', 'Il punto in cui la strada finisce'); void this.talk(START_NODE); }
+  async newRun(seed = randomSeed()) { if (this.store.list().some(x => x.slot === 'auto' && x.meta) && this.store.list().filter(x => x.meta).length === 1 && !(await confirmBox('Cominciare una nuova partita?', 'Il salvataggio automatico verrà sostituito. Per conservare quello attuale, caricalo e salvalo in uno slot, oppure esportalo.', 'Comincia', true))) return; this.begin(newGame(seed)); await this.veil('Capitolo I', 'Il punto in cui la strada finisce'); void this.talk(START_NODE); }
   begin(s: GameState) {
     this.gen++; this.closePanels(); this.title?.remove(); this.title = undefined; this.dlg.close(); this.cui.show(); this.clearPlates(); this.c = undefined; this.stage.bias = 0.7; this.hud.root.classList.remove('fight', 'quiet'); this.busy = false; this.armed = undefined; this.ses = new Session(s); this.hud.root.hidden = false; this.hud.log.hidden = true; this.showMap(); this.mode = 'esplora'; this.hud.update(s, this.goal());
   }
@@ -70,13 +70,13 @@ export class Game {
   openJournal(tab = 'missioni') { if (!this.ses || this.mode === 'titolo' || this.mode === 'fine') return; this.sound.play('pagina'); this.swap(journal(this.ses.s, tab, () => this.bigMap(), () => this.back())); }
   openMenu() {
     if (!this.ses || this.mode === 'fine') return; const free = this.mode === 'esplora'; const why = this.mode === 'scontro' ? 'Non si salva durante uno scontro' : 'Si salva quando il gruppo è libero di muoversi'; const b = (t: string, f: () => void, off = false, ti = '') => h('button', { onclick: f, disabled: off, title: ti }, t);
-    const el = h('div', { class: 'panel layer pause' }, h('div', { class: 'box' }, h('small', null, `${chapterName(this.ses.s.chapter)} · ${MAPS[this.ses.s.map].name}`), h('h2', null, 'Pausa'), h('i', { class: 'fregio' }), h('div', { class: 'col' }, b('Riprendi', () => this.back()), b('Salva', () => this.openSaves('salva'), !free, why), b('Carica', () => this.openSaves('carica')), b('Impostazioni', () => this.openSettings()), b('Torna al titolo', async () => { if (free) this.autosave(); if (free || await confirmBox('Tornare al titolo?', 'Si riprenderà dall’ultimo salvataggio automatico, appena prima di questo momento.', 'Torna al titolo')) this.openTitle(); })), !free && h('p', { class: 'dim' }, why + '.')));
+    const el = h('div', { class: 'panel layer pause' }, h('div', { class: 'box' }, h('small', null, `${chapterName(this.ses.s.chapter)} · ${MAPS[this.ses.s.map].name}`), h('h2', null, 'Pausa'), h('i', { class: 'fregio' }), h('div', { class: 'col' }, b('Riprendi', () => this.back()), b('Salva', () => this.openSaves('salva'), !free, why), b('Carica', () => this.openSaves('carica')), b('Impostazioni', () => this.openSettings()), b('Torna al titolo', async () => { if (free) this.autosave(); if (free || await confirmBox('Tornare al titolo?', 'Si riprenderà dall’ultimo salvataggio automatico, appena prima di questo momento.', 'Torna al titolo', true)) this.openTitle(); })), !free && h('p', { class: 'dim' }, why + '.')));
     el.dataset.z = '35'; document.getElementById('ui')!.append(el); this.swap({ el, close: () => el.remove() }); (el.querySelector('button') as HTMLElement).focus();
   }
   private toggleLog() { this.hud.log.hidden = !this.hud.log.hidden; if (!this.hud.log.hidden) this.hud.renderLog(this.c?.s ?? this.ses!.s); this.sound.play('ui'); }
   private async veil(a: string, b: string, ms = 2300) { this.veilEl.replaceChildren(h('div', null, h('small', null, a), h('i', { class: 'fregio' }), h('h2', null, b))); this.veilEl.hidden = false; this.veilEl.classList.remove('via'); await this.wait(this.set.still ? ms * 0.7 : ms); this.veilEl.classList.add('via'); await this.wait(500); this.veilEl.hidden = true; }
   private wait(ms: number) { const g = this.gen; return new Promise<void>(r => setTimeout(() => { if (g === this.gen) r(); }, this.fast ? 1 : ms)); }
-  private tip(id: string, text: string) { if (!this.set.tutorial || this.seen.has(id)) return; this.seen.add(id); try { localStorage.setItem('vdn-rpg.suggerimenti', JSON.stringify([...this.seen])); } catch { /* non essenziale */ } const t = this.hud.tip; t.replaceChildren(h('span', null, text), h('button', { onclick: () => { t.hidden = true; } }, 'Capito')); t.hidden = false; setTimeout(() => { if (t.firstChild?.textContent === text) t.hidden = true; }, 14000); }
+  private tip(id: string, text: string) { if (!this.set.tutorial || this.seen.has(id)) return; this.seen.add(id); try { localStorage.setItem('vdn-rpg.suggerimenti', JSON.stringify([...this.seen])); } catch { /* non essenziale */ } const t = this.hud.tip; t.replaceChildren(h('span', null, text), h('button', { onclick: () => { t.hidden = true; } }, 'Capito')); t.classList.toggle('lato', this.mode === 'scontro' && innerWidth >= 1150 && innerHeight >= 680 && this.set.text <= 1.1); t.hidden = false; setTimeout(() => { if (t.firstChild?.textContent === text) t.hidden = true; }, 14000); }
 
   // --- mappa e attori ---
   private goal() { const s = this.ses!.s, k = ['epilogo', 'alba', 'ultima', 'valli', 'marcia', 'diario', 'biblioteca', 'ferro', 'censimento', 'nomi', 'anello'].find(x => s.quests[x]); return k ? QUESTS[k].stages[s.quests[k]] ?? '' : ''; }
@@ -172,9 +172,19 @@ export class Game {
   }
   /** Cella libera più vicina alla guida: accanto a un muro l’arrotondamento cadrebbe nella roccia. */
   cell(q: P = this.ses!.s.pos): P { const l = this.ses!.level, a = { x: Math.round(q.x), z: Math.round(q.z) }; if (!l.blocked(a.x, a.z)) return a; let b = a, bd = 1e9; for (let z = a.z - 1; z <= a.z + 1; z++) for (let x = a.x - 1; x <= a.x + 1; x++) { const d = Math.hypot(x - q.x, z - q.z); if (!l.blocked(x, z) && d < bd) { bd = d; b = { x, z }; } } return b; }
+  /** Persona, cosa o passaggio sotto il puntatore: la figura stessa oppure il suo segnale. */
+  private under(px: number, py: number): EntityDef | undefined {
+    const id = this.stage.pickActor(px, py), es = this.ses!.entities().filter(e => e.kind !== 'innesco' && e.node); return (id?.startsWith('e:') ? es.find(x => 'e:' + x.id === id) : undefined) ?? es.find(x => { const q = this.stage.screen(...this.point(x)); return Math.hypot(q.x - px, q.y - 20 - py) < 34; });
+  }
+  private mouse?: P;
+  /** Il puntatore dice che cosa farà il clic: mano per interagire, spada o mira per colpire, divieto dove non si può. */
+  private aim() {
+    const cv = this.stage.r.domElement, m = this.mouse; let k = '';
+    if (m && !this.panel) { if (this.mode === 'esplora') k = this.under(m.x, m.z) ? 'mano' : ''; else if (this.mode === 'scontro' && this.c && !this.busy && this.hover && this.c.cur?.side === 'party') { const c = this.c, h = this.hover, u = c.at(h.x, h.z), a = this.armed; k = a ? (a.target === 'cella' ? c.cellOk(a.id, h.x, h.z) : !!u && this.tgt.includes(u)) ? (['attacca', 'lancia'].includes(a.id) ? 'spada' : 'segno') : 'no' : u?.side === 'enemy' ? (['attacca', 'lancia'].some(i => c.targets(i).includes(u)) ? 'spada' : 'no') : ''; } }
+    if (cv.dataset.punt !== k) cv.dataset.punt = k;
+  }
   private click(px: number, py: number) {
-    const S = this.ses!; const id = this.stage.pickActor(px, py), es = S.entities().filter(e => e.kind !== 'innesco' && e.node); let e = id?.startsWith('e:') ? es.find(x => 'e:' + x.id === id) : undefined; const g = this.stage.pick(px, py);
-    if (!e) for (const x of es) { const q = this.stage.screen(...this.point(x)); if (Math.hypot(q.x - px, q.y - 20 - py) < 34) { e = x; break; } } if (id === 'p:' + S.s.leader && !e) return;
+    const S = this.ses!, e = this.under(px, py), g = this.stage.pick(px, py); if (!e && this.stage.pickActor(px, py) === 'p:' + S.s.leader) return;
     const from = this.cell();
     if (e) { if (Math.hypot(e.x - S.s.pos.x, e.z - S.s.pos.z) <= (e.r ?? 1.9)) { this.interact(e); return; } const r = e.r ?? 1.9; let best: P[] | null = null; for (let z = Math.floor(e.z - r); z <= e.z + r; z++) for (let x = Math.floor(e.x - r); x <= e.x + r; x++) if (Math.hypot(x - e.x, z - e.z) <= r * 0.95 && !S.level.blocked(x, z)) { const p = S.level.path(from, { x, z }); if (p && (!best || p.length < best.length)) best = p; } if (best) this.auto = { path: best.slice(1), then: e }; return; }
     if (!g) return; const p = S.level.path(from, { x: Math.round(g.x), z: Math.round(g.z) }); if (p) { this.auto = { path: p.slice(1) }; if (p.length > 1) this.stage.ring(Math.round(g.x), Math.round(g.z), 0.4, '#ffe0a0', 0.5); }
@@ -198,7 +208,7 @@ export class Game {
   }
   private signalHud() { this.hud.update(this.ses!.s, this.goal()); }
   private async show(e: CombatEvent) {
-    const st = this.stage, c = this.c!, sp = this.set.still ? 0.6 : 1; const pop = (u: Unit, t: string, cls: string) => { const q = st.screen(u.x, st.y(u.x, u.z) + 1.9, u.z); this.cui.float(q.x, q.y, t, cls); }; const A = (u: Unit) => st.actors.get(this.aid(u)); const look = (u: P) => { st.focusT = { x: u.x, z: u.z }; };
+    const st = this.stage, c = this.c!, sp = this.set.still ? 0.6 : 1; this.cui.vita(); const pop = (u: Unit, t: string, cls: string) => { const q = st.screen(u.x, st.y(u.x, u.z) + 1.9, u.z); this.cui.float(q.x, q.y, t, cls); }; const A = (u: Unit) => st.actors.get(this.aid(u)); const look = (u: P) => { st.focusT = { x: u.x, z: u.z }; };
     switch (e.t) {
       case 'round': this.cui.line(`— Round ${e.n} —`, 'nota'); break;
       case 'turn': for (const u of c.units) A(u)?.setGlow(u === e.u ? (u.side === 'party' ? '#ffd78a' : '#ff6a70') : undefined); if (e.u.side === 'party') st.focusT = this.frame(e.u); else look(e.u); this.cur = { x: e.u.x, z: e.u.z }; if (e.u.side === 'party') this.sound.play('turno'); this.cui.update(c, undefined, true); await this.wait(e.u.side === 'party' ? 200 : 480 * sp); break;
@@ -213,7 +223,7 @@ export class Game {
       case 'log': this.cui.line(e.text, e.tone); break; case 'roll': this.cui.line(e.text, 'dado'); if (!this.hud.log.hidden) this.hud.renderLog(c.s); break;
       case 'zone': st.darkness(c.darkness); break; case 'end': this.armed = undefined; break;
     }
-    if (this.gen && this.c) this.hud.update(c.s.party ? this.liveState(c) : c.s, '');
+    if (this.gen && this.c) { this.hud.update(c.s.party ? this.liveState(c) : c.s, ''); }
   }
   /** Il gruppo mostrato in scontro legge i PF delle unità, non quelli salvati prima. */
   private liveState(c: Combat): GameState { const s = { ...c.s, heroes: { ...c.s.heroes }, map: this.ses!.s.map }; for (const u of c.units) if (u.hero) s.heroes[u.hero] = { ...s.heroes[u.hero], hp: u.hp, tempHp: u.temp }; return s; }
@@ -257,7 +267,7 @@ export class Game {
     addEventListener('pointerdown', () => this.sound.unlock(), { capture: true }); let drag: { x: number; y: number; yaw: number; far: boolean; b: number } | undefined;
     cv.addEventListener('contextmenu', e => e.preventDefault());
     cv.addEventListener('pointerdown', e => { (document.activeElement as HTMLElement)?.blur?.(); drag = { x: e.clientX, y: e.clientY, yaw: this.stage.yawT, far: false, b: e.button }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', e => { if (drag) { if (Math.abs(e.clientX - drag.x) > 8) drag.far = true; if (drag.far && (drag.b === 2 || e.pointerType === 'touch')) this.stage.yawT = drag.yaw - (e.clientX - drag.x) * 0.006; } if (this.mode === 'scontro' && this.c) { const g = this.pickCell(e.clientX, e.clientY); this.hover = g; } });
+    cv.addEventListener('pointerleave', () => (this.mouse = undefined)); cv.addEventListener('pointermove', e => { this.mouse = e.pointerType === 'mouse' ? { x: e.clientX, z: e.clientY } : undefined; if (drag) { if (Math.abs(e.clientX - drag.x) > 8) drag.far = true; if (drag.far && (drag.b === 2 || e.pointerType === 'touch')) this.stage.yawT = drag.yaw - (e.clientX - drag.x) * 0.006; } if (this.mode === 'scontro' && this.c) { const g = this.pickCell(e.clientX, e.clientY); this.hover = g; } });
     cv.addEventListener('pointerup', e => { const d = drag; drag = undefined; if (!d || (d.far && (d.b === 2 || e.pointerType === 'touch')) || this.panel) return; if (d.b === 2) { if (this.armed) this.disarm(); return; } if (this.mode === 'esplora') this.click(e.clientX, e.clientY); else if (this.mode === 'scontro') { const g = this.pickCell(e.clientX, e.clientY); if (g) { this.cur = g; this.confirmAt(g); } } else if (this.mode === 'dialogo') this.dlg.next(); });
     cv.addEventListener('wheel', e => { this.stage.zoomT = Math.max(9, Math.min(26, this.stage.zoomT + Math.sign(e.deltaY) * 1.4)); }, { passive: true });
     addEventListener('keyup', e => this.keys.delete(e.code)); addEventListener('blur', () => this.keys.clear()); addEventListener('keydown', e => this.key(e));
@@ -295,7 +305,7 @@ export class Game {
   private loop() {
     requestAnimationFrame(() => this.loop()); const now = performance.now(), dt = this.dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.frames++; this.gamepad(dt); if (!this.ses) return;
     if (this.mode === 'esplora') { if (this.fast) for (let i = 0; i < 12 && this.mode === 'esplora'; i++) this.explore(0.04); else this.explore(dt); } else if (this.mode === 'scontro' && this.c) this.combatFrame(); if (this.mode !== 'esplora') { this.ses.s.playSeconds += dt; this.dir = undefined; this.pace = 0.35; }
-    this.stage.frame(dt, !this.fast || this.frames % 20 === 0); this.signs(); const s = this.ses.s; if (this.frames % 3 === 0 && !this.hud.root.hidden) { const foes = this.c?.units.filter(u => u.side === 'enemy' && this.c!.alive(u)).map(u => ({ x: u.x, z: u.z, exit: false, foe: true })) ?? this.marks(); const at = this.c?.cur ?? s.pos; this.hud.minimap(this.ses.level, at, this.stage.yaw, foes, s.pos.rot); if (this.mode === 'esplora') this.hud.update(s, this.goal()); }
+    this.stage.frame(dt, !this.fast || this.frames % 20 === 0); this.signs(); if (this.frames % 5 === 0) this.aim(); const s = this.ses.s; if (this.frames % 3 === 0 && !this.hud.root.hidden) { const foes = this.c?.units.filter(u => u.side === 'enemy' && this.c!.alive(u)).map(u => ({ x: u.x, z: u.z, exit: false, foe: true })) ?? this.marks(); const at = this.c?.cur ?? s.pos; this.hud.minimap(this.ses.level, at, this.stage.yaw, foes, s.pos.rot); if (this.mode === 'esplora') this.hud.update(s, this.goal()); }
   }
 }
 void HERO;
