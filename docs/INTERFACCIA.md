@@ -4,6 +4,8 @@ Trama, regole, collisioni, salvataggi e comandi sono quelli della 1.1. Sono camb
 
 ## Animazioni dei personaggi
 
+Dalla 1.3 passo, corsa, attese, guardia, un colpo di spada e reazioni usano clip adattate dalla Universal Animation Library: vedi [MODELLI.md](MODELLI.md). Qui sotto la situazione della 1.2.
+
 **Che cosa non andava.** Le pose nascevano da onde sinusoidali: i piedi scivolavano, i colpi non avevano preparazione né peso, ogni arma si muoveva allo stesso modo, nei dialoghi i volti erano fermi.
 
 - **Passo.** Il piede d'appoggio resta fermo nel mondo e la gamba si adatta (cinematica inversa a due ossa); lunghezza del passo, appoggio e oscillazione del bacino dipendono dalla velocità. I piedi seguono il terreno. Partenza e arresto hanno un breve transitorio.

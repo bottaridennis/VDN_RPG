@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LAYER, scenery } from './arte';
-import { MAT, U } from './surface';
+import { MAT, U, leafDepth, leafDist } from './surface';
 export { MAT, U };
 
 export type V3 = [number, number, number];
@@ -35,7 +35,7 @@ const netCache = new Map<string, THREE.BufferGeometry>();
 export function net(name: string): THREE.BufferGeometry {
   let g = netCache.get(name); if (g) return g; const n = scenery.get(name); if (!n) throw new Error(`Modello mancante: ${name}`); const c = n.pos.length / 3; g = new THREE.BufferGeometry();
   const N = new Int8Array(c * 4), C = new Uint8Array(c * 4), S = new Uint8Array(c * 4); for (let i = 0; i < c; i++) { for (let a = 0; a < 3; a++) { N[i * 4 + a] = n.nor[i * 3 + a]; C[i * 4 + a] = n.col[i * 3 + a]; } C[i * 4 + 3] = 255; S[i * 4] = n.q[i]; S[i * 4 + 1] = n.sway ? n.sway[i] : 0; if (n.q[i] === LAYER.luce) S[i * 4 + 2] = 255; }
-  g.setAttribute('position', new THREE.BufferAttribute(n.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('aP', new THREE.BufferAttribute(n.pos.slice(), 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 4)); g.setIndex(new THREE.BufferAttribute(n.idx, 1)); netCache.set(name, g); return g;
+  g.setAttribute('position', new THREE.BufferAttribute(n.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setAttribute('aP', new THREE.BufferAttribute(n.rest?.slice() ?? n.pos.slice(), 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 4)); g.setIndex(new THREE.BufferAttribute(n.idx, 1)); netCache.set(name, g); return g;
 }
 const M4 = (t: TF) => { const s = t.s ?? 1; return new THREE.Matrix4().compose(new THREE.Vector3(...(t.at ?? [0, 0, 0])), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(t.rot ?? [0, 0, 0]))), Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s)); };
 
@@ -59,7 +59,7 @@ export class Kit {
   /** Modello scolpito; `tint` moltiplica i colori cotti nei vertici. */
   model(name: string, t: TF = {}, tint?: string): this {
     const g = net(name).clone(); if (tint) { col.set(tint); const C = g.attributes.color.array as Uint8Array, k = [Math.sqrt(col.r), Math.sqrt(col.g), Math.sqrt(col.b)]; for (let i = 0; i < C.length; i += 4) for (let a = 0; a < 3; a++) C[i + a] *= k[a]; }
-    const at = t.at ?? [0, 0, 0], s = t.s ?? 1, sv = Array.isArray(s) ? s : [s, s, s], P = g.attributes.aP.array as Float32Array; for (let i = 0; i < P.length; i++) P[i] = P[i] * sv[i % 3] + at[i % 3] * 1.37;
+    const at = t.at ?? [0, 0, 0], s = t.s ?? 1, sv = Array.isArray(s) ? s : [s, s, s], P = g.attributes.aP.array as Float32Array, Q = scenery.get(name)!.q; for (let i = 0; i < P.length; i++) if (Q[(i / 3) | 0] < LAYER.natura) P[i] = P[i] * sv[i % 3] + at[i % 3] * 1.37;
     if (sv[0] * sv[1] * sv[2] < 0) { const I = g.index!.array as Uint16Array; for (let i = 0; i < I.length; i += 3) { const q = I[i]; I[i] = I[i + 1]; I[i + 1] = q; } }
     g.applyMatrix4(M4(t)); this.parts[scenery.get(name)!.sway ? 'leaf' : 'matte'].push(g); return this;
   }
@@ -82,7 +82,7 @@ export class Kit {
   merge(...ls: Layer[]) { const a = ls.flatMap(l => this.parts[l]); if (!a.length) return; const n = a.reduce((s, g) => s + g.attributes.position.count, 0); if (n > 65535) for (const g of a) g.setIndex(new THREE.BufferAttribute(Uint32Array.from(g.index!.array), 1)); return mergeGeometries(a) ?? undefined; }
   /** Gruppo pronto per una mappa o un oggetto mobile. */
   build(world = false): THREE.Group {
-    const g = new THREE.Group(), put = (q: THREE.BufferGeometry | undefined, m: THREE.Material, sh: boolean) => { if (!q) return; if (world) { const ps = tiles(q); if (ps.length > 1) { for (const p of ps) put1(p, m, sh); return; } } put1(q, m, sh); }, put1 = (q: THREE.BufferGeometry, m: THREE.Material, sh: boolean) => { const x = new THREE.Mesh(q, m); x.castShadow = x.receiveShadow = sh; g.add(x); };
+    const g = new THREE.Group(), put = (q: THREE.BufferGeometry | undefined, m: THREE.Material, sh: boolean) => { if (!q) return; if (world) { const ps = tiles(q); if (ps.length > 1) { for (const p of ps) put1(p, m, sh); return; } } put1(q, m, sh); }, put1 = (q: THREE.BufferGeometry, m: THREE.Material, sh: boolean) => { const x = new THREE.Mesh(q, m); x.castShadow = x.receiveShadow = sh; if (m === MAT.leaf) { x.customDepthMaterial = leafDepth; x.customDistanceMaterial = leafDist; } g.add(x); };
     put(this.merge('matte', 'metal'), world ? MAT.world : MAT.matte, true); put(this.merge('leaf'), MAT.leaf, true); put(this.merge('glow'), world ? MAT.world : MAT.matte, false); if (this.fires.length) g.add(flames(this.fires)); return g;
   }
 }

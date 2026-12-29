@@ -218,11 +218,13 @@ def willow():
     leaves('salice', np.array(c), ['#7f8f56', '#8d9a5c', '#6d7f4a'], 1150, .15, 41, r=.045, cen=A(0, 1.9, 0))
 willow()
 
+# questi li fornisce ora tools/arte/natura.py: le versioni scolpite restano solo in art/modelli/ambiente.glb
+NATURA = set('albero_rosso albero_rosso1 albero albero1 albero2 secco secco1 pino pino1 pino2 cipresso cipresso1 salice cespuglio cespuglio1 cespuglio2 erba0 erba1 erba2 felce funghi sassi roccia0 roccia1 roccia2 roccia3 roccia4 roccia5'.split())
 def export():
     out = {}; bpy.ops.wm.read_factory_settings(use_empty=True); tot = 0
     for name, ps in PARTS.items():
         o = 0; V, T, N, C, Q, W = [], [], [], [], [], []
         for v, t, n, c, q, w in ps: V.append(v); T.append(t + o); N.append(n / np.maximum(ln(n), 1e-9)[:, None]); C.append(c); Q.append(q); W.append(w); o += len(v)
         V, T, N, C, Q, W = map(np.concatenate, (V, T, N, C, Q, W)); tot += len(T); out[name] = dict(V=V, N=N, C=np.sqrt(np.clip(C / 1.4, 0, 1)), Q=Q, T=T) | (dict(S=W) if W.any() else {}); m = bpy.data.meshes.new(name); m.from_pydata(np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1).tolist(), [], T.tolist()); m.shade_smooth(); m.normals_split_custom_set_from_vertices(np.stack([N[:, 0], -N[:, 2], N[:, 1]], 1).tolist()); a = m.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([C, np.ones((len(C), 1))], 1).astype(np.float32).ravel()); a = m.attributes.new('_SLOT', 'FLOAT', 'POINT'); a.data.foreach_set('value', Q.astype(np.float32)); bpy.context.collection.objects.link(bpy.data.objects.new(name, m))
-    pack('ambiente', out); print('triangoli', tot); f = ROOT / 'art/modelli/ambiente.glb'; bpy.ops.export_scene.gltf(filepath=str(f), export_format='GLB', export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_materials='NONE', export_animations=False, export_texcoords=False, export_yup=True); print(f.stat().st_size // 1024, 'KB', {k: len(v['T']) for k, v in out.items()})
+    pack('ambiente', {k: v for k, v in out.items() if k not in NATURA}); print('triangoli', tot); f = ROOT / 'art/modelli/ambiente.glb'; bpy.ops.export_scene.gltf(filepath=str(f), export_format='GLB', export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_materials='NONE', export_animations=False, export_texcoords=False, export_yup=True); print(f.stat().st_size // 1024, 'KB', {k: len(v['T']) for k, v in out.items()})
 if __name__ == '__main__': export()

@@ -16,7 +16,9 @@ Primitive fuse a facce piatte, colorate per vertice; nessuna coordinata, texture
 - **Post-produzione.** Rendering HDR con MSAA, bagliore selettivo, tone mapping ACES, gradazione per ogni tema, vignettatura e grana leggere. L'interfaccia è HTML e resta nitida.
 - **Prestazioni.** Istanze per la vegetazione; reti divise in riquadri e scartate fuori campo; due livelli di dettaglio per i personaggi; ombra puntiforme aggiornata ogni tre frame al chiuso e ogni dodici all'aperto; risorse liberate al cambio mappa. Preset: **Bassa** (risoluzione 75%, texture 256, niente ombre dinamiche né post-produzione, tre luci, poca erba), **Media**, **Alta**.
 
-I modelli sono originali, scolpiti da programmi in `tools/arte/` (campi di distanza, rifiniti con Blender); sorgenti GLB in `art/modelli`, texture in `art/texture`. Nessun modello o texture di terzi, nessun servizio a pagamento.
+**Dalla 1.3** corpi, volti, abiti, animazioni e vegetazione derivano da pacchetti CC0 di Quaternius: vedi [MODELLI.md](MODELLI.md). Quanto segue descrive la 1.1.
+
+I modelli della 1.1 sono originali, scolpiti da programmi in `tools/arte/` (campi di distanza, rifiniti con Blender); sorgenti GLB in `art/modelli`, texture in `art/texture`. Nella 1.1 nessun modello o texture di terzi, nessun servizio a pagamento.
 
 ## Misure
 
