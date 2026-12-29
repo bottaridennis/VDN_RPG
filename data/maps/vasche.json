@@ -88,10 +88,62 @@
  },
  "entities": [
   { "id": "ilenne", "kind": "npc", "model": "ilenne", "x": 11, "z": 9, "node": "C08_ILENNE", "rot": 0.2, "label": "Parlare a Ilenne" },
-  { "id": "tavolo8", "kind": "oggetto", "x": 16, "z": 10, "label": "I due fogli", "node": "C08_FORMULA", "r": 1.9 },
-  { "id": "gabbia8", "kind": "oggetto", "x": 7, "z": 10, "label": "La gabbietta sul banco", "node": "C08_GABBIA", "r": 1.8 },
-  { "id": "copie8", "kind": "oggetto", "x": 16, "z": 14, "label": "Il tavolo grande", "node": "C08_COPIE", "r": 1.9 },
-  { "id": "cortile8", "kind": "oggetto", "x": 32, "z": 11, "label": "La corda e i sacchi", "node": "C08_CORTILE", "r": 2.4 },
+  {
+   "id": "tavolo8",
+   "kind": "oggetto",
+   "x": 16,
+   "z": 10,
+   "label": "I due fogli",
+   "node": "C08_FORMULA",
+   "r": 1.9,
+   "segno": [
+    16,
+    8.6,
+    1.3
+   ]
+  },
+  {
+   "id": "gabbia8",
+   "kind": "oggetto",
+   "x": 7,
+   "z": 10,
+   "label": "La gabbietta sul banco",
+   "node": "C08_GABBIA",
+   "r": 1.8,
+   "segno": [
+    7,
+    8.6,
+    1.5
+   ]
+  },
+  {
+   "id": "copie8",
+   "kind": "oggetto",
+   "x": 16,
+   "z": 14,
+   "label": "Il tavolo grande",
+   "node": "C08_COPIE",
+   "r": 1.9,
+   "segno": [
+    16,
+    12.6,
+    1.3
+   ]
+  },
+  {
+   "id": "cortile8",
+   "kind": "oggetto",
+   "x": 32,
+   "z": 11,
+   "label": "La corda e i sacchi",
+   "node": "C08_CORTILE",
+   "r": 2.4,
+   "segno": [
+    32,
+    8.4,
+    2
+   ]
+  },
   { "id": "fornaia", "kind": "npc", "model": "fornaia", "x": 29, "z": 21, "node": "C08_FORNAIA", "rot": 2.8, "label": "La donna con le scarpe" },
   { "id": "barcaiolo", "kind": "npc", "model": "barcaiolo", "x": 37, "z": 22, "node": "C08_BARCAIOLI", "rot": -0.8, "label": "I due barcaioli", "pose": "seduto" },
   { "id": "barcaiola", "kind": "npc", "model": "barcaiola", "x": 39, "z": 22, "node": "C08_BARCAIOLI", "rot": 1.2, "label": "I due barcaioli", "pose": "seduto" },
@@ -124,47 +176,370 @@
     "!flag:messaggero_risolto"
    ]
   },
-  { "id": "uscita", "kind": "uscita", "x": 21, "z": 27, "label": "La strada delle valli", "node": "C08_USCITA", "r": 2 }
+  {
+   "id": "uscita",
+   "kind": "uscita",
+   "x": 21,
+   "z": 29,
+   "label": "La strada delle valli",
+   "node": "C08_USCITA",
+   "r": 2,
+   "segno": [
+    21,
+    30.4,
+    1.6
+   ]
+  }
  ],
  "props": [
-  { "m": "torchio", "x": 6, "z": 6.4, "s": 1, "r": 0.2, "solid": 0.8 },
-  { "m": "scrivania", "x": 16, "z": 8.6, "s": 1, "r": 0, "solid": 0.9 },
-  { "m": "scrivania", "x": 15.6, "z": 12.6, "s": 1.05, "r": 0, "solid": 0.9 },
-  { "m": "banco", "x": 7, "z": 8.6, "s": 1, "r": 0, "solid": 0.6 },
-  { "m": "gabbietta", "x": 7, "z": 8.6, "s": 1, "r": 0.3, "y": 0.74 },
-  { "m": "vasca", "x": 5.4, "z": 14, "s": 0.9, "r": 0, "solid": 0.8 },
-  { "m": "vasca", "x": 8.4, "z": 14.2, "s": 0.9, "r": 0.1, "solid": 0.8 },
-  { "m": "scaffale", "x": 10, "z": 5, "s": 1, "r": 0, "solid": 0.5, "v": 0 },
-  { "m": "scaffale", "x": 12.2, "z": 5, "s": 1, "r": 0, "solid": 0.5, "v": 1 },
-  { "m": "scaffale", "x": 18.8, "z": 5, "s": 1, "r": 0, "solid": 0.5, "v": 2 },
-  { "m": "candelabro", "x": 19.6, "z": 7.6, "s": 1, "r": 0, "solid": 0.4 },
-  { "m": "lanterna", "x": 15.4, "z": 8.4, "s": 1, "r": 0, "y": 0.8 },
-  { "m": "corda_cortile", "x": 32, "z": 8.4, "s": 1, "r": 0, "solid": 0.4 },
-  { "m": "sacchi", "x": 27, "z": 7, "s": 1, "r": 0.3, "solid": 0.6 },
-  { "m": "sacchi", "x": 28.6, "z": 6.2, "s": 0.9, "r": 1.2, "solid": 0.6 },
-  { "m": "sacchi", "x": 37.4, "z": 13.6, "s": 1, "r": 0.6, "solid": 0.6 },
-  { "m": "panca", "x": 38.4, "z": 8, "s": 1, "r": 1.5, "solid": 0.6 },
-  { "m": "albero_rosso", "x": 38.6, "z": 6, "s": 1, "r": 0, "solid": 0.5 },
-  { "m": "botti", "x": 25, "z": 14, "s": 1, "r": 0.3, "solid": 0.6 },
-  { "m": "forno", "x": 27, "z": 19.4, "s": 0.9, "r": 0, "solid": 1 },
-  { "m": "insegna", "x": 15.4, "z": 18.8, "s": 1, "r": 0, "solid": 0.3 },
-  { "m": "casse", "x": 41, "z": 19.8, "s": 1, "r": 0.3, "solid": 0.6 },
-  { "m": "lampione", "x": 17, "z": 23, "s": 1, "r": 0, "solid": 0.3 },
-  { "m": "lampione", "x": 34, "z": 23, "s": 1, "r": 0, "solid": 0.3 },
-  { "m": "barca", "x": 10, "z": 27, "s": 1, "r": 0.2, "y": 0.62 },
+  {
+   "m": "torchio",
+   "x": 6,
+   "z": 6.4,
+   "s": 1,
+   "r": 0.2,
+   "solid": 0.8,
+   "v": 0,
+   "area": [
+    -0.69,
+    0.69,
+    -0.4,
+    0.4
+   ]
+  },
+  {
+   "m": "scrivania",
+   "x": 16,
+   "z": 8.6,
+   "s": 1,
+   "r": 0,
+   "solid": 0.9,
+   "v": 1,
+   "area": [
+    -0.95,
+    0.95,
+    -0.46,
+    0.48
+   ]
+  },
+  {
+   "m": "scrivania",
+   "x": 16,
+   "z": 12.6,
+   "s": 1.05,
+   "r": 0,
+   "solid": 0.9,
+   "v": 2,
+   "area": [
+    -1,
+    1,
+    -0.48,
+    0.5
+   ]
+  },
+  {
+   "m": "banco",
+   "x": 7,
+   "z": 8.6,
+   "s": 1,
+   "r": 0,
+   "solid": 0.6,
+   "v": 3,
+   "area": [
+    -0.81,
+    1.26,
+    -0.41,
+    0.49
+   ]
+  },
+  { "m": "gabbietta", "x": 7, "z": 8.6, "s": 1, "r": 0.3, "y": 0.74, "v": 4 },
+  {
+   "m": "vasca",
+   "x": 5.4,
+   "z": 14,
+   "s": 0.9,
+   "r": 0,
+   "solid": 0.8,
+   "v": 5,
+   "area": [
+    -0.72,
+    0.72,
+    -0.52,
+    0.52
+   ]
+  },
+  {
+   "m": "vasca",
+   "x": 8.4,
+   "z": 14.2,
+   "s": 0.9,
+   "r": 0.1,
+   "solid": 0.8,
+   "v": 0,
+   "area": [
+    -0.72,
+    0.72,
+    -0.52,
+    0.52
+   ]
+  },
+  {
+   "m": "scaffale",
+   "x": 10,
+   "z": 4.75,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 0,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  {
+   "m": "scaffale",
+   "x": 12.2,
+   "z": 4.75,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 1,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  {
+   "m": "scaffale",
+   "x": 18.8,
+   "z": 4.75,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 2,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  { "m": "candelabro", "x": 18.4, "z": 8.6, "s": 1, "r": 0, "solid": 0.4, "v": 4 },
+  { "m": "lanterna", "x": 15.4, "z": 8.4, "s": 1, "r": 0, "y": 0.8, "v": 5 },
+  {
+   "m": "corda_cortile",
+   "x": 32,
+   "z": 8.4,
+   "s": 1,
+   "r": 0,
+   "solid": 0.4,
+   "v": 0,
+   "area": [
+    -1.47,
+    1.47,
+    -0.26,
+    0.34
+   ]
+  },
+  {
+   "m": "sacchi",
+   "x": 27,
+   "z": 7,
+   "s": 1,
+   "r": 0.3,
+   "solid": 0.6,
+   "v": 1,
+   "area": [
+    -0.42,
+    0.4,
+    -0.33,
+    0.39
+   ]
+  },
+  {
+   "m": "sacchi",
+   "x": 28.6,
+   "z": 6.2,
+   "s": 0.9,
+   "r": 1.2,
+   "solid": 0.6,
+   "v": 2,
+   "area": [
+    -0.38,
+    0.36,
+    -0.3,
+    0.35
+   ]
+  },
+  {
+   "m": "sacchi",
+   "x": 34.4,
+   "z": 7.6,
+   "s": 1,
+   "r": 0.4,
+   "solid": 0.6,
+   "v": 3,
+   "area": [
+    -0.42,
+    0.4,
+    -0.33,
+    0.39
+   ]
+  },
+  {
+   "m": "panca",
+   "x": 38.4,
+   "z": 8,
+   "s": 1,
+   "r": 1.5,
+   "solid": 0.6,
+   "v": 4,
+   "area": [
+    -0.92,
+    0.92,
+    -0.22,
+    0.23
+   ]
+  },
+  { "m": "albero_rosso", "x": 38.6, "z": 6, "s": 1, "r": 0, "solid": 0.5, "v": 5 },
+  {
+   "m": "botti",
+   "x": 25,
+   "z": 14,
+   "s": 1,
+   "r": 0.3,
+   "solid": 0.6,
+   "v": 0,
+   "area": [
+    -0.74,
+    0.88,
+    -0.6,
+    0.98
+   ]
+  },
+  {
+   "m": "forno",
+   "x": 27,
+   "z": 19.4,
+   "s": 0.9,
+   "r": 0,
+   "solid": 1,
+   "v": 1,
+   "area": [
+    -0.76,
+    0.77,
+    -0.76,
+    0.76
+   ]
+  },
+  { "m": "insegna", "x": 15.4, "z": 18.8, "s": 1, "r": 0, "solid": 0.3, "v": 2 },
+  {
+   "m": "casse",
+   "x": 41,
+   "z": 19.8,
+   "s": 1,
+   "r": 0.3,
+   "solid": 0.6,
+   "v": 3,
+   "area": [
+    -0.6,
+    0.63,
+    -0.32,
+    0.81
+   ]
+  },
+  { "m": "lampione", "x": 17, "z": 23, "s": 1, "r": 0, "solid": 0.3, "v": 4 },
+  { "m": "lampione", "x": 34, "z": 23, "s": 1, "r": 0, "solid": 0.3, "v": 5 },
+  { "m": "barca", "x": 10, "z": 27, "s": 1, "r": 0.2, "y": 0.62, "v": 0 },
   { "m": "barca", "x": 36, "z": 26.6, "s": 1.1, "r": 1.8, "y": 0.42, "v": 1 },
   { "m": "barca", "x": 29, "z": 29, "s": 1, "r": 0.9, "y": 0.42, "v": 2 },
-  { "m": "ampolle", "x": 15, "z": 4.75, "s": 1, "r": 0 },
-  { "m": "credenza", "x": 7.4, "z": 4.95, "s": 1, "r": 0, "solid": 0.6 },
+  { "m": "ampolle", "x": 15, "z": 4.75, "s": 1, "r": 0, "v": 3 },
+  {
+   "m": "credenza",
+   "x": 7.4,
+   "z": 4.72,
+   "s": 1,
+   "r": 0,
+   "solid": 0.6,
+   "v": 4,
+   "area": [
+    -0.71,
+    0.71,
+    -0.19,
+    0.19
+   ]
+  },
   { "m": "pila_libri", "x": 17.4, "z": 5.3, "s": 1, "r": 0, "v": 3 },
   { "m": "pila_libri", "x": 5, "z": 11.6, "s": 1, "r": 0, "v": 1 },
-  { "m": "sgabello", "x": 8, "z": 10.4, "s": 1, "r": 0.4 },
-  { "m": "calderone", "x": 19.6, "z": 14.4, "s": 1, "r": 0, "solid": 0.5 },
-  { "m": "bancarella", "x": 9.4, "z": 19.3, "s": 1, "r": 0, "solid": 0.9, "v": 0 },
-  { "m": "bancarella", "x": 34.4, "z": 19.3, "s": 1, "r": 0, "solid": 0.9, "v": 1 },
+  { "m": "sgabello", "x": 8, "z": 10.4, "s": 1, "r": 0.4, "v": 1 },
+  {
+   "m": "calderone",
+   "x": 19.6,
+   "z": 14.4,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 2,
+   "area": [
+    -0.42,
+    0.42,
+    -0.4,
+    0.4
+   ]
+  },
+  {
+   "m": "bancarella",
+   "x": 9.4,
+   "z": 19.3,
+   "s": 1,
+   "r": 0,
+   "solid": 0.9,
+   "v": 0,
+   "area": [
+    -1.56,
+    0.72,
+    -0.39,
+    0.72
+   ]
+  },
+  {
+   "m": "bancarella",
+   "x": 34.4,
+   "z": 19.3,
+   "s": 1,
+   "r": 0,
+   "solid": 0.9,
+   "v": 1,
+   "area": [
+    -0.68,
+    1.19,
+    -0.31,
+    0.49
+   ]
+  },
   { "m": "vasi", "x": 24.6, "z": 19.2, "s": 1, "r": 0, "solid": 0.4, "v": 1 },
   { "m": "corda", "x": 38.6, "z": 23, "s": 1, "r": 0, "v": 1 },
-  { "m": "botte_supporto", "x": 39.4, "z": 7.2, "s": 1, "r": -1.57, "solid": 0.6 }
+  {
+   "m": "botte_supporto",
+   "x": 39.4,
+   "z": 7.2,
+   "s": 1,
+   "r": -1.57,
+   "solid": 0.6,
+   "v": 1,
+   "area": [
+    -0.51,
+    0.51,
+    -0.27,
+    0.3
+   ]
+  },
+  { "m": "portale", "x": 21, "z": 30.5, "s": 1, "r": 0 },
+  { "m": "sgabello", "x": 38.2, "z": 9.6, "s": 1, "r": 0.3 }
  ],
  "lights": [
   { "x": 15.6, "z": 9, "y": 2, "color": "#ffc070", "int": 12, "dist": 9, "flicker": true },

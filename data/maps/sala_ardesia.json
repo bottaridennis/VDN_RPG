@@ -69,8 +69,34 @@
   "scala": { "x": 15, "z": 23, "rot": 3.14 }
  },
  "entities": [
-  { "id": "lastra7", "kind": "oggetto", "x": 13, "z": 13, "label": "La lastra d’ardesia", "node": "C07_LASTRA", "r": 2 },
-  { "id": "mappa7", "kind": "oggetto", "x": 21, "z": 12, "label": "Oltre la seconda grata", "node": "C07_MAPPA", "r": 1.9 },
+  {
+   "id": "lastra7",
+   "kind": "oggetto",
+   "x": 13,
+   "z": 13,
+   "label": "La lastra d’ardesia",
+   "node": "C07_LASTRA",
+   "r": 2,
+   "segno": [
+    13,
+    11.4,
+    2
+   ]
+  },
+  {
+   "id": "mappa7",
+   "kind": "oggetto",
+   "x": 21,
+   "z": 12,
+   "label": "Oltre la seconda grata",
+   "node": "C07_MAPPA",
+   "r": 1.9,
+   "segno": [
+    22,
+    12,
+    1.6
+   ]
+  },
   {
    "id": "serev_arriva",
    "kind": "innesco",
@@ -123,18 +149,37 @@
   {
    "id": "scala_su",
    "kind": "uscita",
-   "x": 15,
-   "z": 24,
+   "x": 14,
+   "z": 23,
    "label": "Risalire",
    "node": "C07_ARDESIA_ESCI",
    "r": 1.2,
    "if": [
     "!done:C07_SEREV_ARRIVA"
+   ],
+   "segno": [
+    13.05,
+    22.6,
+    1.9
    ]
   }
  ],
  "props": [
-  { "m": "lastra_ardesia", "x": 13, "z": 11, "s": 1, "r": 0, "solid": 1.6 },
+  {
+   "m": "lastra_ardesia",
+   "x": 13,
+   "z": 11,
+   "s": 1,
+   "r": 0,
+   "solid": 1.6,
+   "v": 0,
+   "area": [
+    -1.6,
+    1.6,
+    -0.45,
+    0.45
+   ]
+  },
   {
    "m": "grata",
    "x": 22,
@@ -143,7 +188,8 @@
    "r": 1.57,
    "if": [
     "!flag:grata7"
-   ]
+   ],
+   "v": 1
   },
   {
    "m": "pozza",
@@ -154,7 +200,8 @@
    "solid": 0.5,
    "if": [
     "!flag:grata7"
-   ]
+   ],
+   "v": 2
   },
   {
    "m": "pozza",
@@ -165,7 +212,8 @@
    "solid": 0.5,
    "if": [
     "!flag:grata7"
-   ]
+   ],
+   "v": 3
   },
   {
    "m": "pozza",
@@ -176,9 +224,24 @@
    "solid": 0.5,
    "if": [
     "!flag:grata7"
+   ],
+   "v": 4
+  },
+  {
+   "m": "scrivania",
+   "x": 25.4,
+   "z": 12,
+   "s": 1,
+   "r": 1.57,
+   "solid": 0.8,
+   "v": 5,
+   "area": [
+    -0.95,
+    0.95,
+    -0.46,
+    0.48
    ]
   },
-  { "m": "scrivania", "x": 25.4, "z": 12, "s": 1, "r": 1.57, "solid": 0.8 },
   {
    "m": "mappa_tavolo",
    "x": 25.4,
@@ -188,24 +251,139 @@
    "y": 0.8,
    "if": [
     "!item:mappa_membranacea"
+   ],
+   "v": 0
+  },
+  {
+   "m": "scaffale",
+   "x": 24.3,
+   "z": 4.75,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 3,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
    ]
   },
-  { "m": "scaffale", "x": 25, "z": 6, "s": 1, "r": 0, "solid": 0.5, "v": 3 },
-  { "m": "scaffale", "x": 25, "z": 18.6, "s": 1, "r": 3.14, "solid": 0.5, "v": 4 },
-  { "m": "sedia", "x": 17.4, "z": 9, "s": 1, "r": 0.4 },
-  { "m": "candelabro", "x": 8, "z": 9, "s": 1, "r": 0, "solid": 0.4 },
-  { "m": "candelabro", "x": 18.6, "z": 16, "s": 1, "r": 0, "solid": 0.4 },
-  { "m": "scaffale", "x": 5, "z": 8, "s": 1, "r": 1.57, "solid": 0.5, "v": 1 },
-  { "m": "scaffale", "x": 5, "z": 16, "s": 1, "r": 1.57, "solid": 0.5, "v": 6 },
-  { "m": "pozza", "x": 9, "z": 17, "s": 1, "r": 0 },
-  { "m": "torcia_muro", "x": 10, "z": 4.4, "s": 1, "r": 0 },
-  { "m": "torcia_muro", "x": 18, "z": 4.4, "s": 1, "r": 0 },
-  { "m": "pila_libri", "x": 4.8, "z": 14, "s": 1, "r": 0, "v": 1 },
+  {
+   "m": "scaffale",
+   "x": 26.2,
+   "z": 4.75,
+   "s": 1,
+   "r": 0,
+   "solid": 0.5,
+   "v": 4,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  { "m": "sedia", "x": 26.4, "z": 12, "s": 1, "r": -1.57, "v": 3 },
+  { "m": "candelabro", "x": 8, "z": 9, "s": 1, "r": 0, "solid": 0.4, "v": 4 },
+  { "m": "candelabro", "x": 18.6, "z": 16, "s": 1, "r": 0, "solid": 0.4, "v": 5 },
+  {
+   "m": "scaffale",
+   "x": 3.75,
+   "z": 8,
+   "s": 1,
+   "r": 1.57,
+   "solid": 0.5,
+   "v": 1,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  {
+   "m": "scaffale",
+   "x": 3.75,
+   "z": 16,
+   "s": 1,
+   "r": 1.57,
+   "solid": 0.5,
+   "v": 6,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  { "m": "pozza", "x": 9, "z": 17, "s": 1, "r": 0, "v": 2 },
+  { "m": "torcia_muro", "x": 10, "z": 4.4, "s": 1, "r": 0, "v": 3 },
+  { "m": "torcia_muro", "x": 18, "z": 4.4, "s": 1, "r": 0, "v": 4 },
+  { "m": "pila_libri", "x": 4.2, "z": 14.6, "s": 1, "r": 0, "v": 1 },
   { "m": "pila_libri", "x": 27, "z": 9.8, "s": 1, "r": 0, "v": 3 },
   { "m": "pila_libri", "x": 7.2, "z": 17.8, "s": 1, "r": 0, "v": 5 },
-  { "m": "leggio_legno", "x": 14.6, "z": 5, "s": 1, "r": 0, "solid": 0.3 },
+  {
+   "m": "leggio_legno",
+   "x": 14.6,
+   "z": 5,
+   "s": 1,
+   "r": 0,
+   "solid": 0.3,
+   "v": 2,
+   "area": [
+    -0.23,
+    0.2,
+    -0.19,
+    0.19
+   ]
+  },
   { "m": "cocci", "x": 26.7, "z": 17.8, "s": 1, "r": 0, "solid": 0.4, "v": 2 },
-  { "m": "scudo", "x": 13, "z": 3.62, "s": 1, "r": 0 }
+  { "m": "scudo", "x": 13, "z": 3.62, "s": 1, "r": 0, "v": 4 },
+  {
+   "m": "arco_scala",
+   "x": 12.55,
+   "z": 22.6,
+   "s": 1,
+   "r": 1.57,
+   "v": 1,
+   "solid": 0.5,
+   "area": [
+    -1.1,
+    1.1,
+    0,
+    1.05
+   ]
+  },
+  {
+   "m": "scaffale",
+   "x": 3.75,
+   "z": 9.8,
+   "s": 1,
+   "r": 1.57,
+   "solid": 0.5,
+   "v": 3,
+   "area": [
+    -0.74,
+    0.75,
+    -0.21,
+    0.2
+   ]
+  },
+  {
+   "m": "panca",
+   "x": 4,
+   "z": 12.4,
+   "s": 1,
+   "r": 1.57,
+   "solid": 0.4,
+   "area": [
+    -0.92,
+    0.92,
+    -0.22,
+    0.23
+   ]
+  }
  ],
  "lights": [
   { "x": 13, "z": 11, "y": 3, "color": "#8fb4d8", "int": 12, "dist": 9, "flicker": false },

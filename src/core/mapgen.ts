@@ -36,5 +36,9 @@ export function expandMap(m: MapDef): MapDef {
     grid.push(row); elev.push(er);
   }
   const fix = <T extends Polar>(o: T): T => (o.phi === undefined ? o : { ...o, ...(() => { const p = spiralPoint(o.phi!, o.off ?? 0); return { x: p.x, z: p.z, rot: (o as unknown as { rot?: number }).rot ?? p.rot }; })() });
-  return { ...m, grid, elevNum: elev, entities: m.entities.map(fix), props: m.props.map(fix), lights: m.lights.map(fix), spawns: Object.fromEntries(Object.entries(m.spawns).map(([k, v]) => [k, fix(v)])) } as MapDef;
+  // gli oggetti seguono la corsia; quelli appesi alla parete, fuori dalla corsia, guardano verso il pozzo
+  const turn = (o: MapDef['props'][number] & Polar) => { const q = fix(o); return o.phi === undefined ? q : { ...q, r: (o.r ?? 0) + (Math.abs(o.off ?? 0) >= 1.4 ? Math.atan2(-Math.cos(o.phi), -Math.sin(o.phi)) : spiralPoint(o.phi).rot) }; };
+  /** Nelle mappe a spirale il segnale si scrive come [angolo, scarto, altezza]. */
+  const sign = (e: MapDef['entities'][number]) => { const q = fix(e as typeof e & Polar); if (!q.segno) return q; const p = spiralPoint(q.segno[0], q.segno[1]); return { ...q, segno: [p.x, p.z, q.segno[2]] as [number, number, number] }; };
+  return { ...m, grid, elevNum: elev, entities: m.entities.map(sign), props: m.props.map(turn), lights: m.lights.map(fix), spawns: Object.fromEntries(Object.entries(m.spawns).map(([k, v]) => [k, fix(v)])) } as MapDef;
 }

@@ -29,7 +29,11 @@ export class Level {
       for (let cz = Math.floor(z - r); cz <= Math.ceil(z + r); cz++) for (let cx = Math.floor(x - r); cx <= Math.ceil(x + r); cx++)
         if (this.inside(cx, cz) && Math.hypot(cx - x, cz - z) <= Math.max(r, 0.5)) this.propSolid[cz * this.w + cx] = 1;
     };
-    for (const p of this.def.props) if (p.solid && all(s, p.if)) mark(p.x, p.z, p.solid);
+    for (const p of this.def.props) if (p.solid && all(s, p.if)) {
+      if (!p.area) { mark(p.x, p.z, p.solid); continue; }
+      const [x0, x1, z0, z1] = p.area, c = Math.cos(p.r ?? 0), n = Math.sin(p.r ?? 0), R = Math.max(-x0, x1) + Math.max(-z0, z1) + 1, k = 0.2;
+      for (let cz = Math.floor(p.z - R); cz <= p.z + R; cz++) for (let cx = Math.floor(p.x - R); cx <= p.x + R; cx++) { const dx = cx - p.x, dz = cz - p.z, a = dx * c - dz * n, b = dx * n + dz * c; if (this.inside(cx, cz) && a >= x0 - k && a <= x1 + k && b >= z0 - k && b <= z1 + k) this.propSolid[cz * this.w + cx] = 1; }
+    }
     for (const e of this.def.entities) if ((e.solid ?? e.kind === 'npc') && all(s, e.if) && !(e.once && s.consumed[`ent:${this.def.id}/${e.id}`])) mark(e.x, e.z, 0.5);
   }
   inside(x: number, z: number) { return x >= 0 && z >= 0 && x < this.w && z < this.h; }

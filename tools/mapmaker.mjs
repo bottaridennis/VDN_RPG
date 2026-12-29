@@ -1,5 +1,5 @@
 // Genera data/maps/*.json. Le mappe restano dati: si possono ritoccare a mano dopo la generazione.
-import { writeFileSync } from 'node:fs'; import { arreda } from './arredi.mjs';
+import { writeFileSync } from 'node:fs'; import { arreda } from './arredi.mjs'; import { riordina } from './riordino.mjs';
 export const hash = (x, z, s) => { let h = (x * 374761393 + z * 668265263 + s * 982451653) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 export const noise = (x, z, s) => { const x0 = Math.floor(x), z0 = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - x0), v = f(z - z0); const a = hash(x0, z0, s), b = hash(x0 + 1, z0, s), c = hash(x0, z0 + 1, s), d = hash(x0 + 1, z0 + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
 export class G {
@@ -13,7 +13,7 @@ export class G {
   out() { return { grid: this.g.map(r => r.join('')), elev: this.e.map(r => r.map(v => v.toString(36)).join('')) }; }
 }
 const free = (g, x, z) => !'#~kwb '.includes(g.g[Math.round(z)]?.[Math.round(x)] ?? '#');
-export const save = (m) => writeFileSync(new URL(`../data/maps/${m.id}.json`, import.meta.url), JSON.stringify(arreda(m), null, 1).replace(/\{\s+("(?:m|id|x)"[^{}\[\]]*?)\s+\}/g, (_, b) => `{ ${b.replace(/\s*\n\s*/g, ' ')} }`));
+export const save = (m) => writeFileSync(new URL(`../data/maps/${m.id}.json`, import.meta.url), JSON.stringify(riordina(arreda(m)), null, 1).replace(/\{\s+("(?:m|id|x)"[^{}\[\]]*?)\s+\}/g, (_, b) => `{ ${b.replace(/\s*\n\s*/g, ' ')} }`));
 export const N = (id, model, x, z, node, o = {}) => ({ id, kind: 'npc', model, x, z, node, ...o });
 export const O = (id, x, z, label, node, o = {}) => ({ id, kind: 'oggetto', x, z, label, node, ...o });
 export const X = (id, x, z, label, node, o = {}) => ({ id, kind: 'uscita', x, z, label, node, r: 1.6, ...o });

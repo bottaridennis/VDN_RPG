@@ -5,6 +5,7 @@ import { Dialogue, Hud } from '../ui/hud';
 import { askReaction, confirmBox, ending, journal, saves, settings, type Panel, chapterName } from '../ui/panels';
 import { HOLLOW, Character, LOOKS, type Actor } from '../render/characters';
 import { arrow, chart, mark } from '../ui/mappa';
+import type { Segno } from '../ui/segni';
 import { h, img, moveFocus, topLayer } from '../ui/dom';
 import { Session } from './session';
 import { Sound } from './audio';
@@ -55,7 +56,7 @@ export class Game {
   load(slot: string) {
     try {
       const { state, recovered } = this.store.load(slot); this.begin(state); if (recovered) this.hud.toast('Il file principale era danneggiato: ripristinata l’ultima copia valida.', 'nota'); this.sound.play('pagina');
-      if (state.ending) { void this.finish(); return; } const m = MAPS[state.map], at = Object.values(m.spawns).some(p => p.x === state.pos.x && p.z === state.pos.z);
+      if (state.ending) { void this.finish(); return; } const m = MAPS[state.map], at = Object.values(m.spawns).some(p => Math.hypot(p.x - state.pos.x, p.z - state.pos.z) < 7);
       if (!state.history.length && !state.consumed[`enter:${START_NODE}`]) void this.talk(START_NODE); else if (m.intro && !state.consumed[`enter:${m.intro}`] && at) void this.talk(m.intro);
     } catch (e) { this.hud.toast((e as Error).message, 'male'); this.sound.play('fallimento'); }
   }
@@ -103,7 +104,7 @@ export class Game {
   // --- racconto ---
   private signal(sig: Signals) { for (const n of sig.notices) this.hud.toast(n, /^(Perso|Ricordo sacr|.*−)/.test(n) ? 'male' : ''); for (const k of sig.sfx) this.sound.play(k); if (this.ses) { this.syncEntities(); this.hud.update(this.ses.s, this.goal()); if (!this.hud.log.hidden) this.hud.renderLog(this.ses.s); } }
   async talk(id?: string) {
-    const S = this.ses!, g = this.gen; this.mode = 'dialogo'; this.auto = undefined; this.hud.prompt.hidden = true; for (const a of this.stage.actors.values()) a.speed = 0; this.stage.markers([]); this.hud.root.classList.add('quiet');
+    const S = this.ses!, g = this.gen; this.mode = 'dialogo'; this.auto = undefined; this.hud.prompt.hidden = true; for (const a of this.stage.actors.values()) a.speed = 0; this.stage.spot(); this.hud.root.classList.add('quiet');
     while (id) {
       const sig = S.open(id), v = S.node!; this.signal(sig); if (CUE[v.node.id]) this.sound.play(CUE[v.node.id]); const eye = v.node.id === 'C02_RIFIUTO' || (v.node.id === 'C10_ONDA' && !S.s.flags.onda_passata) || v.node.id === 'C11_CIELO' || (v.node.id === 'C02_RESTA' && !S.s.flags.legati); if (eye) this.stage.openEye(1); if (v.node.cam) this.stage.dialogue(eye ? 'occhio' : v.node.cam, this.partner); this.dlg.setArt(v.node.art);
       for (const l of v.lines) { this.speak(l.who); await this.dlg.say(l.who, l.text); if (g !== this.gen) return; } this.speak(); let next: string | undefined, s2 = sig;
@@ -119,7 +120,7 @@ export class Game {
       id = next;
     }
     S.close(); this.dlg.close(); this.stage.dialogue(undefined); this.hud.root.classList.remove('quiet'); this.partner = undefined; this.mode = 'esplora'; this.keys.clear(); (document.activeElement as HTMLElement)?.blur(); this.syncEntities(); this.autosave(); this.hud.update(S.s, this.goal());
-    this.tip('muovi', 'Muoviti con WASD o cliccando sul terreno. Q ed E ruotano la camera. I rombi dorati indicano ciò che si può esaminare: avvicinati e premi F.');
+    this.tip('muovi', 'Muoviti con WASD o cliccando sul terreno. Q ed E ruotano la camera. I segni indicano chi puoi interpellare, che cosa esaminare e dove passare: avvicinati e premi F.');
   }
   private speak(who?: string) { for (const [k, a] of this.stage.actors) { const on = !!who && (k === 'p:' + who || a.model === who); a.talking = on; if (on && this.partner && k.startsWith('p:')) a.face(this.partner.x, this.partner.z); }
     // chi ascolta guarda chi parla; chi parla guarda l’interlocutore
@@ -149,15 +150,31 @@ export class Game {
     this.order().forEach((id, i) => { if (!i) return; const a = st.actors.get('p:' + id); if (!a) return; if (a instanceof Character) a.onStep = undefined; const cur = this.fol[i] ?? 0, want = Math.max(cur, end - i * 1.15), gap = want - cur, u = this.folV[i] = (this.folV[i] ?? 0) + (Math.min(6, gap * 7) - (this.folV[i] ?? 0)) * Math.min(1, dt * 12), v = Math.min(gap, dt * Math.max(u, 0.5)); this.fol[i] = cur + v; const q = this.along(this.fol[i]); st.place('p:' + id, q.x, q.z); a.speed = v / dt > 0.2 ? v / dt : 0; if (a.speed) a.yaw = q.r; });
     st.leadPos.copy(lead.root.position); st.focus.lerp(st.leadPos, Math.min(1, dt * 9));
     this.nearE = S.near(s.pos.x, s.pos.z); const pr = this.hud.prompt, e = this.nearE; if (e?.node && !this.panel) { const t = e.label ?? 'Esamina'; if (pr.dataset.t !== t) { pr.dataset.t = t; pr.replaceChildren(h('kbd', null, 'F'), t); } pr.hidden = false; } else pr.hidden = true;
-    st.markers(S.entities().filter(x => x.kind !== 'innesco' && x.node && Math.hypot(x.x - s.pos.x, x.z - s.pos.z) < 11).map(x => ({ id: x.id, x: x.x, z: x.z, h: x.model ? 2.15 : 1.6, near: x === e, exit: x.kind === 'uscita' })));
+    st.spot(e?.node ? { x: e.x, z: e.z, r: e.kind === 'npc' ? 0.46 : 0.4, color: e.kind === 'uscita' ? '#9fe8c8' : '#ffd78a' } : undefined);
     const t = S.trigger(s.pos.x, s.pos.z); if (t && t.id !== this.prevTrig && t.node && !this.panel) { this.prevTrig = t.id; this.partner = undefined; S.use(t); void this.talk(t.node); return; } this.prevTrig = t?.id;
     s.playSeconds += dt;
+  }
+  /** Punto del mondo su cui poggia il segnale: sopra la testa di chi parla, oppure sulla cosa stessa. */
+  private point(e: EntityDef): [number, number, number] {
+    const st = this.stage, a = st.actors.get('e:' + e.id); if (a) { const p = a.root.position; return [p.x, p.y + 1.8 * (LOOKS[a.model]?.height ?? 1) * (e.pose === 'seduto' ? 0.64 : e.pose === 'ginocchio' ? 0.78 : 1) + 0.16, p.z]; }
+    const [x, z, up] = e.segno ?? [e.x, e.z, 0.9]; return [x, st.y(x, z) + up, z];
+  }
+  private news = new Map<string, boolean>(); private newsT = 0;
+  /** Già letto fino in fondo? Il conto si rifà tre volte al secondo, non a ogni fotogramma. */
+  private old(e: EntityDef): boolean { if (performance.now() - this.newsT > 350) { this.newsT = performance.now(); this.news.clear(); } let v = this.news.get(e.id); if (v === undefined) this.news.set(e.id, v = this.ses!.seen(e)); return v; }
+  /** Dopo il disegno, con la camera già ferma al suo posto: segni sullo schermo e nome di ciò che si ha davanti. */
+  private signs() {
+    const S = this.ses!, st = this.stage, u = this.hud.signs; if (this.mode !== 'esplora' || this.panel) { u.show([]); return; }
+    const { x, z } = S.s.pos;
+    const es: Segno[] = []; for (const e of S.signs()) { const d = Math.hypot(e.x - x, e.z - z), on = e === this.nearE; if (d > 11 && !on) continue; const p = st.screen(...this.point(e)); if (!p.front || (!on && (p.x < -20 || p.y < -10 || p.x > innerWidth + 20 || p.y > innerHeight + 50))) continue; es.push({ id: e.id, tipo: e.kind === 'npc' ? 'persona' : e.kind === 'uscita' ? 'uscita' : 'oggetto', x: p.x, y: p.y, stato: on ? 'attivo' : d < 5.5 ? 'vicino' : 'lontano', visto: this.old(e) }); }
+    const l = st.leadPos, f = st.screen(l.x, l.y, l.z), c = st.screen(l.x, l.y + 1.85 * (LOOKS[S.s.leader]?.height ?? 1), l.z), at = u.show(es, { x: f.x, su: c.y, giu: f.y, w: (f.y - c.y) * 0.2 }, st.still);
+    const pr = this.hud.prompt; if (at && !pr.hidden) { const w = pr.offsetWidth / 2 + 8, y = Math.round(Math.max(pr.offsetHeight + 8, Math.min(innerHeight - 150, at.y - 52))), k = this.hud.corner.getBoundingClientRect(), R = y - pr.offsetHeight < k.bottom ? k.left : innerWidth; pr.style.left = `${Math.round(Math.max(w, Math.min(R - w, at.x)))}px`; pr.style.top = `${y}px`; }
   }
   /** Cella libera più vicina alla guida: accanto a un muro l’arrotondamento cadrebbe nella roccia. */
   cell(q: P = this.ses!.s.pos): P { const l = this.ses!.level, a = { x: Math.round(q.x), z: Math.round(q.z) }; if (!l.blocked(a.x, a.z)) return a; let b = a, bd = 1e9; for (let z = a.z - 1; z <= a.z + 1; z++) for (let x = a.x - 1; x <= a.x + 1; x++) { const d = Math.hypot(x - q.x, z - q.z); if (!l.blocked(x, z) && d < bd) { bd = d; b = { x, z }; } } return b; }
   private click(px: number, py: number) {
     const S = this.ses!; const id = this.stage.pickActor(px, py), es = S.entities().filter(e => e.kind !== 'innesco' && e.node); let e = id?.startsWith('e:') ? es.find(x => 'e:' + x.id === id) : undefined; const g = this.stage.pick(px, py);
-    if (!e) for (const x of es) { const q = this.stage.screen(x.x, this.stage.y(x.x, x.z) + (x.model ? 2.1 : 1.6), x.z); if (Math.hypot(q.x - px, q.y - py) < 34) { e = x; break; } } if (id === 'p:' + S.s.leader && !e) return;
+    if (!e) for (const x of es) { const q = this.stage.screen(...this.point(x)); if (Math.hypot(q.x - px, q.y - 20 - py) < 34) { e = x; break; } } if (id === 'p:' + S.s.leader && !e) return;
     const from = this.cell();
     if (e) { if (Math.hypot(e.x - S.s.pos.x, e.z - S.s.pos.z) <= (e.r ?? 1.9)) { this.interact(e); return; } const r = e.r ?? 1.9; let best: P[] | null = null; for (let z = Math.floor(e.z - r); z <= e.z + r; z++) for (let x = Math.floor(e.x - r); x <= e.x + r; x++) if (Math.hypot(x - e.x, z - e.z) <= r * 0.95 && !S.level.blocked(x, z)) { const p = S.level.path(from, { x, z }); if (p && (!best || p.length < best.length)) best = p; } if (best) this.auto = { path: best.slice(1), then: e }; return; }
     if (!g) return; const p = S.level.path(from, { x: Math.round(g.x), z: Math.round(g.z) }); if (p) { this.auto = { path: p.slice(1) }; if (p.length > 1) this.stage.ring(Math.round(g.x), Math.round(g.z), 0.4, '#ffe0a0', 0.5); }
@@ -272,13 +289,13 @@ export class Game {
     else { this.stage.yawT -= rx * dt * 2.4; this.stage.zoomT = Math.max(9, Math.min(26, this.stage.zoomT + ry * dt * 12)); if (hit(9)) this.openMenu(); if (hit(8)) this.toggleLog(); if (this.mode === 'esplora') { this.axis = [lx, ly]; if (hit(0)) this.interact(); if (hit(2)) this.openJournal(); if (hit(3)) this.nextLead(); } else if (this.mode === 'scontro') { if (nav) { this.hover = undefined; this.cursor(nx, ny); } if (hit(4)) this.cui.move(-1); if (hit(5)) this.cui.move(1); if (hit(2)) { const a = this.cui.list[this.cui.sel]; if (a?.enabled) this.arm(a); } if (hit(0)) this.confirmAt(this.cur); if (hit(1) && this.armed) this.disarm(); if (hit(3)) this.endTurn(); } }
     this.pad = b;
   }
-  private marks() { const S = this.ses!; return S.entities().filter(e => e.kind !== 'innesco' && e.node).map(e => ({ x: e.x, z: e.z, exit: e.kind === 'uscita' })); }
+  private marks() { const S = this.ses!; return S.signs().map(e => ({ x: e.x, z: e.z, exit: e.kind === 'uscita', person: e.kind === 'npc', seen: this.old(e) })); }
   private bigMap(): HTMLCanvasElement { const l = this.ses!.level, k = Math.max(8, Math.floor(860 / Math.max(l.w, l.h))), base = chart(l, k), c = h('canvas', { width: base.width, height: base.height, class: 'bigmap' }), g = c.getContext('2d')!; g.drawImage(base, 0, 0); for (const m of this.marks()) mark(g, m, (m.x + 0.5) * k, (m.z + 0.5) * k, k * 0.42); const p = this.ses!.s.pos; g.translate((p.x + 0.5) * k, (p.z + 0.5) * k); g.rotate(-p.rot); arrow(g, k / 11); return c; }
 
   private loop() {
     requestAnimationFrame(() => this.loop()); const now = performance.now(), dt = this.dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.frames++; this.gamepad(dt); if (!this.ses) return;
     if (this.mode === 'esplora') { if (this.fast) for (let i = 0; i < 12 && this.mode === 'esplora'; i++) this.explore(0.04); else this.explore(dt); } else if (this.mode === 'scontro' && this.c) this.combatFrame(); if (this.mode !== 'esplora') { this.ses.s.playSeconds += dt; this.dir = undefined; this.pace = 0.35; }
-    this.stage.frame(dt, !this.fast || this.frames % 20 === 0); const s = this.ses.s; if (this.frames % 3 === 0 && !this.hud.root.hidden) { const foes = this.c?.units.filter(u => u.side === 'enemy' && this.c!.alive(u)).map(u => ({ x: u.x, z: u.z, exit: false, foe: true })) ?? this.marks(); const at = this.c?.cur ?? s.pos; this.hud.minimap(this.ses.level, at, this.stage.yaw, foes, s.pos.rot); if (this.mode === 'esplora') this.hud.update(s, this.goal()); }
+    this.stage.frame(dt, !this.fast || this.frames % 20 === 0); this.signs(); const s = this.ses.s; if (this.frames % 3 === 0 && !this.hud.root.hidden) { const foes = this.c?.units.filter(u => u.side === 'enemy' && this.c!.alive(u)).map(u => ({ x: u.x, z: u.z, exit: false, foe: true })) ?? this.marks(); const at = this.c?.cur ?? s.pos; this.hud.minimap(this.ses.level, at, this.stage.yaw, foes, s.pos.rot); if (this.mode === 'esplora') this.hud.update(s, this.goal()); }
   }
 }
 void HERO;

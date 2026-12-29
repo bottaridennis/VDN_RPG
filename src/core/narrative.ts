@@ -39,6 +39,16 @@ export class Narrative {
     throw new Error(`Ciclo di instradamento in ${id}`);
   }
 
+  /** Resta qualcosa da leggere o da tentare in questo dialogo? Le scelte che si ripetono («via») non contano. */
+  fresh(id: string): boolean {
+    for (let hop = 0; hop < 8 && NODES[id]; hop++) {
+      const n = NODES[id], r = n.route?.find(x => all(this.s, x.if)); if (r) { id = r.next; continue; }
+      if (!this.s.consumed[id] || this.view(n).choices.some(c => c.enabled && !c.def.repeat)) return true;
+      if (n.choices || !n.next) return false; id = n.next;
+    }
+    return false;
+  }
+
   view(node: NodeDef): NodeView {
     const choices: ChoiceView[] = [];
     (node.choices ?? []).forEach((def, index) => {

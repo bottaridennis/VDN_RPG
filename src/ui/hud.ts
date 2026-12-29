@@ -1,6 +1,7 @@
 import { bust, h, img, fmtTime, vita } from './dom';
 import { die, icon } from './icons';
-import { arrow, chart, mark } from './mappa';
+import { arrow, chart, mark, type Mark } from './mappa';
+import { Segni } from './segni';
 import { LOOKS } from '../render/characters';
 import { HERO, ITEMS, MAPS, SPEAKERS } from '../core/data';
 import type { GameState, HeroId, RollEntry } from '../core/types';
@@ -13,11 +14,12 @@ const sign = (n: number) => (n >= 0 ? `+${n}` : `−${-n}`);
 export const rollText = (r: RollEntry) => { const d = r.dice.length ? `${r.dice.join(' / ')}${r.mode !== 'normale' ? ` (${r.mode})` : ''}` : '—'; return `${d}${r.mod ? ` ${sign(r.mod)}` : ''}${r.extra ? ` · ${r.extra}` : ''}${r.substitution ? ` · ${r.substitution}` : ''} = ${r.total}${r.dc !== undefined ? ` contro ${/Attacco/.test(r.kind) ? 'CA' : 'CD'} ${r.dc}` : ''}`; };
 
 export class Hud {
-  root = h('div', { class: 'hud', hidden: true }); party = h('div', { class: 'party', role: 'group', 'aria-label': 'Gruppo' }); place = h('div', { class: 'place' }); map = h('canvas', { class: 'minimap', width: 176, height: 176, 'aria-label': 'Minimappa' }); needle = h('span', { class: 'needle' }, 'N'); prompt = h('button', { class: 'prompt', hidden: true }); toasts = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' }); log = h('div', { class: 'log', hidden: true }); goal = h('div', { class: 'goal' }); tip = h('div', { class: 'tip', hidden: true });
+  root = h('div', { class: 'hud', hidden: true }); corner = h('div', { class: 'corner' }); party = h('div', { class: 'party', role: 'group', 'aria-label': 'Gruppo' }); place = h('div', { class: 'place' }); map = h('canvas', { class: 'minimap', width: 176, height: 176, 'aria-label': 'Minimappa' }); needle = h('span', { class: 'needle' }, 'N'); prompt = h('button', { class: 'prompt', hidden: true }); signs = new Segni(); toasts = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' }); log = h('div', { class: 'log', hidden: true }); goal = h('div', { class: 'goal' }); tip = h('div', { class: 'tip', hidden: true });
   onLeader?: (id: HeroId) => void; private key = '';
   constructor(btns: { journal: () => void; menu: () => void; log: () => void }) {
     const tools = h('div', { class: 'tools' }, ...([['diario', 'Diario', 'J', btns.journal, 'Diario (J)'], ['d20', 'Dadi', 'L', btns.log, 'Registro dei dadi (L)'], ['menu', 'Menu', 'Esc', btns.menu, 'Menu (Esc)']] as const).map(([i, t, k, f, ti]) => h('button', { onclick: f, title: ti }, icon(i), h('span', null, t), h('kbd', null, k))));
-    this.root.append(this.place, h('div', { class: 'corner' }, h('div', { class: 'mapwrap' }, this.map, this.needle), tools), this.party, this.prompt, this.log, this.goal, this.tip); document.getElementById('ui')!.append(this.root, this.toasts);
+    this.corner.append(h('div', { class: 'mapwrap' }, this.map, this.needle), tools);
+    this.root.append(this.signs.root, this.place, this.corner, this.party, this.prompt, this.log, this.goal, this.tip); document.getElementById('ui')!.append(this.root, this.toasts);
   }
   toast(text: string, tone = '') { const e = h('div', { class: `toast ${tone}` }, text); this.toasts.append(e); while (this.toasts.children.length > 6) this.toasts.firstChild!.remove(); setTimeout(() => e.classList.add('via'), 4600); setTimeout(() => e.remove(), 5300); }
   update(s: GameState, goal: string) {
@@ -25,7 +27,7 @@ export class Hud {
     this.place.replaceChildren(h('strong', null, m.name), h('i', { class: 'fregio' }), h('span', null, `${m.subtitle} · ${fmtTime(s.time)} dall’alba`)); this.goal.replaceChildren(...(goal ? [h('small', null, 'Obiettivo'), document.createTextNode(goal)] : [])); this.goal.hidden = !goal;
     this.party.replaceChildren(...s.party.map((id, i) => { const x = s.heroes[id], d = HERO[id], pc = Math.round(x.hp / x.maxHp * 100); return h('button', { class: `card ${id === s.leader ? 'lead' : ''}`, onclick: () => this.onLeader?.(id), title: `${d.name}: guida il gruppo (${i + 1})`, 'aria-pressed': String(id === s.leader) }, h('span', { class: 'arco' }, img(d.portrait, 'face'), h('kbd', null, String(i + 1))), h('span', { class: 'who' }, d.name, h('small', null, `${x.hp}/${x.maxHp} PF${x.tempHp ? ` +${x.tempHp}` : ''}`)), vita('h' + id, pc), d.slots.some(Boolean) && h('span', { class: 'slots', title: 'Slot incantesimo' }, ...d.slots.flatMap((mx, l) => mx ? [h('span', null, ...Array.from({ length: mx }, (_, q) => h('i', { class: q < x.slots[l] ? 'on' : '' })))] : [])), id === 'vala' && x.portent.length > 0 && h('span', { class: 'portent', title: 'Dadi di Portento' }, ...x.portent.map(p => h('b', null, String(p)))), id === 'jhoren' && h('span', { class: 'portent', title: 'Ispirazione Bardica' }, h('b', null, `d8×${x.resources.ispirazione}`))); }));
   }
-  minimap(level: Level, pos: { x: number; z: number }, yaw: number, marks: { x: number; z: number; exit: boolean; foe?: boolean }[], facing: number) {
+  minimap(level: Level, pos: { x: number; z: number }, yaw: number, marks: Mark[], facing: number) {
     const c = this.map.getContext('2d')!, W = 176, k = 6, base = chart(level, k);
     c.clearRect(0, 0, W, W); c.save(); c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 2, 0, 7); c.clip(); c.fillStyle = '#d3bf92'; c.fillRect(0, 0, W, W); c.translate(W / 2, W / 2); c.rotate(yaw); c.translate(-(pos.x + 0.5) * k, -(pos.z + 0.5) * k); c.drawImage(base, 0, 0);
     for (const m of marks) mark(c, m, (m.x + 0.5) * k, (m.z + 0.5) * k, 3.6); c.translate((pos.x + 0.5) * k, (pos.z + 0.5) * k); c.rotate(-facing); arrow(c, 1); c.restore(); const a = yaw - Math.PI / 2; this.needle.style.transform = `translate(${Math.cos(a) * 80}px, ${Math.sin(a) * 80}px)`;

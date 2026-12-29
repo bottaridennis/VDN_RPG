@@ -66,6 +66,8 @@ export class Kit {
   flame(p: V3, s = 1, c = '#ffffff') { this.fires.push({ p, s, c }); return this; }
   /** Copia i pezzi di un altro insieme, trasformati. */
   put(o: Kit, m: THREE.Matrix4) { for (const l of LAYERS) for (const g of o.parts[l]) { const c = g.clone(); c.applyMatrix4(m); this.parts[l].push(c); } const s = new THREE.Vector3().setFromMatrixScale(m).y; for (const f of o.fires) this.fires.push({ ...f, p: new THREE.Vector3(...f.p).applyMatrix4(m).toArray(), s: f.s * s }); return this; }
+  /** Un gruppo di pezzi spostato tutto insieme. */
+  g(f: (k: Kit) => void, at: V3, ry = 0) { const q = new Kit(); f(q); return this.put(q, new THREE.Matrix4().makeRotationY(ry).setPosition(...at)); }
   box(w: number, h: number, d: number, c: string, t?: TF, l?: Layer, sh?: number) { return this.add(l === 'glow' ? new THREE.BoxGeometry(w, h, d) : chamfer(w, h, d), c, t, l, sh); }
   cyl(a: number, b: number, h: number, c: string, t?: TF, l?: Layer, n = 7, open = false) { const g = new THREE.CylinderGeometry(a, b, h, Math.max(b < .03 ? 6 : 12, n), h > .5 && Math.max(a, b) > .04 ? 4 : 1, open), P = g.attributes.position, R = Math.max(a, b); if (R > .04 && l !== 'glow' && l !== 'metal') for (let i = 0; i < P.count; i++) { const k = 1 + wob(P.getX(i) / R, P.getY(i) * 3, P.getZ(i) / R) * .045; P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } return this.add(g, c, t, l); }
   cone(r: number, h: number, c: string, t?: TF, l?: Layer, n = 7) { return this.add(new THREE.ConeGeometry(r, h, n === 4 ? 4 : Math.max(n, 12), 2), c, t, l); }

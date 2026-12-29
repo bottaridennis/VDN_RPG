@@ -33,7 +33,7 @@ Nella 1.2 lo slittamento dello scatto si poteva notare da vicino. I valori attua
 - **Ritratti.** I quattro protagonisti usano i ritratti originali. Per 51 fra personaggi secondari e avversari il ritratto è ripreso dal loro modello 3D (`tools/busti.mjs`), quindi mostra la stessa figura che si vede in scena.
 - **Scontro.** Ordine dei turni con ritratti e punti ferita; azioni come tessere con icona, tasto e colore del costo (azione, bonus, reazione, gratuita); manovre comuni raccolte a parte; descrizione dell'azione sopra la barra; obiettivo speciale in evidenza con il suo avanzamento.
 - **Prove.** Abilità, CD, chi tenta e probabilità in etichette separate; il dado è un d20 sfaccettato.
-- **Diario.** Libro aperto con segnalibri. La mappa è una carta a inchiostro ricavata dalla griglia del luogo; la minimappa usa lo stesso disegno.
+- **Diario.** Libro aperto con segnalibri. La mappa è una carta a inchiostro ricavata dalla griglia del luogo; la minimappa usa lo stesso disegno. Dalla 1.5 persone, cose e passaggi hanno sagome diverse, sulla mappa e in scena: vedi [MAPPE.md](MAPPE.md).
 - **Salvataggi.** Ogni slot mostra la tavola del capitolo.
 - **Punti ferita.** La parte appena persa resta visibile un istante.
 

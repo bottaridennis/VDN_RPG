@@ -82,8 +82,9 @@ export interface DialogueFile { id: string; chapter: number; nodes: NodeDef[] }
 export interface EntityDef {
   id: string; kind: 'npc' | 'oggetto' | 'uscita' | 'innesco'; model?: string; x: number; z: number; rot?: number; r?: number;
   label?: string; node?: string; if?: Cond[]; once?: boolean; pose?: string; solid?: boolean; scale?: number;
+  /** dove poggia il segnale: x, z e altezza da terra della cosa vera e propria. Manca se coincide con la figura. */ segno?: [number, number, number];
 }
-export interface PropDef { m: string; x: number; z: number; r?: number; s?: number; y?: number; solid?: number; v?: number; if?: Cond[] }
+export interface PropDef { m: string; x: number; z: number; r?: number; s?: number; y?: number; solid?: number; v?: number; if?: Cond[]; /** ingombro a terra quando non è tondo: x0, x1, z0, z1 nelle coordinate dell’oggetto, in metri */ area?: [number, number, number, number] }
 export interface LightDef { x: number; z: number; y?: number; color: string; int?: number; dist?: number; flicker?: boolean }
 export interface MapDef {
   id: string; name: string; subtitle: string; chapter: number; music: string; ambience: string[];

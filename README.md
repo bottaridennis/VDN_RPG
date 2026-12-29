@@ -2,7 +2,7 @@
 
 GDR a diramazioni dal romanzo di Dennis Bottari. La storia si gioca per intero: **dodici capitoli e un epilogo**, con più finali. Che cosa è stato verificato e che cosa no è scritto in `docs/STATO.md`.
 
-La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e animazioni dei personaggi (`docs/INTERFACCIA.md`); la 1.3 porta nuovi personaggi, movimenti e vegetazione, adattati da pacchetti CC0 di Quaternius; la 1.4 fa lo stesso con case, arredi e altri movimenti (`docs/MODELLI.md`). Le partite delle versioni precedenti proseguono.
+La versione 1.1 rifà la grafica (`docs/GRAFICA.md`); la 1.2 rifà interfaccia e animazioni dei personaggi (`docs/INTERFACCIA.md`); la 1.3 porta nuovi personaggi, movimenti e vegetazione, adattati da pacchetti CC0 di Quaternius; la 1.4 fa lo stesso con case, arredi e altri movimenti (`docs/MODELLI.md`); la 1.5 riordina i luoghi e rifà i segnali (`docs/MAPPE.md`). Le partite delle versioni precedenti proseguono.
 
 ## Giocare
 
@@ -27,7 +27,8 @@ Node 22 o successivo.
     npm run e2e        # collaudo nel browser (richiede Playwright con Chromium)
     npm run grafo      # rigenera docs/GRAFO.md
     node tools/scrivi.mjs      # compila tools/racconto/*.txt in data/dialogues/
-    node tools/mappe-7-13.mjs  # rigenera data/maps/ (tutte)
+    node tools/mappe-7-13.mjs  # rigenera data/maps/ (tutte); la disposizione finale è in tools/riordino.mjs
+    node tools/controllo-mappe.mjs   # oggetti compenetrati, uscite senza porta, segnali senza cosa (lo fa anche npm test)
     npx vite-node tools/campione.ts 100   # statistica su partite casuali
     node tools/confronto.mjs dist cartella alta   # immagini e misure sulle stesse 16 inquadrature
     node tools/mappe-memoria.mjs alta             # cambi mappa: errori shader e memoria
@@ -39,4 +40,4 @@ Node 22 o successivo.
     node tools/busti.mjs                          # rigenera i 51 ritratti dai modelli 3D (dopo la build)
     npm run pc         # app Windows in release/ (scarica Electron da GitHub)
 
-Struttura, canone e macchina a stati: `docs/STRUTTURA.md`. Grafica: `docs/GRAFICA.md`. Interfaccia e animazioni: `docs/INTERFACCIA.md`. Modelli e licenze: `docs/MODELLI.md`, `art/LICENZE.md`. Stato e lavori rimanenti: `docs/STATO.md`. Gli originali del romanzo sono in `sources/`, intatti.
+Struttura, canone e macchina a stati: `docs/STRUTTURA.md`. Grafica: `docs/GRAFICA.md`. Interfaccia e animazioni: `docs/INTERFACCIA.md`. Luoghi e segnali: `docs/MAPPE.md`. Modelli e licenze: `docs/MODELLI.md`, `art/LICENZE.md`. Stato e lavori rimanenti: `docs/STATO.md`. Gli originali del romanzo sono in `sources/`, intatti.
