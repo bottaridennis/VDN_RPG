@@ -1,11 +1,14 @@
 # Licenze dei modelli
 
-`src/assets/arte/personaggi.bin`, `animazioni.bin` e `natura.bin`, con le texture `art/texture/pg_*.webp` e `nt_*.webp`, contengono versioni adattate di questi pacchetti gratuiti di Quaternius (https://quaternius.com):
+`src/assets/arte/personaggi.bin`, `animazioni.bin`, `natura.bin` ed `edifici.bin`, con le texture `art/texture/pg_*.webp`, `nt_*.webp` ed `ed_*.webp`, contengono versioni adattate di questi pacchetti gratuiti di Quaternius (https://quaternius.com):
 
 - Universal Base Characters (Standard)
 - Modular Character Outfits – Fantasy (Standard)
 - Universal Animation Library (Standard)
 - Stylized Nature MegaKit (Standard)
+- Universal Animation Library 2 (Standard)
+- Medieval Village MegaKit (Standard)
+- Fantasy Props MegaKit (Standard)
 
 Ciascun pacchetto riporta:
 

@@ -142,6 +142,7 @@ Pages serve i file così come sono, senza compilarli. `index.html` nella radice 
 | `src/render/stage.ts`, `themes.ts`, `post.ts` | scena, luci e ombre; atmosfera di ogni luogo; post-produzione |
 | `art/` | texture e modelli generati, usati dalla build |
 | `tools/arte/`, `tools/busti.mjs` | sorgenti che li rigenerano; ritratti dai modelli del gioco |
+| `tools/arredi.mjs` | arredi aggiunti alle mappe da `tools/mapmaker.mjs` |
 
 Interfaccia e animazioni in dettaglio: [INTERFACCIA.md](INTERFACCIA.md). Origine e adattamento dei modelli: [MODELLI.md](MODELLI.md).
 

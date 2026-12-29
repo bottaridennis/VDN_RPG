@@ -5,7 +5,7 @@ import { Stance, sole, step as solePos } from './clips';
 import { U, surface } from './surface';
 import { CLIPS, GESTURES, Gait, curve, limb, pose as clipPose, type Bone, type Clip, type Side } from './motion';
 
-export type Anim = 'attacco' | 'lancio' | 'colpito' | 'interagisci' | 'cadi' | 'alzati' | 'para' | 'schiva' | 'sguaina';
+export type Anim = 'attacco' | 'lancio' | 'colpito' | 'interagisci' | 'apri' | 'raccogli' | 'cadi' | 'alzati' | 'para' | 'schiva' | 'sguaina';
 export type Pose = 'libero' | 'guardia' | 'ginocchio' | 'seduto' | 'terra' | 'svanito';
 
 /** Tratti che deformano la testa comune: larghezza, mascella, lunghezza, naso, arcata, zigomi, orecchie, mento. */
@@ -151,8 +151,12 @@ function weave(model: string, k: Look, mods: string[], lod: boolean): THREE.Buff
 const skinMat = () => { const un = { uDis: { value: 0 }, uHit: { value: 0 }, uGlow: { value: new THREE.Color('#9fd0ff') }, uFace: { value: new THREE.Vector2() }, uLid: { value: new THREE.Color('#a08070') } }; return { un, m: surface({ skin: true, extra: un }, { side: THREE.DoubleSide }) }; };
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Colpi per arma: due varianti alternate dove il gesto lo consente. */
-const BLOWS: Record<string, string[]> = { spada: ['colpo', 'traverso'], mazza: ['colpo', 'fendente'], pugnale: ['affondo', 'traverso'], spadone: ['spadone', 'spadone2'], lancia: ['picca'], bastone: ['asta'], bastone_pastore: ['asta'], arco: ['arco'] };
-const SWAY: Record<string, string[]> = { aldren: ['orizzonte', 'spalla', 'bracciale'], myros: ['bracciale', 'spalla', 'orizzonte'], vala: ['occhiali', 'orizzonte', 'annuisce'], jhoren: ['orizzonte', 'annuisce', 'occhiali'], '': ['orizzonte', 'spalla', 'bracciale', 'orizzonte'] }, TALK = ['palmo', 'indica', 'petto', 'spalle', 'due_mani', 'palmo', 'annuisce', 'nega'];
+const BLOWS: Record<string, string[]> = { spada: ['taglio', 'rovescio', 'colpo'], mazza: ['colpo', 'taglio'], pugnale: ['slancio', 'rovescio'], spadone: ['spadone', 'calante', 'spadone2'], lancia: ['picca'], bastone: ['asta'], bastone_pastore: ['asta'], arco: ['arco'], portatore: ['vuoto'] };
+const SWAY: Record<string, string[]> = { aldren: ['orizzonte', 'conserte', 'bracciale'], myros: ['bracciale', 'spalla', 'orizzonte'], vala: ['occhiali', 'orizzonte', 'annuisce'], jhoren: ['orizzonte', 'annuisce', 'occhiali'], folded: ['orizzonte', 'annuisce', 'orizzonte'], '': ['orizzonte', 'spalla', 'bracciale', 'orizzonte'] }, TALK = ['palmo', 'indica', 'petto', 'spalle', 'due_mani', 'palmo', 'annuisce', 'nega'];
+/** Portamento: quanto la figura è svuotata (0–1). Le armature senza nessuno dentro, e in parte chi ha perso il nome. */
+export const HOLLOW: Record<string, number> = { portatore: 1, perduto: 0.42, perduto2: 0.42, smarrita: 0.3 };
+/** Chi, in attesa, sta a braccia conserte. */
+const FOLDED = new Set(['guardia', 'sergente', 'portiere', 'carrettiere', 'barcaiolo', 'messaggero', 'odran']);
 /** Gruppi di ossa che le pose a mano possono prendere in carico. */
 type Group = 'hips' | 'torso' | 'head' | 'armL' | 'armR'; const GROUPS: Group[] = ['hips', 'torso', 'head', 'armL', 'armR'];
 const IDX = new Map<string, number>(), idx = (n: string) => { let i = IDX.get(n); if (i === undefined) { i = tracks.indexOf(n); IDX.set(n, i); } return i; };
@@ -177,10 +181,10 @@ export class Character {
   root = new THREE.Group(); body = new THREE.Group(); b = {} as Record<Bone, THREE.Bone>; hand!: THREE.Group; off!: THREE.Group; weapon?: THREE.Group; un: ReturnType<typeof skinMat>['un']; mat: THREE.Material;
   pose: Pose = 'libero'; speed = 0; t = Math.random() * 10; look: Look; oneShot?: { a: Anim; c: Clip; t: number; d: number; done?: () => void; hit?: () => void; fired?: boolean };
   target = { x: 0, z: 0 }; yaw = 0; tint = 0; talking = false; dissolve = 0; /** punto del mondo che sta guardando */ gaze?: THREE.Vector3; /** fermo immagine all’impatto, in secondi */ hold = 0; gait = new Gait(); opacity = 1; drawn = false; onStep?: (s: Side) => void;
-  private A = new Stance(); private B = new Stance(); private O = new Stance(); private base: Record<string, number> = {}; private down = 0; private kneel = 0; private wp: Record<Group, number> = { hips: 0, torso: 0, head: 0, armL: 0, armR: 0 }; private hold2 = { L: 0, R: 0 }; private rest = { L: sole(), R: sole() }; private cyc = { L: sole(), R: sole() }; private stride = 1; private calm = 1; /** mento alzato: le registrazioni guardano un poco a terra */ private up = 0.2; private strap = 0; private ballY?: number; private lean = 0; sex: Sex; private cur: Partial<Record<Bone, V3>> = {}; private vel: Partial<Record<Bone, V3>> = {}; private off3: V3 = [0, 0, 0]; private prevYaw = 0; private turn = 0; private halo?: THREE.Mesh; private blob: THREE.Mesh; private far!: THREE.SkinnedMesh; private near?: THREE.SkinnedMesh; private kh = 1; private ik = 1; private two = 0; private fall = 0; private gy = 0; private gp = 0; private glance = 0; private glanceT = 0; private blink = rnd(0.5, 4); private mouth = 0; private mouthTo = 0; private mouthT = 0; private ges?: { c: Clip; t: number; w: number }; private gesT = rnd(3, 11); private blow = 0; private trail?: Trail; private cloak = [0, 1, 2].map(() => ({ x: 0, z: 0, vx: 0, vz: 0 }));
+  private A = new Stance(); private B = new Stance(); private O = new Stance(); private base: Record<string, number> = {}; private down = 0; /** come è caduto: accasciandosi o sbalzato da un colpo pesante */ fallen: 'cade' | 'sbalzo' = 'cade'; private folded = false; private hollow = 0; private kneel = 0; private wp: Record<Group, number> = { hips: 0, torso: 0, head: 0, armL: 0, armR: 0 }; private hold2 = { L: 0, R: 0 }; private rest = { L: sole(), R: sole() }; private cyc = { L: sole(), R: sole() }; private stride = 1; private calm = 1; /** mento alzato: le registrazioni guardano un poco a terra */ private up = 0.2; private strap = 0; private ballY?: number; private lean = 0; sex: Sex; private cur: Partial<Record<Bone, V3>> = {}; private vel: Partial<Record<Bone, V3>> = {}; private off3: V3 = [0, 0, 0]; private prevYaw = 0; private turn = 0; private halo?: THREE.Mesh; private blob: THREE.Mesh; private far!: THREE.SkinnedMesh; private near?: THREE.SkinnedMesh; private kh = 1; private ik = 1; private two = 0; private fall = 0; private gy = 0; private gp = 0; private glance = 0; private glanceT = 0; private blink = rnd(0.5, 4); private mouth = 0; private mouthTo = 0; private mouthT = 0; private ges?: { c: Clip; t: number; w: number }; private gesT = rnd(3, 11); private blow = 0; private trail?: Trail; private cloak = [0, 1, 2].map(() => ({ x: 0, z: 0, vx: 0, vz: 0 }));
 
   constructor(public model: string) {
-    const k = this.look = LOOKS[model] ?? LOOKS.guardia, s = skinMat(); this.un = s.un; this.mat = s.m; this.root.add(this.body);
+    const k = this.look = LOOKS[model] ?? LOOKS.guardia, s = skinMat(); this.hollow = HOLLOW[model] ?? 0; this.folded = FOLDED.has(model) && !STAFF.has(k.weapon!); this.un = s.un; this.mat = s.m; this.root.add(this.body);
     const sex = this.sex = isF(model, k) ? 'F' : 'M', def = BONES[sex], list = def.map(([n, , at]) => { const b = new THREE.Bone(); b.name = n; b.rotation.order = 'YXZ'; b.position.set(...at); this.b[n as Bone] = b; return b; }); def.forEach(([, par], i) => { (par ? this.b[par as Bone] : this.body).add(list[i]); });
     this.body.updateWorldMatrix(true, true); this.far = this.shape(new THREE.Skeleton(list, def.map(d => new THREE.Matrix4().set(...(d[3] as [number, number, number, number, number, number, number, number, number, number, number, number]), 0, 0, 0, 1))), true);
     for (const q of ['L', 'R'] as const) { const h = new THREE.Group(); h.position.set(q === 'L' ? -0.016 : -0.016, -0.066, 0.004); this.b[`hand${q}`].add(h); if (q === 'L') this.off = h; else { h.position.x = 0.016; this.hand = h; } }
@@ -205,7 +209,7 @@ export class Character {
     else { this.b.hips.add(w); w.position.set(this.look.armor ? 0.2 : 0.175, 0.02, 0.03); w.rotation.set(Math.PI + 0.5, 0, 0.1); }
   }
   play(a: Anim, d?: number, hit?: () => void): Promise<void> {
-    this.oneShot?.done?.(); if (a === 'colpito') this.un.uHit.value = 1; const W = this.look.weapon ?? '', set = a === 'attacco' ? BLOWS[W] ?? ['affondo'] : a === 'lancio' ? [STAFF.has(W) && W !== 'arco' ? 'lancio_asta' : 'lancio'] : a === 'colpito' ? ['colpito', 'colpito2'] : a === 'sguaina' ? [W === 'spadone' ? 'sguaina_schiena' : 'sguaina'] : [a]; const c = CLIPS[set[this.blow++ % set.length]]; this.trail?.clear();
+    this.oneShot?.done?.(); if (a === 'colpito') this.un.uHit.value = 1; const W = this.look.weapon ?? '', set = a === 'attacco' ? BLOWS[this.model] ?? BLOWS[W] ?? ['affondo'] : a === 'lancio' ? [STAFF.has(W) && W !== 'arco' ? 'lancio_asta' : 'lancio'] : a === 'colpito' ? ['colpito', 'colpito2'] : a === 'para' ? [W && W !== 'spadone' && W !== 'libro' && !STAFF.has(W) ? 'blocca' : 'para'] : a === 'sguaina' ? [W === 'spadone' ? 'sguaina_schiena' : 'sguaina'] : [a]; const c = CLIPS[set[this.blow++ % set.length]]; this.trail?.clear();
     return new Promise(r => { this.oneShot = { a, c, t: 0, d: d ?? c.d, done: r, hit }; });
   }
   /** Estrae l’arma con il gesto; chi ha un’asta in mano è già pronto. */
@@ -221,18 +225,21 @@ export class Character {
     this.detail(); if (this.hold > 0) { this.hold -= dt; return; }
     this.t += dt; const t = this.t, W = this.look.weapon, staff = STAFF.has(W!), book = W === 'libro', G = this.gait, kh = this.kh, o = this.oneShot, straps = this.model === 'jhoren';
     const dy = arc(this.yaw - this.root.rotation.y); this.root.rotation.y += dy * Math.min(1, dt * 10); const yaw = this.root.rotation.y; this.turn += (arc(yaw - this.prevYaw) / Math.max(dt, 0.001) - this.turn) * Math.min(1, dt * 12); this.prevYaw = yaw;
-    const legs = this.pose === 'libero' || this.pose === 'guardia' || this.pose === 'svanito', guard = this.pose === 'guardia', robe = !!this.look.robe; G.advance(dt, this.root.position, kh, robe ? 0.74 : 1);
+    const rising = !!o?.c.floor && o.t / o.d < 0.7, legs = (this.pose === 'libero' || this.pose === 'guardia' || this.pose === 'svanito') && !rising, guard = this.pose === 'guardia', robe = !!this.look.robe; G.advance(dt, this.root.position, kh, robe ? 0.74 : 1);
     // ---- registrazioni: posa da fermo, ciclo di passo, azione ----
-    const st = this.pose === 'terra' ? 'cade' : this.pose === 'ginocchio' ? 'ginocchio' : this.pose === 'seduto' ? (this.talking ? 'seduto_parla' : 'seduto') : guard && !book ? 'guardia' : this.talking ? 'parla' : 'attesa', B = this.base, first = !Object.keys(B).length;
-    this.down = this.pose === 'terra' ? Math.min(1, this.down + dt / 1.7) : 0; this.kneel = this.pose === 'ginocchio' ? Math.min(1, this.kneel + dt / 0.9) : 0; if (first && this.pose === 'terra') this.down = 1; B[st] ??= 0; const A = this.A.clear(); let tot = 0;
-    for (const n in B) { B[n] = first ? 1 : clamp(B[n] + (n === st ? dt : -dt) / (st === 'cade' ? 0.12 : st === 'parla' || n === 'parla' ? 0.5 : 0.3), 0, 1); tot += B[n]; if (!B[n] && n !== st) delete B[n]; }
-    for (const n in B) { const m = motions.get(n)!, w = smooth(0, 1, B[n] / Math.max(1, tot)); A.add(n, n === 'cade' ? this.down : n === 'ginocchio' ? KNEEL[0] + (KNEEL[1] - KNEEL[0]) * (this.kneel < 1 ? 0 : 0.5 + 0.5 * Math.sin(t * 0.8)) : (t / m.d) % 1, w); } A.done();
-    let act = 0; if (o?.c.m) { const k = Math.min(1, o.t / o.d); act = smooth(0, 0.1, k) * smooth(1, 0.82, k); const L = o.c.m.map(q => motions.get(q[0])!.d * (q[2] - q[1])), sum = L.reduce((a, q) => a + q, 0); let u = k * sum, i = 0; while (i < L.length - 1 && u > L[i]) u -= L[i++]; const [n, a, z] = o.c.m[i]; this.O.clear().add(n, a + (z - a) * Math.min(1, u / L[i]), 1).done(); A.toward(this.O, act); }
-    const w = G.w, run = G.run; for (const s of ['L', 'R'] as const) solePos(A, this.sex, s, this.rest[s]);
+    const st = this.pose === 'terra' ? this.fallen : this.pose === 'ginocchio' ? 'ginocchio' : this.pose === 'seduto' ? (this.talking ? 'seduto_parla' : 'seduto') : guard && !book ? 'guardia' : this.talking ? 'parla' : this.folded && !o && G.w < 0.3 && this.pose === 'libero' ? 'braccia' : 'attesa', down = st === 'cade' || st === 'sbalzo', B = this.base, first = !Object.keys(B).length;
+    this.down = this.pose === 'terra' ? Math.min(1, this.down + dt / (this.fallen === 'cade' ? 1.7 : 0.95)) : 0; this.kneel = this.pose === 'ginocchio' ? Math.min(1, this.kneel + dt / 0.9) : 0; if (first && this.pose === 'terra') this.down = 1; B[st] ??= 0; const A = this.A.clear(); let tot = 0;
+    for (const n in B) { B[n] = first ? 1 : clamp(B[n] + (n === st ? dt : -dt) / (down ? 0.12 : st === 'parla' || n === 'parla' ? 0.5 : 0.3), 0, 1); tot += B[n]; if (!B[n] && n !== st) delete B[n]; }
+    for (const n in B) { const m = motions.get(n)!, w = smooth(0, 1, B[n] / Math.max(1, tot)); A.add(n, n === 'cade' || n === 'sbalzo' ? this.down : n === 'ginocchio' ? KNEEL[0] + (KNEEL[1] - KNEEL[0]) * (this.kneel < 1 ? 0 : 0.5 + 0.5 * Math.sin(t * 0.8)) : (t / m.d) % 1, w); } A.done();
+    if (this.hollow && !this.talking && (this.pose === 'libero' || guard)) A.toward(this.O.clear().add('vuoto', (t / motions.get('vuoto')!.d) % 1, 1).done(), this.hollow * (guard && this.hollow < 1 ? 0.4 : 1));
+    const seq = (c: Clip, k: number) => { const L = c.m!.map(q => motions.get(q[0])!.d * (q[2] - q[1])); let u = k * L.reduce((a, q) => a + q, 0), i = 0; while (i < L.length - 1 && u > L[i]) u -= L[i++]; const [n, a, z] = c.m![i]; return this.O.clear().add(n, a + (z - a) * Math.min(1, u / L[i]), 1).done(); };
+    let act = 0; const gm = this.ges; if (gm?.c.m) A.toward(seq(gm.c, Math.min(1, gm.t / gm.c.d)), gm.w * smooth(0, 0.45, gm.t) * smooth(gm.c.d, gm.c.d - 0.5, gm.t));
+    if (o?.c.m) { const k = Math.min(1, o.t / o.d); act = smooth(0, 0.1, k) * smooth(1, 0.82, k); if (o.c.floor && k < 0.12) A.clear().add(this.fallen, 1, 1).done(); A.toward(seq(o.c, k), act); }
+    const w = G.w, run = G.run * (1 - 0.75 * this.hollow); for (const s of ['L', 'R'] as const) solePos(A, this.sex, s, this.rest[s]);
     // a riposo i piedi stanno più raccolti che nella registrazione, pensata per un combattente
     const calm = this.calm += ((this.pose === 'libero' ? 1 - act : 0) - this.calm) * Math.min(1, dt * 6); for (const s of ['L', 'R'] as const) { const r = this.rest[s]; r.z = 0.02 + (r.z - 0.02) * (1 - 0.5 * calm); r.x *= 1 - 0.32 * calm; r.yaw *= 1 - 0.4 * calm; } A.hip[1] *= 1 - 0.6 * calm - (guard ? 0.32 * (1 - act) * (1 - calm) : 0);
     const walk = robe && !guard ? 'passo2' : 'passo', mw = motions.get(walk)!, mr = motions.get('corsa')!, win = { L: [0, 0] as [number, number], R: [0, 0] as [number, number] }; if (w > 0.001) {
-      const C = this.B.clear().add(walk, G.phase, 1 - run).add('corsa', G.phase, run).done(); for (const s of ['L', 'R'] as const) { solePos(C, this.sex, s, this.cyc[s]); win[s][0] = mw[s]![0] + (mr[s]![0] - mw[s]![0]) * run; win[s][1] = mw[s]![1] + (mr[s]![1] - mw[s]![1]) * run; }
+      const C = this.B.clear().add(walk, G.phase, (1 - run) * (1 - this.hollow)).add('vuoto_passo', G.phase, (1 - run) * this.hollow).add('corsa', G.phase, run).done(); for (const s of ['L', 'R'] as const) { solePos(C, this.sex, s, this.cyc[s]); win[s][0] = mw[s]![0] + (mr[s]![0] - mw[s]![0]) * run; win[s][1] = mw[s]![1] + (mr[s]![1] - mw[s]![1]) * run; }
       this.stride = G.len / kh / (mw.v! * mw.d + (mr.v! * mr.d - mw.v! * mw.d) * run); C.hip[1] *= 1 - run * 0.55 * (1 - Math.min(1, this.stride)); A.toward(C, w * (1 - act * 0.6));
     }
     // ---- pose a mano: armi in pugno, gesti, colpi che il pacchetto non ha ----
@@ -245,8 +252,8 @@ export class Character {
     if (book) { set('armL', -0.5, 0, 0.1); set('foreL', -1.2, -0.2); set('armR', -0.5, 0, -0.1); set('foreR', -1.25 + Math.sin(t * 6) * 0.04 * (Math.sin(t * 0.7) > 0 ? 1 : 0), 0.5); set('head', 0.25); if (this.pose !== 'terra') { want('armL', 1); want('armR', o?.c.m ? 0 : 1); want('head', this.talking || o ? 0.2 : 0.7); } }
     if (guard && W === 'spadone') { const bo = Math.sin(t * 2.6); set('armR', -0.72, 0, 0.16); set('foreR', -1.0 + bo * 0.02); set('handR', -0.1); set('armL', -0.9); set('foreL', -1.0); if (this.drawn) want('armR', 1); }
     // gesti
-    this.gesT -= dt; if (this.gesT < 0) { const idle = !o && this.pose === 'libero' && w < 0.05; if (idle && this.talking) { this.gesture(TALK[Math.floor(Math.random() * TALK.length)]); this.gesT = this.ges!.c.d + rnd(1.2, 3.4); } else { if (idle && !this.ges) { const l = SWAY[this.model] ?? SWAY['']; this.gesture(this.gaze ? 'annuisce' : l[Math.floor(Math.random() * l.length)]); } this.gesT = rnd(6, 15); } }
-    const g = this.ges; if (g) { g.t += dt; if (o || w > 0.1 || this.pose !== 'libero') g.w -= dt * 6; if (g.t >= g.c.d || g.w <= 0) this.ges = undefined; else { const free = book ? ARMS : staff ? RIGHT : null, e = g.w * smooth(0, 0.28, g.t) * smooth(g.c.d, g.c.d - 0.35, g.t); clipPose(g.c, g.t / g.c.d, P, body, step, g.w, free); for (const n of GROUPS) if (!free?.has(n as Bone) && g.c.keys.some(q => q.p?.[n as Bone])) want(n, e); } }
+    this.gesT -= dt; if (this.gesT < 0) { const idle = !o && this.pose === 'libero' && w < 0.05; if (idle && this.talking) { this.gesture(TALK[Math.floor(Math.random() * TALK.length)]); this.gesT = this.ges!.c.d + rnd(1.2, 3.4); } else { if (idle && !this.ges) { const l = SWAY[this.folded ? 'folded' : this.model] ?? SWAY['']; this.gesture(this.gaze ? 'annuisce' : l[Math.floor(Math.random() * l.length)]); } this.gesT = rnd(6, 15); } }
+    const g = this.ges; if (g) { g.t += dt; if (o || w > 0.1 || this.pose !== 'libero') g.w -= dt * 6; if (g.t >= g.c.d || g.w <= 0) this.ges = undefined; else { const free = book ? ARMS : staff ? RIGHT : null, e = g.w * smooth(0, 0.28, g.t) * smooth(g.c.d, g.c.d - 0.35, g.t); clipPose(g.c, g.t / g.c.d, P, body, step, g.w, free); for (const n of GROUPS) if (!free?.has(n as Bone) && !g.c.m && g.c.keys.some(q => q.p?.[n as Bone])) want(n, e); } }
     // azione
     let tilt = 0, wantTwo = guard && this.drawn && W === 'spadone' && (!o || o.a === 'attacco') ? 1 : 0, fresh = false;
     if (o) {
@@ -269,8 +276,8 @@ export class Character {
     // corsa e curve: il corpo si piega nella direzione
     this.lean += (clamp(G.acc * 0.012, -0.08, 0.1) * w - (st === 'guardia' ? 0.21 * (1 - act) * (1 - w * 0.5) : 0) - run * w * (robe ? 0.22 : 0.05) - this.lean) * Math.min(1, dt * 8); this.b.spine1.quaternion.premultiply(QA.setFromAxisAngle(AX, this.lean));
     // ---- corpo: quota, affondo, ----
-    const e = Math.min(1, dt * (o ? 30 : 10)); for (let i = 0; i < 3; i++) this.off3[i] += (body[i] - this.off3[i]) * e; const wasIk = this.ik; this.ik = clamp(this.ik + (legs ? dt / 0.35 : -dt / (st === 'cade' ? 0.12 : 0.3)), 0, 1); if (first) this.ik = legs ? 1 : 0; if (wasIk < 0.05 && legs) G.ready = false;
-    const hip = BONES[this.sex][0][2], sc = this.body.scale; this.b.hips.position.set(hip[0] + A.hip[0], hip[1] + A.hip[1], hip[2] + A.hip[2] * (1 - w)); this.fall = st === 'cade' ? smooth(0.25, 0.85, this.down) : this.fall * (1 - Math.min(1, dt * 7));
+    const e = Math.min(1, dt * (o ? 30 : 10)); for (let i = 0; i < 3; i++) this.off3[i] += (body[i] - this.off3[i]) * e; const wasIk = this.ik; this.ik = clamp(this.ik + (legs ? dt / 0.35 : -dt / (down ? 0.12 : 0.3)), 0, 1); if (first) this.ik = legs ? 1 : 0; if (wasIk < 0.05 && legs) G.ready = false;
+    const hip = BONES[this.sex][0][2], sc = this.body.scale; this.b.hips.position.set(hip[0] + A.hip[0], hip[1] + A.hip[1], hip[2] + A.hip[2] * (1 - w)); this.fall = down ? smooth(0.25, 0.85, this.down) : this.fall * (1 - Math.min(1, dt * 7));
     this.body.position.set(this.off3[0], this.off3[1] + G.drop * (legs ? 1 : 0), this.off3[2]); this.body.rotation.set(0, 0, clamp(-this.turn * G.speed * 0.011, -0.16, 0.16) * w);
     // piedi
     for (const s of ['L', 'R'] as const) { this.rest[s].z += step[s][0]; this.rest[s].x += (s === 'L' ? 1 : -1) * step[s][1]; this.rest[s].x *= sc.x / sc.y; this.cyc[s].x *= sc.x / sc.y; } G.place(dt, this.root.position, yaw, this.rest, this.cyc, win, this.stride, kh, !!o); if (G.landed && w > 0.4) this.onStep?.(G.landed);
@@ -303,7 +310,7 @@ export class Character {
   /** Seconda mano sull’impugnatura. */
   private grip(at: number) { this.root.updateWorldMatrix(true, true); this.weapon!.localToWorld(V1.set(0, at, 0)); this.reach('L', this.two, 0.055); this.b.handL.quaternion.slerp(QA.setFromAxisAngle(AX, 0.3), this.two); }
   /** Quanto il petto è piegato in avanti rispetto alla verticale. */
-  private pitch() { QA.copy(this.b.hips.quaternion).multiply(this.b.spine1.quaternion).multiply(this.b.spine2.quaternion).multiply(this.b.torso.quaternion); V1.set(0, 0, 1).applyQuaternion(QA); return Math.atan2(-V1.y, V1.z); }
+  private pitch() { QA.copy(this.b.hips.quaternion).multiply(this.b.spine1.quaternion).multiply(this.b.spine2.quaternion).multiply(this.b.torso.quaternion); V1.set(0, 0, 1).applyQuaternion(QA); return Math.atan2(-V1.y, Math.hypot(V1.x, V1.z)); }
   /** Mantello: tre lembi a pendolo, spinti da velocità, curve, vento e urti. */
   private drape(dt: number, yaw: number) {
     const v = this.gait.v, s = Math.sin(yaw), c = Math.cos(yaw), fw = v.x * s + v.z * c, sd = v.x * c - v.z * s, g = U.wind.value, t = this.t, lie = this.fall, tx = this.pitch(), hx = 0, kn = this.pose === 'ginocchio' || this.pose === 'seduto' ? 0.3 : 0, n = Math.max(1, Math.ceil(dt / 0.02)), h = Math.min(dt / n, 0.03);
@@ -319,6 +326,7 @@ const BLOB = new THREE.PlaneGeometry(1, 1), blobMat = new THREE.ShaderMaterial({
 const CREATURE = new Map<string, THREE.BufferGeometry>();
 const rigid = (name: string, tint: string, mat: THREE.Material) => { const key = name + tint; let g = CREATURE.get(key); if (!g) { const k = new Kit().model(name, {}, tint); g = k.parts.matte[0]; CREATURE.set(key, g); } const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m; };
 export class Creature {
+  /** come nei personaggi: lo legge chi mostra lo scontro */ fallen: 'cade' | 'sbalzo' = 'cade';
   root = new THREE.Group(); segs: THREE.Group[] = []; t = Math.random() * 9; yaw = 0; speed = 0; pose: Pose = 'libero'; oneShot?: Character['oneShot']; rise = 0; private halo?: THREE.Mesh; talking = false; private s = skinMat(); private fx?: THREE.Mesh;
   constructor(public model: string) {
     void net; if (model === 'lama') { const g = new THREE.Mesh(weave('myros', LOOKS.myros, ['spadone'], false), this.s.m), s = new THREE.Group(); g.rotation.x = Math.PI; g.position.y = 0.6; g.castShadow = true; s.add(g); this.s.un.uGlow.value.set('#6fa6ff'); this.s.un.uHit.value = 0.35; s.position.y = 0.95; this.root.add(s); this.segs.push(s); return; }

@@ -9,7 +9,7 @@ type PoseMap = Partial<Record<Bone, V3>>;
 /** Andatura del tratto che porta alla chiave: morbida, che accelera (colpo), che frena (recupero). */
 type Ease = 's' | 'a' | 'd';
 interface Key { t: number; e?: Ease; p?: PoseMap; /** spostamento del corpo: destra, su, avanti */ b?: V3; /** passo del piede: [avanti, lato] */ L?: [number, number]; R?: [number, number] }
-export interface Clip { d: number; /** istante del contatto, 0–1 */ hit: number; keys: Key[]; /** finestra della scia dell’arma */ trail?: [number, number]; /** seconda mano sull’impugnatura */ two?: boolean; /** asta: inclinazione in avanti alle chiavi */ tilt?: [number, number][]; /** animazioni registrate in sequenza: [nome, da, a] */ m?: [string, number, number][] }
+export interface Clip { d: number; /** istante del contatto, 0–1 */ hit: number; keys: Key[]; /** finestra della scia dell’arma */ trail?: [number, number]; /** seconda mano sull’impugnatura */ two?: boolean; /** asta: inclinazione in avanti alle chiavi */ tilt?: [number, number][]; /** animazioni registrate in sequenza: [nome, da, a] */ m?: [string, number, number][]; /** si alza da terra: finché non è in piedi le gambe seguono la registrazione */ floor?: boolean }
 
 const v = (x: number, y = 0, z = 0): V3 => [x, y, z];
 export const CLIPS: Record<string, Clip> = {
@@ -20,12 +20,13 @@ export const CLIPS: Record<string, Clip> = {
     { t: 0.48, e: 'a', p: { hips: v(0.08, 0.42), torso: v(0.42, 0.55, -0.14), head: v(-0.22, -0.5), armR: v(-0.95, -0.35, 0.1), foreR: v(-0.12), handR: v(0.45), armL: v(0.45, 0, 0.5), foreL: v(-0.7) }, b: v(0, -0.07, 0.3), L: [0.42, 0.02] },
     { t: 0.6, e: 'd', p: { hips: v(0.08, 0.5), torso: v(0.46, 0.72, -0.16), head: v(-0.2, -0.6), armR: v(-0.35, -0.5, 0.25), foreR: v(-0.2), handR: v(0.5), armL: v(0.55, 0, 0.5) }, b: v(0, -0.08, 0.31), L: [0.42, 0.02] },
     { t: 0.78, b: v(0, -0.03, 0.16), L: [0.2, 0] } ] },
-  traverso: { d: 0.84, hit: 0.46, trail: [0.34, 0.62], keys: [
-    { t: 0.3, p: { hips: v(0, -0.5), torso: v(0.04, -0.85), head: v(0, 0.95), armR: v(-1.35, 0, -1.0), foreR: v(-0.9), handR: v(0.7), armL: v(-1.2, 0, -0.2), foreL: v(-1.0) }, b: v(-0.04, -0.03, -0.05) },
-    { t: 0.36, p: { torso: v(0.04, -0.95), armR: v(-1.35, 0, -1.1), foreR: v(-1.05), handR: v(0.7) }, b: v(-0.05, -0.04, -0.06), L: [0.3, 0.05] },
-    { t: 0.48, e: 'a', p: { hips: v(0.05, 0.35), torso: v(0.16, 0.5, -0.05), head: v(-0.05, -0.45), armR: v(-1.4, 0, 0.15), foreR: v(-0.12), handR: v(1.25), armL: v(0.3, 0, 0.7), foreL: v(-0.6) }, b: v(0.03, -0.07, 0.24), L: [0.36, 0.05] },
-    { t: 0.6, e: 'd', p: { hips: v(0.05, 0.5), torso: v(0.16, 0.85, -0.05), head: v(-0.05, -0.75), armR: v(-1.15, 0, 0.65), foreR: v(-0.35), handR: v(1.1), armL: v(0.5, 0, 0.7) }, b: v(0.04, -0.07, 0.25), L: [0.36, 0.05] },
-    { t: 0.8, b: v(0, -0.03, 0.12), L: [0.16, 0] } ] },
+  // dal secondo pacchetto: colpo e ritorno in guardia sono registrazioni separate
+  taglio: { d: 1.0, hit: 0.3, trail: [0.18, 0.44], m: [['taglio_a', 0, 1], ['taglio_a2', 0, 1]], keys: [{ t: 0.3, b: v(0, 0, 0.32) }, { t: 0.55, b: v(0, 0, 0.3) }] },
+  rovescio: { d: 1.05, hit: 0.32, trail: [0.16, 0.46], m: [['taglio_b', 0, 1], ['taglio_b2', 0, 1]], keys: [{ t: 0.3, b: v(0, 0, 0.3) }, { t: 0.55, b: v(0, 0, 0.28) }] },
+  slancio: { d: 1.0, hit: 0.3, trail: [0.16, 0.42], m: [['slancio', 0.04, 1]], keys: [{ t: 0.3, b: v(0, 0, 0.42) }, { t: 0.6, b: v(0, 0, 0.36) }] },
+  calante: { d: 1.25, hit: 0.44, trail: [0.26, 0.56], m: [['taglio_c', 0.06, 0.95]], keys: [{ t: 0.42, b: v(0, 0, 0.32) }, { t: 0.65, b: v(0, 0, 0.3) }] },
+  vuoto: { d: 1.35, hit: 0.42, trail: [0.26, 0.56], m: [['vuoto_colpo', 0, 1]], keys: [{ t: 0.4, b: v(0, 0, 0.3) }, { t: 0.65, b: v(0, 0, 0.26) }] },
+  blocca: { d: 0.8, hit: 0.3, m: [['blocca', 0, 1]], keys: [{ t: 0.3, b: v(0, 0, -0.1) }, { t: 0.7, b: v(0, 0, -0.05) }] },
   // spadone a due mani: giro dall’alto con tutto il corpo
   spadone: { d: 1.0, hit: 0.5, trail: [0.38, 0.66], two: true, keys: [
     { t: 0.3, p: { hips: v(-0.06, -0.35), torso: v(-0.2, -0.45, 0.06), head: v(0.1, 0.45), armR: v(-2.55, 0, 0.12), foreR: v(-1.1), handR: v(-0.55) }, b: v(0, 0.02, -0.1), R: [-0.12, 0.04] },
@@ -80,9 +81,10 @@ export const CLIPS: Record<string, Clip> = {
   colpito: { d: 0.62, hit: 0.2, m: [['petto', 0, 1]], keys: [{ t: 0.3, b: v(0, -0.02, -0.12), R: [-0.2, 0.02] }, { t: 0.7, b: v(0, -0.02, -0.06), R: [-0.06, 0] }] },
   colpito2: { d: 0.66, hit: 0.2, m: [['testa', 0, 1]], keys: [{ t: 0.3, b: v(0, -0.02, -0.14), R: [-0.2, 0.02] }, { t: 0.7, b: v(0, -0.02, -0.06), R: [-0.06, 0] }] },
   colpo: { d: 1.05, hit: 0.42, trail: [0.3, 0.56], m: [['colpo', 0, 1]], keys: [{ t: 0.44, b: v(0, 0, 0.3) }, { t: 0.62, b: v(0, 0, 0.3) }] },
-  raccogli: { d: 0.9, hit: 0.5, m: [['prende', 0, 1]], keys: [] },
+  raccogli: { d: 1.7, hit: 0.5, m: [['raccolto', 0, 1]], keys: [] },
+  apri: { d: 1.35, hit: 0.45, m: [['apre', 0, 1]], keys: [] },
   interagisci: { d: 1.25, hit: 0.45, m: [['usa', 0, 1]], keys: [] },
-  alzati: { d: 0.95, hit: 0.5, keys: [{ t: 0.01, p: { torso: v(0.5), head: v(0.3), armL: v(-0.8, 0, 0.2), foreL: v(-0.4), armR: v(-0.7, 0, -0.2), foreR: v(-0.4) }, b: v(0, -0.32, 0) }, { t: 0.45, p: { torso: v(0.42), head: v(0.05), armL: v(-0.7, 0, 0.15), foreL: v(-0.7), armR: v(-0.5, 0, -0.2), foreR: v(-0.5) }, b: v(0, -0.2, 0.02) }] },
+  alzati: { d: 1.5, hit: 0.5, floor: true, m: [['rialza', 0, 1]], keys: [] },
   cadi: { d: 1.05, hit: 0.5, keys: [] },
   sguaina: { d: 0.8, hit: 0.42, keys: [
     { t: 0.36, p: { hips: v(0, -0.15), torso: v(0.08, 0.3), head: v(0.12, -0.25), armR: v(-0.35, 0, -0.15), foreR: v(-1.25), armL: v(0.05, 0, 0.12), foreL: v(-0.5) } },
@@ -102,6 +104,7 @@ export const GESTURES: Record<string, Clip> = {
   due_mani: { d: 1.7, hit: 0.5, keys: [{ t: 0.22, p: { armL: v(-0.55, 0, 0.05), foreL: v(-1.25), armR: v(-0.55, 0, -0.05), foreR: v(-1.25) } }, { t: 0.45, p: { armL: v(-0.7, 0, 0.35), foreL: v(-0.95), handL: v(0, -0.7), armR: v(-0.7, 0, -0.35), foreR: v(-0.95), handR: v(0, 0.7), torso: v(0.08), head: v(0.05) } }, { t: 0.7, p: { armL: v(-0.6, 0, 0.12), foreL: v(-1.2), armR: v(-0.6, 0, -0.12), foreR: v(-1.2) } }] },
   annuisce: { d: 0.9, hit: 0.5, keys: [{ t: 0.25, p: { head: v(0.22) } }, { t: 0.45, p: { head: v(-0.03) } }, { t: 0.65, p: { head: v(0.16) } }] },
   nega: { d: 1.0, hit: 0.5, keys: [{ t: 0.22, p: { head: v(0.05, 0.26) } }, { t: 0.45, p: { head: v(0.05, -0.26) } }, { t: 0.68, p: { head: v(0.04, 0.16) } }] },
+  conserte: { d: 5.4, hit: 0.5, m: [['braccia', 0, 1], ['braccia', 0, 1]], keys: [] },
   // riposo
   spalla: { d: 1.7, hit: 0.5, keys: [{ t: 0.3, p: { armR: v(-0.15, 0, -0.25), torso: v(-0.04, -0.12, 0.05), head: v(0, 0.1, 0.12) }, b: v(0, 0.008, 0) }, { t: 0.6, p: { armR: v(0.2, 0, -0.2), torso: v(-0.08, 0.1, -0.04), head: v(-0.05, -0.05, -0.08) } }] },
   bracciale: { d: 2.4, hit: 0.5, keys: [{ t: 0.22, p: { armL: v(-0.55, 0, -0.05), foreL: v(-1.3, 0, -0.5), armR: v(-0.6, 0, 0.1), foreR: v(-1.45, 0, 0.6), head: v(0.32, 0.12), torso: v(0.05) } }, { t: 0.5, p: { armL: v(-0.55, 0, -0.05), foreL: v(-1.35, 0.3, -0.5), armR: v(-0.6, 0, 0.12), foreR: v(-1.35, 0, 0.6), head: v(0.34, 0.1) } }, { t: 0.76, p: { armL: v(-0.55, 0, -0.05), foreL: v(-1.3, 0, -0.5), armR: v(-0.6, 0, 0.1), foreR: v(-1.45, 0, 0.6), head: v(0.3, 0.12) } }] },

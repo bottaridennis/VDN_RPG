@@ -1,5 +1,5 @@
 """Alberi, cespugli, erbe, fiori, funghi e rocce dal «Stylized Nature MegaKit» di Quaternius (CC0), riportati alla scala, al peso e ai colori del gioco.
-Uso: python3 -I tools/arte/natura.py <cartella con glTF/ e Textures/>   →  src/assets/arte/natura.bin, art/texture/nt_colore.webp, art/texture/nt_rilievo.webp"""
+Uso: python3 -I tools/arte/natura.py <cartella con glTF/ e Textures/> <cartella glTF del Medieval Village MegaKit>   →  src/assets/arte/natura.bin, art/texture/nt_colore.webp, art/texture/nt_rilievo.webp"""
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np; from PIL import Image; from scipy import ndimage as nd; from scipy.spatial import cKDTree
@@ -28,7 +28,7 @@ def aghi(a):
     c = .34 + .16 * (q * .5 + .5) + .12 * np.exp(-(t / 5) ** 2) + .1 * np.clip(d / 60, 0, 1); return c, np.where((d < 26) & (q < -.25), 0, a)
 def neutro(c, a, sigma=70, k=.75):
     l = c @ A([.2126, .7152, .0722]); m = nd.gaussian_filter(l * a, sigma) / np.maximum(nd.gaussian_filter(a, sigma), 1e-3); return np.clip(.5 * (l / np.maximum(m, 1e-3)) ** k, 0, 1)
-def texture(src):
+def texture(src, vill):
     C, R = [], []; flat = lambda: np.full((L, L, 2), .5)
     for n, g in (('Bark_NormalTree', 1.), ('Bark_DeadTree', 1.)):
         c = neutro(lin(immagine(src, n, 'RGB')), np.ones((L, L)), 90, .8); C.append(np.repeat(c[..., None], 3, 2)); R.append(np.dstack([immagine(src, n + '_Normal', 'RGB')[..., :2], np.ones((L, L))]))
@@ -37,6 +37,7 @@ def texture(src):
     q = immagine(src, 'Leaves'); a = q[..., 3]; C.append(np.repeat(allarga(neutro(lin(q[..., :3]), a, 26, .8), a)[..., None], 3, 2)); R.append(np.dstack([flat(), a]))
     q = immagine(src, 'Flowers'); a = q[..., 3]; c = lin(q[..., :3]); c = c * .7 + (c @ A([.2126, .7152, .0722]))[..., None] * .3; C.append(allarga(c * .5, a)); R.append(np.dstack([flat(), a]))
     c = lin(immagine(src, 'Mushrooms', 'RGB')); c = c * .6 + (c @ A([.2126, .7152, .0722]))[..., None] * .4; C.append(c * .5); R.append(np.dstack([flat(), np.ones((L, L))]))
+    a = np.asarray(Image.open(vill / 'T_VineLeaf_png.png').convert('RGBA').resize((L, L), Image.LANCZOS)).astype(float)[..., 3] / 255; C.append(np.repeat(allarga(foglioline(a, 11), a)[..., None], 3, 2)); R.append(np.dstack([flat(), a]))
     for n, S, q in (('nt_colore', C, 82), ('nt_rilievo', R, 82)): f = ROOT / f'art/texture/{n}.webp'; Image.fromarray(np.round(np.clip(np.concatenate(S), 0, 1) * 255).astype('u1')).save(f, quality=q, method=6); print(n, f.stat().st_size // 1024, 'KB')
 
 # --- reti ---
@@ -105,8 +106,8 @@ def tappeto(seme, tinte):
 def mensole(src, tr, y, k):
     """Funghi a mensola fissati al tronco, all'altezza y."""
     f = riduci(prendi(src, 'Mushroom_Laetiporus', 'Mushrooms', k), 420); V = tr['V']; b = V[(np.abs(V[:, 1] - y) < .12) & (np.hypot(V[:, 0], V[:, 2]) < .5)]; p = b[np.argmax(b[:, 2])]; return rete(f['V'] + A([p[0], y, p[2] - .03]), f['N'], f['U'], f['T'], FUNGHI, hexl('#e8dcc4') * .8, 0.)
-def main(src):
-    import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); texture(src); ROSSI, VERDI, VECCHI = ['#40161a', '#5f231d', '#813c28', '#6b2c20'], ['#38462a', '#4b5c33', '#61703c', '#54643a'], ['#5a5230', '#7a6a3a', '#8f7a42', '#6a6638']; ABETI = ['#22352a', '#2c4434', '#385342']; o = {}
+def main(src, vill):
+    import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); texture(src, vill); ROSSI, VERDI, VECCHI = ['#40161a', '#5f231d', '#813c28', '#6b2c20'], ['#38462a', '#4b5c33', '#61703c', '#54643a'], ['#5a5230', '#7a6a3a', '#8f7a42', '#6a6638']; ABETI = ['#22352a', '#2c4434', '#385342']; o = {}
     al = lambda *a, **k: albero(src, *a, **k)
     o['albero_rosso'] = al('TwistedTree_3', .225, 900, .5, 1.36, '#6b625a', ROSSI, 60, strato=CONT, foglia=TONDA); o['albero_rosso1'] = al('TwistedTree_5', .225, 900, .46, 1.36, '#665d56', ROSSI, 61, strato=CONT, foglia=TONDA); o['albero_rosso2'] = al('TwistedTree_1', .2, 900, .54, 1.36, '#6b625a', ROSSI, 62, strato=CONT, foglia=TONDA)
     o['albero'] = al('CommonTree_1', .47, 760, .62, 1.25, '#64503f', VERDI, 63); o['albero1'] = al('CommonTree_2', .45, 760, .8, 1.22, '#5e4c3e', VERDI, 64); o['albero2'] = al('CommonTree_5', .5, 640, .8, 1.22, '#66523f', VECCHI, 65)
@@ -122,4 +123,4 @@ def main(src):
     o['sassi'] = ciottoli(src); o['foglie'] = tappeto(5, ROSSI); o['foglie1'] = tappeto(6, VECCHI)
     for k, m in o.items(): print(f'{k:14s} {len(m["T"]):5d} tri  {np.ptp(m["V"], 0).round(2)}')
     pack('natura', o)
-if __name__ == '__main__': main(Path(sys.argv[1]))
+if __name__ == '__main__': main(Path(sys.argv[1]), Path(sys.argv[2]))

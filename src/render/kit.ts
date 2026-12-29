@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { LAYER, scenery } from './arte';
+import { LAYER, flamesOf, scenery } from './arte';
 import { MAT, U, leafDepth, leafDist } from './surface';
 export { MAT, U };
 
@@ -61,7 +61,7 @@ export class Kit {
     const g = net(name).clone(); if (tint) { col.set(tint); const C = g.attributes.color.array as Uint8Array, k = [Math.sqrt(col.r), Math.sqrt(col.g), Math.sqrt(col.b)]; for (let i = 0; i < C.length; i += 4) for (let a = 0; a < 3; a++) C[i + a] *= k[a]; }
     const at = t.at ?? [0, 0, 0], s = t.s ?? 1, sv = Array.isArray(s) ? s : [s, s, s], P = g.attributes.aP.array as Float32Array, Q = scenery.get(name)!.q; for (let i = 0; i < P.length; i++) if (Q[(i / 3) | 0] < LAYER.natura) P[i] = P[i] * sv[i % 3] + at[i % 3] * 1.37;
     if (sv[0] * sv[1] * sv[2] < 0) { const I = g.index!.array as Uint16Array; for (let i = 0; i < I.length; i += 3) { const q = I[i]; I[i] = I[i + 1]; I[i + 1] = q; } }
-    g.applyMatrix4(M4(t)); this.parts[scenery.get(name)!.sway ? 'leaf' : 'matte'].push(g); return this;
+    const m = M4(t); g.applyMatrix4(m); this.parts[scenery.get(name)!.sway ? 'leaf' : 'matte'].push(g); for (const f of flamesOf[name] ?? []) this.flame(new THREE.Vector3(...f).applyMatrix4(m).toArray() as V3, .42); return this;
   }
   flame(p: V3, s = 1, c = '#ffffff') { this.fires.push({ p, s, c }); return this; }
   /** Copia i pezzi di un altro insieme, trasformati. */

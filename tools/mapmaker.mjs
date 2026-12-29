@@ -1,5 +1,5 @@
 // Genera data/maps/*.json. Le mappe restano dati: si possono ritoccare a mano dopo la generazione.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs'; import { arreda } from './arredi.mjs';
 export const hash = (x, z, s) => { let h = (x * 374761393 + z * 668265263 + s * 982451653) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 export const noise = (x, z, s) => { const x0 = Math.floor(x), z0 = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - x0), v = f(z - z0); const a = hash(x0, z0, s), b = hash(x0 + 1, z0, s), c = hash(x0, z0 + 1, s), d = hash(x0 + 1, z0 + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
 export class G {
@@ -13,7 +13,7 @@ export class G {
   out() { return { grid: this.g.map(r => r.join('')), elev: this.e.map(r => r.map(v => v.toString(36)).join('')) }; }
 }
 const free = (g, x, z) => !'#~kwb '.includes(g.g[Math.round(z)]?.[Math.round(x)] ?? '#');
-export const save = (m) => writeFileSync(new URL(`../data/maps/${m.id}.json`, import.meta.url), JSON.stringify(m, null, 1).replace(/\{\s+("(?:m|id|x)"[^{}\[\]]*?)\s+\}/g, (_, b) => `{ ${b.replace(/\s*\n\s*/g, ' ')} }`));
+export const save = (m) => writeFileSync(new URL(`../data/maps/${m.id}.json`, import.meta.url), JSON.stringify(arreda(m), null, 1).replace(/\{\s+("(?:m|id|x)"[^{}\[\]]*?)\s+\}/g, (_, b) => `{ ${b.replace(/\s*\n\s*/g, ' ')} }`));
 export const N = (id, model, x, z, node, o = {}) => ({ id, kind: 'npc', model, x, z, node, ...o });
 export const O = (id, x, z, label, node, o = {}) => ({ id, kind: 'oggetto', x, z, label, node, ...o });
 export const X = (id, x, z, label, node, o = {}) => ({ id, kind: 'uscita', x, z, label, node, r: 1.6, ...o });
@@ -72,7 +72,7 @@ save({ id: 'discesa', name: 'L’Anello di Pietra', subtitle: 'La discesa', chap
   const av = near([...p, [30, 24], [13, 16], [22, 9], [27, 9], [31, 23], [16, 27]], 2.8);
   save({ id: 'eco_laendor', name: 'Laen’dor', subtitle: 'Diciassette anni prima', chapter: 2, music: 'capitolo-02', ambience: ['vento', 'campane'], theme: 'tramonto', intro: 'C02_LAENDOR', ...g.out(), spawns: { inizio: { x: 7, z: 28, rot: 2.4 } },
     entities: [N('donna', 'donna', 27, 10, 'C02_DONNA', { rot: 0, label: 'La figura sulla soglia' }), O('lenzuolo', 13, 16, 'Il lenzuolo steso', 'C02_LENZUOLO', { r: 2 }), O('pietra', 22, 9, 'Il banco contro il muro', 'C02_PIETRA', { r: 1.8 }), O('torre', 31, 23, 'Ai piedi della torre', 'C02_TORRE', { r: 2.2, if: ['!flag:via_torre'] }), O('torre_porta', 31, 23, 'La porticina che non c’era', 'C02_TORRE_PORTA', { r: 2.2, if: ['flag:via_torre'] })],
-    props: [P('casa_azzurra', 26, 7.2, 1, 0, { solid: 2.3 }), P('banco', 21.6, 7.8, 1, 0, { solid: 0.7 }), P('lenzuolo', 13, 14.8, 1, 0.3, { solid: 0.4 }), P('torre', 31, 20.2, 1, 0, { solid: 1.9 }), P('mulino', 37.5, 14, 1, -1.2, { solid: 2 }), P('casa', 9, 10, 0.9, 0.6, { solid: 2 }), P('casa', 25, 27.5, 0.9, 2.6, { solid: 2 }), P('casa', 16, 5.5, 0.8, 0.2, { solid: 1.9 }), ...[[9, 23], [10.6, 22], [14, 19.5], [20, 16.4], [21.4, 15]].map(([x, z], i) => P('staccionata', x, z - 1.6, 1, -0.75)), ...sprinkle(g, 'cipresso', 12, 4, ',#', { solid: 0.4, smin: 0.9, smax: 1.4, gap: 3 }, av), ...sprinkle(g, 'albero_rosso', 6, 9, ',#', { solid: 0.4, smin: 1, smax: 1.3, gap: 5 }, av)],
+    props: [P('casa_azzurra', 26, 7.2, 1, 0, { solid: 2.3 }), P('banco', 21.6, 7.8, 1, 0, { solid: 0.7 }), P('lenzuolo', 13, 14.8, 1, 0.3, { solid: 0.4 }), P('torre', 31, 20.2, 1, 0, { solid: 1.9 }), P('mulino', 37.5, 14, 1, -1.2, { solid: 2 }), P('casa', 9, 10, 0.9, 0.6, { solid: 2, v: 5 }), P('casa', 25, 27.5, 0.9, 2.6, { solid: 2, v: 1 }), P('casa', 16, 5.5, 0.8, 0.2, { solid: 1.9 }), ...[[9, 23], [10.6, 22], [14, 19.5], [20, 16.4], [21.4, 15]].map(([x, z], i) => P('staccionata', x, z - 1.6, 1, -0.75)), ...sprinkle(g, 'cipresso', 12, 4, ',#', { solid: 0.4, smin: 0.9, smax: 1.4, gap: 3 }, av), ...sprinkle(g, 'albero_rosso', 6, 9, ',#', { solid: 0.4, smin: 1, smax: 1.3, gap: 5 }, av)],
     lights: [L(26, 9.6, '#ffb060', 7, 7, 2, true), L(9, 12.5, '#ffb060', 4, 6, 2)] });
 }
 /* ---------- II · Fossa ---------- */
