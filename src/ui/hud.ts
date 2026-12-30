@@ -30,7 +30,7 @@ export class Hud {
   minimap(level: Level, pos: { x: number; z: number }, yaw: number, marks: Mark[], facing: number) {
     const c = this.map.getContext('2d')!, W = 176, k = 6, base = chart(level, k);
     c.clearRect(0, 0, W, W); c.save(); c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 2, 0, 7); c.clip(); c.fillStyle = '#d3bf92'; c.fillRect(0, 0, W, W); c.translate(W / 2, W / 2); c.rotate(yaw); c.translate(-(pos.x + 0.5) * k, -(pos.z + 0.5) * k); c.drawImage(base, 0, 0);
-    for (const m of marks) mark(c, m, (m.x + 0.5) * k, (m.z + 0.5) * k, 3.6); c.translate((pos.x + 0.5) * k, (pos.z + 0.5) * k); c.rotate(-facing); arrow(c, 1); c.restore(); const a = yaw - Math.PI / 2; this.needle.style.transform = `translate(${Math.cos(a) * 80}px, ${Math.sin(a) * 80}px)`;
+    for (const m of marks) mark(c, m, (m.x + 0.5) * k, (m.z + 0.5) * k, 3.6); c.translate((pos.x + 0.5) * k, (pos.z + 0.5) * k); c.rotate(-facing); arrow(c, 1); c.restore(); const a = yaw - Math.PI / 2; this.needle.style.transform = `translate(${Math.cos(a) * 72}px, ${Math.sin(a) * 72}px)`; this.corner.style.setProperty('--nord', `${yaw}rad`);
   }
   renderLog(s: GameState) { this.log.replaceChildren(h('h3', null, 'Registro dei dadi'), h('p', { class: 'dim' }, `Seme della partita: ${s.seed}`), h('ol', null, ...s.rolls.slice(-60).reverse().map(r => h('li', { class: r.success === undefined ? '' : r.success ? 'ok' : 'ko' }, h('b', null, `${r.actor} · ${r.kind}`), h('span', null, rollText(r)), r.effect && h('em', null, r.effect))))); }
 }

@@ -1,6 +1,22 @@
-# Interfaccia e animazioni (versione 1.2)
+# Interfaccia e animazioni (versione 1.2, cornici e comandi della 1.6)
 
 Trama, regole, collisioni, salvataggi e comandi sono quelli della 1.1. Sono cambiati il modo in cui i personaggi si muovono e il modo in cui il gioco si presenta e si lascia leggere.
+
+## Cornici, comandi e puntatore (1.6)
+
+Cornici, pulsanti, caselle, barre, comandi e puntatori vengono dal «Classic Dark Fantasy RPG UI Kit» di Amompharetus (grafica CC0, vedi `../art/LICENZE.md`). `tools/arte/kit.py` prende i 36 file che servono, scalda il ferro bluastro, schiarisce l'ottone e svuota le cornici, così dentro restano il cuoio e la pergamena del gioco. In tutto 108 KB, dentro il file del gioco.
+
+- **Cornici.** Ferro e ottone per dialoghi, ritratti, dado, reazioni, tavole e barra d'azione; la cornice da pergamena per diario, salvataggi, impostazioni e conferme.
+- **Pulsanti.** Quattro stati veri: normale, sotto il puntatore, premuto, spento. Rosso soltanto per ciò che non si può annullare (elimina, sovrascrivi, sostituisci, torna al titolo a metà scontro) e per l'azione speciale di uno scontro; in quelle conferme il fuoco parte da «Annulla».
+- **Minimappa.** La punta della ghiera segna il nord e gira con la camera.
+- **Scontro.** Azioni in caselle; condizioni in verde se aiutano e in rosso se ostacolano, sempre con il nome scritto. Sette scontri su dodici hanno un avversario principale: la sua vita sta sotto l'obiettivo e scende al momento del colpo.
+- **Inventario.** Ogni oggetto ha la sua casella con un'icona disegnata per il gioco; la quantità è nell'angolo.
+- **Puntatore.** Mano su ciò che si può usare, spada su un nemico a portata, mira su un bersaglio o una cella validi, divieto dove il clic non avrebbe effetto. Si spegne dalle Impostazioni; con il contrasto elevato resta quello del sistema.
+- **Contrasto elevato.** Nessuna immagine del pacchetto dietro o attorno ai testi: fondo scuro e bordi netti. Restano illustrati soltanto la ghiera della mappa, le spunte e i cursori dei volumi.
+
+Corretti nello stesso giro, già presenti nella 1.5: azioni tagliate a destra sul telefono in verticale, registro dei dadi schiacciato in orizzontale, suggerimento sopra l'obiettivo dello scontro (resta sugli schermi piccoli e con il testo grande, finché non lo si chiude), targhette dei nemici sopra la minimappa, legenda della mappa con i colori di una volta.
+
+**Non usati.** Sfere di mana, bordi di rarità, albero delle abilità e sagome dell'equipaggiamento: nel gioco quei sistemi non ci sono. I segnalini per la mappa, che si confonderebbero con le sagome della 1.5. I caratteri Cinzel e Crimson: restano Cormorant Garamond e Alegreya, che reggono meglio i testi lunghi. Il tema per Godot.
 
 ## Animazioni dei personaggi
 
@@ -39,9 +55,16 @@ Nella 1.2 lo slittamento dello scatto si poteva notare da vicino. I valori attua
 
 Restano il testo fino al 150%, il contrasto elevato, il movimento ridotto e l'uso completo da tastiera e controller.
 
-Icone, cornice e texture sono originali: disegnate a mano in SVG o generate da `tools/arte/ui.py`.
+Icone e texture sono originali: disegnate a mano in SVG o generate da `tools/arte/ui.py`. La cornice originale della 1.2 è stata sostituita nella 1.6.
 
-## Verifiche
+## Verifiche della 1.6
+
+- `npm test`: 76 prove su 76; quella nuova controlla che ogni oggetto abbia la sua icona. `npm run e2e`: 20 scenari su 20; quello nuovo controlla puntatore, inventario, vita dell'avversario, comandi dentro lo schermo a cinque misure e bordi visibili in contrasto elevato.
+- Schermate guardate a 1280×720, al 150% con e senza contrasto elevato, e su telefono in verticale (390×844) e in orizzontale (844×390).
+- Provata solo in Chromium. Con testo al 150% a 1280×720, durante uno scontro la barra delle azioni occupa più di metà schermo, come nella 1.5.
+- Confronti: `confronto/interfaccia-1.5-1.6.jpg`, `confronto/fogli-1.5-1.6.jpg`.
+
+## Verifiche della 1.2
 
 - `npm test`: 66 prove su 66. `npm run e2e`: 17 scenari su 17; i quattro sull'interfaccia (tastiera e mouse, controller simulato, salvataggi, testo grande e contrasto) ripetuti sulla build finale.
 - 37 mappe aperte tre volte in Alta e in Bassa: nessun errore, memoria stabile. Attori creati, fatti combattere e tolti sei volte: geometrie e texture tornano al punto di partenza.
@@ -55,5 +78,5 @@ Icone, cornice e texture sono originali: disegnate a mano in SVG o generate da `
 | `src/render/motion.ts` | pose chiave, gesti, passo, cinematica inversa |
 | `src/render/characters.ts` | applica il movimento allo scheletro; scia, sguardo, impugnatura |
 | `src/ui/icons.ts`, `src/ui/mappa.ts` | icone; carta e minimappa |
-| `src/ui/style.css`, `src/ui/img/` | aspetto dell'interfaccia |
+| `src/ui/style.css`, `src/ui/img/` | aspetto dell'interfaccia; `img/kit/` è generata da `tools/arte/kit.py` |
 | `tools/busti.mjs`, `tools/arte/busti.py`, `tools/arte/ui.py` | rigenerano ritratti e texture |

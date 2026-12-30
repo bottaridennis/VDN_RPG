@@ -7,7 +7,8 @@ import { applyEffects } from '../src/core/effects';
 import { evalCond } from '../src/core/conditions';
 import { Narrative } from '../src/core/narrative';
 import { SaveStore, pack, unpack } from '../src/core/save';
-import { ENCOUNTERS, ENEMIES, HERO, MAPS } from '../src/core/data';
+import { ENCOUNTERS, ENEMIES, HERO, ITEMS, MAPS } from '../src/core/data';
+import { ITEM_ICON } from '../src/ui/icons';
 import { Level } from '../src/core/level';
 import { Combat, type CombatIO } from '../src/core/combat';
 
@@ -63,3 +64,5 @@ describe('combattimento', () => {
   it('le persone con un nome si fermano prima di morire, se non si infierisce', async () => { for (const id of ['serev', 'ponte_basso', 'crinale', 'vaeron']) for (const e of ENCOUNTERS[id].enemies) { const d = ENEMIES[e.def]; expect(d.yieldAt ?? d.surrenderAt, e.def).toBeGreaterThan(0); } });
   it('attraversare un nemico è impossibile', async () => { const { c } = await start('corona', 'o'); const r = c.reachable(); for (const f of c.units.filter(u => u !== c.cur && u.delay <= 0)) expect(r.has(c.level.idx(f.x, f.z))).toBe(false); });
 });
+
+describe('interfaccia', () => { it('ogni oggetto dell’inventario ha la sua icona', () => { expect(Object.keys(ITEMS).filter(i => !ITEM_ICON[i])).toEqual([]); expect(Object.keys(ITEM_ICON).filter(i => !ITEMS[i])).toEqual([]); }); });

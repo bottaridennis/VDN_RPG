@@ -42,7 +42,24 @@ const P: Record<string, string> = {
   gruppo: '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6.500 20c0-5 2-7.500 5.500-7.500s5.500 2.500 5.500 7.500zM2 18c0-3 1-4.500 3-4.500M22 18c0-3-1-4.500-3-4.500"/>',
   mappa: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
   cuore: '<path d="M12 20S4 15 4 9.500C4 6.500 6 5 8 5s3.300 1.200 4 2.500C12.700 6.200 14 5 16 5s4 1.500 4 4.500C20 15 12 20 12 20z"/>',
+  corda: '<ellipse cx="12" cy="8" rx="8" ry="4"/><path d="M4 8v3c0 2.200 3.600 4 8 4s8-1.800 8-4V8M4 11.500v3c0 2.200 3.600 4 8 4 1.500 0 3-.2 4.200-.6M20 11.500v2M8.500 8c0-1 1.500-1.700 3.500-1.700s3.500.7 3.500 1.700M16.200 17.900c1.800.4 2.300 1.600 3.300 3.100"/>',
+  torcia: '<path d="M10 11h4l-1 11h-2zM9 11h6M9.500 14h5"/><path d="M12 2c.6 2.300 3.500 3.200 3.500 6 0 1.300-.8 2.300-1.700 3h-3.600c-.9-.7-1.700-1.700-1.700-3 0-1.700 1-2.300 1.600-3.500.7.4 1 .9 1.100 1.500.7-.9 1-2.400.8-4z"/>',
+  gabbia: '<path d="M5 20V11a7 7 0 0114 0v9zM3.500 20h17M12 4V2M10.500 2h3M8.500 20V5.500M12 20V4M15.500 20V5.500M5 13h14"/>',
+  fischietto: '<path d="M3 9h11l7-3v4l-4.500 2A5.500 5.500 0 115.500 14H3z"/><circle cx="11" cy="14.500" r="2"/><path d="M8 9v2.500"/>',
+  registro: '<path d="M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM4 19a2 2 0 012-2h13M8 3v14"/><path d="M11 7h5M11 10h5"/>',
+  foglio: '<path d="M6 3h9l4 4v14H6zM15 3v4h4"/><path d="M9 11h7M9 14h7M9 17h4"/>',
+  bianco: '<path d="M8 3h8l4 4v11H8zM16 3v4h4"/><path d="M8 6H5v15h11v-3"/>',
+  biglietto: '<path d="M3 6h18v12H3zM3 6l9 7 9-7M3 18l6.500-7M21 18l-6.500-7"/>',
+  sigillo: '<path d="M6 3h12v10M6 3v18h6"/><path d="M9 7h6M9 10h6M9 13h3"/><circle cx="16.500" cy="16.500" r="3.500"/><path d="M14.500 19.500L13.800 22.500l2.700-1.200 2.700 1.200-.7-3"/>',
+  strappo: '<path d="M6 3h12v11l-2 2-2.500-1.500L11 17l-2.500-1.500L6 18z"/><path d="M9 7h6M9 10h6M9 13h3"/>',
+  rondine: '<path d="M2 6c5 0 7.500 2 9.500 5C14 8 17.500 5.500 22 5c-2 2-3 4.500-5 6.500 0 3-2 5-4.500 5.500L6 21l1-4.500L3 18l4.500-4.500C7 10.500 5 8 2 6z"/>',
+  chiave: '<circle cx="7.500" cy="7.500" r="4.500"/><circle cx="7.500" cy="7.500" r="1.500"/><path d="M10.800 10.800L20 20M16 16l2.500-2.500M18.500 18.500l2-2"/>',
+  stoffa: '<path d="M4 6c3-2 5 1 8 0s5-2 8 0v7c-3-2-5 1-8 0s-5-2-8 0z"/><path d="M7 13v7l3-2 2 3v-8"/>',
+  scheggia: '<path d="M9 2l8 5 2 8-7 7-6-6 1-6z"/><path d="M9 2l3 8 7 5M12 10l-6 6M12 10l0 12"/>',
+  ferro: '<path d="M7 21l-2-1C3 14 3 3 12 3s9 11 7 17l-2 1-2-1c2-6 1.500-12-3-12s-5 6-3 12z"/><path d="M6.300 10h.01M6.300 15h.01M17.700 10h.01M17.700 15h.01M12 5.500h.01"/>',
 };
+/** Icona di ogni oggetto dell’inventario. */
+export const ITEM_ICON: Record<string, string> = { corda: 'corda', torce: 'torcia', gabbia_vuota: 'gabbia', diario: 'diario', fischietto: 'fischietto', registro_corona: 'registro', pagina: 'strappo', mulo: 'ferro', bando: 'strappo', minuta: 'foglio', rondine: 'rondine', biglietto_neria: 'biglietto', copia_censimento: 'foglio', registro_rubato: 'registro', elenco_cenere: 'foglio', frammento_bronzo: 'scheggia', ricevuta: 'biglietto', lista_sergente: 'foglio', panni_rossi: 'stoffa', credenziali: 'sigillo', foglio_sostitutivo: 'foglio', chiave_archivio: 'chiave', registro_odran: 'registro', ordine_originale: 'sigillo', ordine_copia: 'foglio', lista_carico: 'foglio', patto_scritto: 'sigillo', carta_bianca: 'bianco', registro_trasferimenti: 'registro', copia_trasferimenti: 'foglio', mappa_membranacea: 'mappa', permesso_serev: 'sigillo', volume_unico: 'registro', ricevuta_requisizione: 'biglietto' };
 const OF: Record<string, string> = { attacca: 'spada', lancia: 'lancia', imposizione: 'mani', scudo_fede: 'scudo', colpo_iracondo: 'ira', blocca_persona: 'blocca', armatura_magica: 'armatura', passo_velato: 'passo', protezione: 'cerchio', oscurita: 'luna', benedizione: 'sole', parola_guaritrice: 'parola', ispira: 'liuto', non_letale: 'palmo', divincola: 'catena', stabilizza: 'benda' };
 export const icon = (n: string): SVGSVGElement => { const k = n.startsWith('portento') ? 'd20' : n.startsWith('speciale') ? 'voce' : OF[n] ?? n, s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = P[k] ?? P.cerchio; return s; };
 /** Dado a venti facce visto di fronte, con le facce in luce diversa. */
